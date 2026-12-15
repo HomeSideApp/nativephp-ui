@@ -1,0 +1,86 @@
+# Compatibility matrix
+
+Baseline fixed by UI-001 (ADR-005). Nothing is widened silently: a new column is a matrix
+change with its own evidence.
+
+## Baseline
+
+| Item | Verified value | How it was verified |
+| --- | --- | --- |
+| PHP | `^8.5` (host 8.5.4) | `php -v`, `homeside-mobile/composer.json` |
+| Laravel | `^13.0` (consumer lock `v13.43.0`) | `homeside-mobile/composer.lock` |
+| `nativephp/mobile` | `^4.9` (lock 4.9.0) | `composer.lock`, `vendor/nativephp/mobile` |
+| `nativephp/mobile-ui` | `^0.11` (lock 0.11.0) | `composer.lock`, `vendor/nativephp/mobile-ui` |
+| Android min SDK | `android.min_version` in `nativephp.json` (manifest floor; scaffold default 21) | `PluginValidateCommand.php:187` |
+| Android emulator | AVD `homeside`, `ANDROID_API=35`, `/dev/kvm` | `homeside-mobile/compose.yaml` |
+| Android build | Docker `homeside-mobile-dev:latest` (JDK 17, SDK `/opt/android-sdk`) | `homeside-mobile/compose.yaml`, `scripts/android-build.sh` |
+| Physical device | **not tested** in this phase | — |
+| iOS | **not built, not tested** — contracts stay portable, no Swift renderer claimed | — |
+
+iOS is out of scope for this phase. The manifest still carries `ios.min_version` because
+`native:plugin:validate` rejects a manifest without it (`PluginValidateCommand.php:193`); that
+is a version floor, not a support claim.
+
+## How to read the states
+
+- Android: `pending` / `validated` / `failed`. `validated` requires a real build plus a run on
+  the emulator with captured evidence (screenshot, logcat, uiautomator where applicable).
+- iOS: `pending` (EDGE composition — portable, untested) / `not implemented` (Level B element
+  with a Kotlin-only renderer) / `experimental` / `validated`. Never `validated` without a real
+  Apple build.
+- "EDGE alternative" is the composition a consumer may use on a platform where the element is
+  unavailable. It is never claimed as tested on iOS.
+
+## Components
+
+| Tag | Level | SDK tested | Android | iOS | EDGE alternative | Portability issue |
+| --- | --- | --- | --- | --- | --- | --- |
+| `hs-icon` | B (Kotlin renderer, closed Lucide catalog) | 4.9.0 / 0.11.0 | pending | not implemented | none complete: `native:icon` covers 28/84 Lucide names only | IOS-002 |
+| `hs-text` | A | 4.9.0 / 0.11.0 | pending | pending | `native:text` | — |
+| `hs-button` | A | 4.9.0 / 0.11.0 | pending | pending | `native:button` | — |
+| `hs-badge` | A | 4.9.0 / 0.11.0 | pending | pending | `native:badge` / `native:chip` | — |
+| `hs-card` | A | 4.9.0 / 0.11.0 | pending | pending | `native:column` + `native:pressable` | — |
+| `hs-icon-button` | A | 4.9.0 / 0.11.0 | pending | pending | `native:pressable` + `hs-icon` | IOS-002 (icon only) |
+| `hs-section-header` | A | 4.9.0 / 0.11.0 | pending | pending | `native:row` + `native:text` | — |
+| `hs-empty-state` | A | 4.9.0 / 0.11.0 | pending | pending | `native:column` + `hs-icon` | IOS-002 (icon only) |
+| `hs-loading-state` | A | 4.9.0 / 0.11.0 | pending | pending | `native:activity-indicator` | — |
+| `hs-error-state` | A | 4.9.0 / 0.11.0 | pending | pending | `native:column` + `native:button` | — |
+| `hs-separator` | A | 4.9.0 / 0.11.0 | pending | pending | `native:divider` | — |
+| `hs-progress` | A | 4.9.0 / 0.11.0 | pending | pending | `native:progress-bar` | — |
+| `hs-search-bar` | A | 4.9.0 / 0.11.0 | pending | pending | `native:outlined-text-input` | — |
+| `hs-segmented-tabs` | A | 4.9.0 / 0.11.0 | pending | pending | `native:tab-row` + `native:tab` | — |
+| `hs-field` | A | 4.9.0 / 0.11.0 | pending | pending | `native:outlined-text-input` | — |
+| `hs-select-field` | A | 4.9.0 / 0.11.0 | pending | pending | `native:select` | — |
+| `hs-toggle` | A | 4.9.0 / 0.11.0 | pending | pending | `native:toggle` | — |
+| `hs-checkbox-row` | A | 4.9.0 / 0.11.0 | pending | pending | `native:checkbox` | — |
+| `hs-tag-chip` | A | 4.9.0 / 0.11.0 | pending | pending | `native:chip` | — |
+| `hs-stepper` | A | 4.9.0 / 0.11.0 | pending | pending | `native:row` + `hs-icon-button` | IOS-002 (icon only) |
+| `hs-wizard-stepper` | A | 4.9.0 / 0.11.0 | pending | pending | `native:row` + `hs-text` | — |
+| `hs-bottom-actions` | A | 4.9.0 / 0.11.0 | pending | pending | `native:row` + `hs-button` | — |
+| `hs-sheet-header` | A | 4.9.0 / 0.11.0 | pending | pending | `native:row` + `hs-icon-button` | IOS-002 (icon only) |
+| `hs-confirm-dialog` | A | 4.9.0 / 0.11.0 | pending | pending | `native:modal` | — |
+| `hs-image-preview` | A | 4.9.0 / 0.11.0 | pending | pending | `native:image` | — |
+| `hs-attachment-row` | A | 4.9.0 / 0.11.0 | pending | pending | `native:row` + `hs-icon` | IOS-002 (icon only) |
+| `hs-icon-picker` | A | 4.9.0 / 0.11.0 | pending | pending | `native:lazy-grid` + `hs-icon` | IOS-002 (icon only) |
+| `hs-status-banner` | A | 4.9.0 / 0.11.0 | pending | pending | `native:row` + `hs-icon` | IOS-002 (icon only) |
+| `hs-circular-progress` | A if a primitive covers it, else B | — | pending | pending | `native:progress-bar` | — |
+| `hs-timer-display` | A/B per profile | — | pending | pending | `native:text` + `hs-progress` | — |
+| `hs-bar-chart` | A/B per need | — | pending | pending | accessible data list + `hs-text` | — |
+| `hs-product-tile` | A | 4.9.0 / 0.11.0 | pending | pending | `native:pressable` + `native:column` | — |
+| `hs-product-row` | A | 4.9.0 / 0.11.0 | pending | pending | same as tile | — |
+| `hs-category-header` | A | 4.9.0 / 0.11.0 | pending | pending | `native:pressable` + `native:row` | — |
+| `hs-shopping-list-card` | A | 4.9.0 / 0.11.0 | pending | pending | `native:pressable` + `native:column` | — |
+| `hs-recent-product-chip` | A | 4.9.0 / 0.11.0 | pending | pending | `native:chip` | — |
+| `hs-recipe-card` | A | 4.9.0 / 0.11.0 | pending | pending | `native:pressable` + `native:image` | — |
+| `hs-ingredient-row` | A | 4.9.0 / 0.11.0 | pending | pending | `native:checkbox` | — |
+| `hs-recipe-step-card` | A | 4.9.0 / 0.11.0 | pending | pending | `native:column` + `hs-button` | — |
+| `hs-expense-row` | A | 4.9.0 / 0.11.0 | pending | pending | `native:pressable` + `native:row` | — |
+| `hs-balance-card` | A | 4.9.0 / 0.11.0 | pending | pending | `native:column` | — |
+| `hs-split-person-row` | A | 4.9.0 / 0.11.0 | pending | pending | `native:row` + `hs-toggle` | — |
+| `hs-household-card` | A | 4.9.0 / 0.11.0 | pending | pending | `native:pressable` + `native:image` | — |
+| `hs-member-row` | A | 4.9.0 / 0.11.0 | pending | pending | `native:row` | — |
+| `hs-setting-row` | A | 4.9.0 / 0.11.0 | pending | pending | `native:pressable` + `native:row` | — |
+| `hs-invitation-row` | A | 4.9.0 / 0.11.0 | pending | pending | `native:row` + `hs-button` | — |
+
+Rows are updated by the task that delivers each component; a component may only be announced
+once its row says `validated` for Android and the component doc carries the evidence.

@@ -1,0 +1,12 @@
+/vendor/
+/composer.lock
+/.phpunit.cache/
+/build/
+/artifacts/
+examples/gallery/vendor/
+examples/gallery/node_modules/
+examples/gallery/nativephp/
+examples/gallery/storage/*.log
+examples/gallery/.env
+*.log
+.DS_Store
