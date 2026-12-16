@@ -24,8 +24,12 @@ use HomeSide\NativeUi\Components\Foundation\Progress;
 use HomeSide\NativeUi\Components\Foundation\SectionHeader;
 use HomeSide\NativeUi\Components\Foundation\Separator;
 use HomeSide\NativeUi\Components\Foundation\Text;
+use HomeSide\NativeUi\Components\Navigation\Dropdown;
 use HomeSide\NativeUi\Components\Navigation\SegmentedTabs;
 use HomeSide\NativeUi\Components\Navigation\WizardStepper;
+use HomeSide\NativeUi\Components\Recipes\RecipeCard;
+use HomeSide\NativeUi\Components\Shopping\ProductRow;
+use HomeSide\NativeUi\Components\Shopping\ProductTile;
 
 /**
  * Canonical list of registered EDGE composite (Level A) components.
@@ -63,6 +67,10 @@ final class Components
             'hs-date-field' => DateField::class,
             'hs-wizard-stepper' => WizardStepper::class,
             'hs-accordion-header' => AccordionHeader::class,
+            'hs-dropdown' => Dropdown::class,
+            'hs-recipe-card' => RecipeCard::class,
+            'hs-product-tile' => ProductTile::class,
+            'hs-product-row' => ProductRow::class,
         ];
     }
 }

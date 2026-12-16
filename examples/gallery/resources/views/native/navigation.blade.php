@@ -8,7 +8,7 @@
     <native:hs-segmented-tabs :options="$tabs" value="recipes" :enabled="false" />
     <native:hs-section-header title="Active tab" subtitle="{{ $tab }}" />
 
-    <native:hs-wizard-stepper :steps="$wizardSteps" :current-step="1" :allow-jump="true" @step-requested="onStepRequested" />
+    <native:hs-wizard-stepper :steps="$wizardSteps" :current-step="$wizardIndex" :allow-jump="true" @step-requested="onStepRequested" />
     <text class="text-xs text-theme-on-surface-variant">wizard step: {{ $wizardStep }}</text>
 
     <text class="text-sm text-theme-on-surface">Last event: {{ $lastEvent }}</text>

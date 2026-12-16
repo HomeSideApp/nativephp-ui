@@ -7,6 +7,7 @@ use App\NativeComponents\FoundationScreen;
 use App\NativeComponents\Gallery;
 use App\NativeComponents\IconsScreen;
 use App\NativeComponents\NavigationScreen;
+use App\NativeComponents\ShoppingScreen;
 use App\NativeComponents\TokensScreen;
 use Illuminate\Support\Facades\Route;
 
@@ -31,3 +32,4 @@ Route::native('/gallery/forms', FormsScreen::class)->name('gallery.forms');
 Route::native('/gallery/feedback', FeedbackScreen::class)->name('gallery.feedback');
 Route::native('/gallery/navigation', NavigationScreen::class)->name('gallery.navigation');
 Route::native('/gallery/alerts', AlertsScreen::class)->name('gallery.alerts');
+Route::native('/gallery/shopping', ShoppingScreen::class)->name('gallery.shopping');

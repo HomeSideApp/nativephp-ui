@@ -15,6 +15,7 @@
                 <native:button variant="primary" size="sm" @press="openTokens">Tokens →</native:button>
                 <native:button variant="primary" size="sm" @press="openIcons">Icons →</native:button>
                 <native:button variant="primary" size="sm" @press="openAlerts">Alerts →</native:button>
+                <native:button variant="primary" size="sm" @press="openShopping">Shopping →</native:button>
             </row>
             <row class="w-full gap-2">
                 <native:button variant="secondary" size="sm" @press="openFoundation">Foundation</native:button>

@@ -32,6 +32,18 @@ final class Card extends NativeComponent
 
     public bool $selected = false;
 
+    public string $badgeLabel = '';
+
+    public string $badgeTone = 'accent';
+
+    public bool $badgeDot = false;
+
+    public string $body = '';
+
+    public string $footerStart = '';
+
+    public string $footerEnd = '';
+
     public function resolvedIcon(): string
     {
         return $this->icon === '' ? '' : IconCatalog::resolve($this->icon);

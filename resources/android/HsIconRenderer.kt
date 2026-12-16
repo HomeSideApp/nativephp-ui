@@ -2,7 +2,7 @@ package cloud.homeside.plugins.ui
 
 import android.util.LruCache
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -55,8 +55,10 @@ object HsIconRenderer {
             Modifier.clearAndSetSemantics { }
         }
 
-        Canvas(modifier = modifier.size(sizeDp).then(a11y)) {
-            val factor = size.minDimension / VIEW_BOX
+        // requiredSize: the requested icon size always wins over parent constraints
+        // (modifier.size() is only preferred; a constrained parent could shrink it).
+        Canvas(modifier = modifier.then(Modifier.requiredSize(sizeDp)).then(a11y)) {
+            val factor = minOf(size.width, size.height) / VIEW_BOX
             scale(factor, factor, pivot = androidx.compose.ui.geometry.Offset.Zero) {
                 for (path in paths) {
                     drawPath(

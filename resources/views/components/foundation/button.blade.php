@@ -25,7 +25,15 @@
             'primary' => 'on-primary',
             'destructive' => 'on-destructive',
             'secondary' => 'on-secondary',
-            default => 'on-surface',
+            'outline' => 'on-surface',
+            default => 'primary',
+        };
+        $textTone = match ($variant) {
+            'primary' => 'text-theme-on-primary',
+            'destructive' => 'text-theme-on-destructive',
+            'secondary' => 'text-theme-on-secondary',
+            'outline' => 'text-theme-on-surface',
+            default => 'text-theme-primary',
         };
         $classes = 'row items-center justify-center gap-2 rounded-md '.$pad.' '.$bg.(! $interactive ? ' opacity-50' : '');
     @endphp
@@ -34,7 +42,7 @@
             @if ($iconName !== '')
                 <native:hs-icon name="{{ $iconName }}" size="16" tint="{{ $tint }}" />
             @endif
-            <native:text class="text-sm font-semibold {{ $variant === 'outline' ? 'text-theme-on-surface' : '' }}">{{ $label }}</native:text>
+            <native:text class="text-sm font-semibold {{ $textTone }}">{{ $label }}</native:text>
         </native:row>
     </native:pressable>
 @endif

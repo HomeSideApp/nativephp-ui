@@ -78,19 +78,37 @@
 
             <native:hs-card title="Casa (Hogar activo)" subtitle="Tarjeta sin imagen · 4 miembros" icon="home" :selected="true" @pressed="onCardPressed" />
 
-            <native:hs-accordion-header title="Miembros del hogar" icon="users" count="3" :expanded="$membersExpanded" @toggle-requested="toggleMembers" />
-            @if ($membersExpanded)
-                <column class="w-full gap-2 rounded-md border border-theme-outline-variant bg-theme-background p-3">
-                    <text class="text-sm text-theme-on-surface">Tú · Admin</text>
-                    <text class="text-sm text-theme-on-surface">Ana · Miembro</text>
-                </column>
-            @endif
-            <native:hs-accordion-header title="Notificaciones" icon="bell" :expanded="$notificationsExpanded" @toggle-requested="toggleNotifications" />
-            @if ($notificationsExpanded)
-                <column class="w-full gap-2 rounded-md border border-theme-outline-variant bg-theme-background p-3">
-                    <text class="text-sm text-theme-on-surface">Cambios en la lista · Activado</text>
-                </column>
-            @endif
+            <column class="w-full gap-0 rounded-lg border border-theme-outline-variant bg-theme-surface">
+                <native:hs-accordion-header title="Miembros del hogar" icon="users" count="3" :expanded="$membersExpanded" @toggle-requested="toggleMembers" />
+                @if ($membersExpanded)
+                    <column class="w-full gap-2 border-t border-theme-outline-variant bg-theme-background px-3 py-3">
+                        <row class="w-full row items-center gap-2">
+                            <column class="w-7 h-7 items-center justify-center rounded-full bg-theme-accent">
+                                <text class="text-xs font-semibold text-theme-on-accent">T</text>
+                            </column>
+                            <text class="flex-1 text-sm text-theme-on-surface">Tú</text>
+                            <text class="rounded-full bg-theme-secondary px-2 py-1 text-xs font-semibold text-theme-on-secondary">Admin</text>
+                        </row>
+                        <row class="w-full row items-center gap-2">
+                            <column class="w-7 h-7 items-center justify-center rounded-full bg-theme-secondary">
+                                <text class="text-xs font-semibold text-theme-on-secondary">A</text>
+                            </column>
+                            <text class="flex-1 text-sm text-theme-on-surface">Ana</text>
+                            <text class="text-xs text-theme-on-surface-variant">Miembro</text>
+                        </row>
+                        <row class="w-full row items-center gap-2">
+                            <native:hs-icon name="user-plus" size="16" tint="primary" />
+                            <text class="text-sm font-semibold text-theme-primary">Invitar miembro</text>
+                        </row>
+                    </column>
+                @endif
+                <native:hs-accordion-header title="Notificaciones" icon="bell" :expanded="$notificationsExpanded" @toggle-requested="toggleNotifications" />
+                @if ($notificationsExpanded)
+                    <column class="w-full gap-2 border-t border-theme-outline-variant bg-theme-background px-3 py-3">
+                        <text class="text-sm text-theme-on-surface">Cambios en la lista · Activado</text>
+                    </column>
+                @endif
+            </column>
 
             <native:hs-card title="Card in foundation" @pressed="onCardPressed" />
 

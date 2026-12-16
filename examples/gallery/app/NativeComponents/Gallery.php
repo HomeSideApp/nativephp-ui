@@ -70,6 +70,11 @@ final class Gallery extends NativeComponent
         $this->navigate('/gallery/alerts');
     }
 
+    public function openShopping(): void
+    {
+        $this->navigate('/gallery/shopping');
+    }
+
     public function render(): View
     {
         return view('native.gallery');

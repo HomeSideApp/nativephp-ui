@@ -1,4 +1,4 @@
-<native:pressable @press="requestToggle" ref="{{ $title }}" class="w-full rounded-md {{ $expanded ? 'bg-theme-secondary' : 'bg-theme-surface' }} px-3 py-3">
+<native:pressable @press="requestToggle" ref="{{ $title }}" class="w-full {{ $expanded ? 'bg-theme-secondary' : '' }} px-3 py-3">
     <native:row class="w-full row items-center justify-between gap-3">
         <native:row class="row items-center gap-3 flex-1">
             <native:hs-icon name="{{ $resolvedIconName }}" size="16" tint="primary" />

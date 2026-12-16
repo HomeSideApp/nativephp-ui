@@ -39,13 +39,13 @@ final class GalleryKitV2Test extends TestCase
     public function test_accordion_header_toggles_the_consumer_panel(): void
     {
         Native::test(FoundationScreen::class)
-            ->assertSee('Tú · Admin')
+            ->assertSee('Invitar miembro')
             ->tap('Miembros del hogar')
             ->assertSet('membersExpanded', false)
-            ->assertDontSee('Tú · Admin')
+            ->assertDontSee('Invitar miembro')
             ->tap('Miembros del hogar')
             ->assertSet('membersExpanded', true)
-            ->assertSee('Tú · Admin');
+            ->assertSee('Invitar miembro');
 
         Native::test(FoundationScreen::class)
             ->assertDontSee('Cambios en la lista · Activado')
@@ -112,13 +112,15 @@ final class GalleryKitV2Test extends TestCase
             ->assertElement('hs_icon', fn (array $n): bool => ($n['props']['name'] ?? null) === 'wallet');
     }
 
-    public function test_wizard_stepper_jumps_and_emits_the_step_id(): void
+    public function test_wizard_stepper_jumps_and_moves_the_current_step(): void
     {
         Native::test(NavigationScreen::class)
             ->assertSee('1. Datos')
             ->assertSee('5. Rev.')
+            ->assertSet('wizardIndex', 1)
             ->tap('step-utensils')
             ->assertSet('wizardStep', 'utensils')
+            ->assertSet('wizardIndex', 2)
             ->assertSet('lastEvent', 'hs-wizard-stepper: step-requested=utensils');
     }
 
