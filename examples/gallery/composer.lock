@@ -1292,7 +1292,7 @@
             "source": {
                 "type": "git",
                 "url": "/home/developer/nativephp-ui",
-                "reference": "02232139aadc3627a8948b5c38b133a6a2f962da"
+                "reference": "975bc8c7b6cd5da1d0917a614d05ff7b1cdd99cb"
             },
             "require": {
                 "illuminate/support": "^13.0",
@@ -1357,7 +1357,7 @@
                 "nativephp",
                 "ui"
             ],
-            "time": "2026-12-16T13:41:08+00:00"
+            "time": "2026-12-16T13:49:49+00:00"
         },
         {
             "name": "laravel/framework",

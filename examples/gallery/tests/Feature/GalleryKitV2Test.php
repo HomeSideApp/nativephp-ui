@@ -89,12 +89,85 @@ final class GalleryKitV2Test extends TestCase
             ->assertMissingElement('pressable', fn (array $n): bool => ($n['props']['ref'] ?? null) === 'Inválido');
     }
 
-    public function test_date_field_emits_the_selected_date(): void
+    public function test_select_field_opens_popover_and_picks_an_option(): void
     {
         Native::test(FormsScreen::class)
-            ->call('onDateChanged', '2026-12-20')
+            ->assertSet('selectOpen', false)
+            ->tap('Category')
+            ->assertSet('selectOpen', true)
+            ->tap('option-b')
+            ->assertSet('selectValue', 'b')
+            ->assertSet('selectOpen', false)
+            ->assertSet('lastEvent', 'hs-select-field: value-changed=b');
+
+        Native::test(FormsScreen::class)
+            ->tap('With error')
+            ->assertSet('errorSelectOpen', true);
+    }
+
+    public function test_date_field_opens_the_calendar_and_picks_a_day(): void
+    {
+        Native::test(FormsScreen::class)
+            ->assertSee('16 dic 2026')
+            ->assertSee('Diciembre 2026')
+            ->assertSet('dateOpen', false)
+            ->tap('date-trigger')
+            ->assertSet('dateOpen', true)
+            ->tap('day-2026-12-20')
             ->assertSet('date', '2026-12-20')
+            ->assertSet('dateOpen', false)
             ->assertSet('lastEvent', 'hs-date-field: value-changed=2026-12-20');
+    }
+
+    public function test_date_field_navigates_months_with_wrapping(): void
+    {
+        Native::test(FormsScreen::class)
+            ->tap('date-next')
+            ->assertSet('viewMonth', 1)
+            ->assertSet('viewYear', 2027)
+            ->assertSee('Enero 2027')
+            ->tap('date-prev')
+            ->assertSet('viewMonth', 12)
+            ->assertSet('viewYear', 2026)
+            ->assertSee('Diciembre 2026')
+            ->tap('date-prev')
+            ->assertSet('viewMonth', 11)
+            ->assertSet('viewYear', 2026);
+    }
+
+    public function test_date_field_month_year_picker(): void
+    {
+        Native::test(FormsScreen::class)
+            ->tap('date-trigger')
+            ->tap('date-ym-toggle')
+            ->assertSee('Mes')
+            ->assertSee('Año')
+            ->assertSee('Ver días')
+            ->assertSee('2036')
+            ->tap('ym-month-3')
+            ->assertSet('viewMonth', 3)
+            ->tap('ym-year-2027')
+            ->assertSet('viewYear', 2027)
+            ->assertSee('Marzo 2027')
+            ->tap('foot-done')
+            ->assertSet('dateOpen', true)
+            ->assertSee('Listo')
+            ->tap('foot-done')
+            ->assertSet('dateOpen', false);
+    }
+
+    public function test_date_field_quick_actions_close_the_calendar(): void
+    {
+        Native::test(FormsScreen::class)
+            ->tap('date-quick-today')
+            ->assertSet('date', date('Y-m-d'))
+            ->assertSet('dateOpen', false);
+
+        Native::test(FormsScreen::class)
+            ->tap('date-trigger')
+            ->tap('foot-yesterday')
+            ->assertSet('date', date('Y-m-d', strtotime('-1 day')))
+            ->assertSet('dateOpen', false);
     }
 
     public function test_field_supports_suffix_and_multiline(): void
