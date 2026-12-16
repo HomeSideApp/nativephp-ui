@@ -1,6 +1,6 @@
 {
     "name": "homeside/nativephp-ui",
-    "version": "0.1.0",
+    "version": "0.1.0-alpha",
     "description": "Native design system and reusable EDGE components for HomeSide",
     "namespace": "HomeSideUi",
     "platforms": [

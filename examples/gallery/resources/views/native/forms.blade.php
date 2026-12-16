@@ -11,7 +11,6 @@
             <native:hs-field label="Disabled" value="read only" :disabled="true" />
 
             <native:hs-select-field label="Category" :options="$selectOptions" value="{{ $selectValue }}" placeholder="Seleccionar" :expanded="$selectOpen" @toggle-requested="toggleSelect" @value-changed="onSelectChanged" @dismissed="dismissSelect" />
-            <native:select label="Native select (mobile-ui)" :options="['Option A', 'Option B', 'Option C']" value="{{ $nativeSelect }}" @change="onNativeSelect" />
             <native:hs-select-field label="With error" :options="$selectOptions" value="b" placeholder="Seleccionar" error="Choose one option" :expanded="$errorSelectOpen" @toggle-requested="toggleErrorSelect" @value-changed="onErrorSelectChanged" @dismissed="dismissErrorSelect" />
 
             <native:hs-toggle label="Sync on WiFi only" :value="$toggleValue" @value-changed="onToggleChanged" />
