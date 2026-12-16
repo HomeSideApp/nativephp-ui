@@ -31,6 +31,10 @@
         @pressed="onCardPressed"
     />
 
+    <row class="w-full gap-2">
+        <native:button variant="secondary" size="sm" @press="cycleTheme">Theme: {{ \App\Support\ThemeMode::label($themeMode) }}</native:button>
+    </row>
+
     <text class="text-sm text-theme-on-surface">Last event: {{ $lastEvent }} ({{ $pressCount }})</text>
 
     <row class="w-full gap-2">

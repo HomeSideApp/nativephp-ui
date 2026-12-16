@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\NativeComponents;
 
+use App\Support\ThemeMode;
 use Illuminate\View\View;
 use Native\Mobile\Edge\NativeComponent;
 
@@ -19,6 +20,14 @@ final class Gallery extends NativeComponent
     public string $lastEvent = 'none';
 
     public int $pressCount = 0;
+
+    public string $themeMode = ThemeMode::SYSTEM;
+
+    public function cycleTheme(): void
+    {
+        $this->themeMode = ThemeMode::next($this->themeMode);
+        ThemeMode::apply($this->themeMode);
+    }
 
     public function onCardPressed(): void
     {
