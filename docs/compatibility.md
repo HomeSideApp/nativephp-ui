@@ -36,6 +36,7 @@ is a version floor, not a support claim.
 | Tag | Level | SDK tested | Android | iOS | EDGE alternative | Portability issue |
 | --- | --- | --- | --- | --- | --- | --- |
 | `hs-icon` | B (Kotlin renderer, closed Lucide catalog) | 4.9.0 / 0.11.0 | validated (emulator API 35) | not implemented | none complete: `native:icon` covers 28/84 Lucide names only | IOS-002 |
+| `hs_overlay_panel` | B (Kotlin renderer, zero-gap attached Popup) | 4.9.0 / 0.11.0 | validated (emulator API 35) | not implemented | `native:popover` (8dp gap, 24dp radius) | IOS-002 |
 | `hs-text` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:text` | — |
 | `hs-button` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:button` | — |
 | `hs-badge` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:badge` / `native:chip` | — |
@@ -50,7 +51,7 @@ is a version floor, not a support claim.
 | `hs-search-bar` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:outlined-text-input` | — |
 | `hs-segmented-tabs` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:tab-row` + `native:tab` | — |
 | `hs-field` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:outlined-text-input` | — |
-| `hs-select-field` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:select` | — |
+| `hs-select-field` | A + B (`hs_overlay_panel`) | 4.9.0 / 0.11.0 | validated (emulator API 35) | not implemented | `native:select` (Material, string options only) | IOS-002 |
 | `hs-toggle` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:toggle` | — |
 | `hs-checkbox-row` | A | 4.9.0 / 0.11.0 | pending | pending | `native:checkbox` | — |
 | `hs-tag-chip` | A | 4.9.0 / 0.11.0 | pending | pending | `native:chip` | — |

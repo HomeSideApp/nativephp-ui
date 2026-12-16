@@ -1,6 +1,6 @@
 # hs-select-field
 
-Trigger field with an attached option panel that looks continuous with the field (full width, no gap, squared joint), matching the HomeSide select prototype.
+Trigger field with an attached **floating** option panel (full width, no gap, squared joint) built on the package's `hs_overlay_panel` Level B element, matching the HomeSide select prototype.
 Level A (EDGE), class `HomeSide\NativeUi\Components\Forms\SelectField`. Introduced in 0.1.0 (UI-005); reworked to the prototype in UI-020.
 
 ## Props
@@ -34,5 +34,5 @@ surface colour, shadow, outline-variant border); option rows use `py-2 px-3`, se
 
 | Platform | State | Evidence |
 | --- | --- | --- |
-| Android | validated (emulator API 35) | AVD `homeside`, Android 15 / API 35, `sdk_gphone64_x86_64` (emulator, no physical device); `docs/captures/ui-023/select-android-light.png` |
-| iOS | pending | EDGE composition is portable, never built or run |
+| Android | validated (emulator API 35) | AVD `homeside`, Android 15 / API 35, `sdk_gphone64_x86_64` (emulator, no physical device); `docs/captures/ui-027/select-floating-android-light.png` |
+| iOS | not implemented | composes `hs_overlay_panel`, which has no Swift renderer; use `native:select` or an inline list on iOS |

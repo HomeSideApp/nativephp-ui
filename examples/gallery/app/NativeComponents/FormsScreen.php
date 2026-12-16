@@ -28,6 +28,8 @@ final class FormsScreen extends NativeComponent
 
     public string $date = '2026-12-16';
 
+    public string $nativeSelect = 'Option A';
+
     public bool $selectOpen = false;
 
     public bool $errorSelectOpen = false;
@@ -138,6 +140,12 @@ final class FormsScreen extends NativeComponent
         $this->date = $value;
         $this->dateOpen = false;
         $this->lastEvent = 'hs-date-field: value-changed='.$value;
+    }
+
+    public function onNativeSelect(string $value): void
+    {
+        $this->nativeSelect = $value;
+        $this->lastEvent = 'native:select: change='.$value;
     }
 
     public function render(): View
