@@ -5,7 +5,9 @@
                 <native:column class="w-[10] h-[10] rounded-full bg-[{{ $tintHex }}]"></native:column>
             @endif
             <native:text class="text-base font-bold text-theme-on-surface">{{ $title }}</native:text>
-            <native:text class="text-xs text-theme-on-surface-variant">{{ $count }}</native:text>
+            @if ($count > 0)
+                <native:text class="text-xs text-theme-on-surface-variant">{{ $count }}</native:text>
+            @endif
         </native:row>
         <native:hs-icon name="{{ $chevron }}" size="16" tint="on-surface-variant" />
     </native:row>

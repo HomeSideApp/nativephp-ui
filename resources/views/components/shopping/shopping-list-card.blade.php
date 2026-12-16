@@ -22,10 +22,9 @@
             </native:pressable>
         </native:row>
 
+        @if (! $isEmpty)
         <native:row class="w-full row items-center justify-between gap-2">
-            @if ($isEmpty)
-                <native:text class="text-xs text-theme-on-surface-variant">Lista vacía</native:text>
-            @elseif ($isComplete)
+            @if ($isComplete)
                 <native:row class="row items-center gap-1">
                     <native:hs-icon name="check-circle-2" size="16" tint="primary" />
                     <native:text class="text-xs font-semibold text-theme-primary">Completada</native:text>
@@ -41,5 +40,6 @@
                 <native:column class="h-2 rounded-full bg-theme-primary w-[{{ $percent }}%]"></native:column>
             @endif
         </native:column>
+        @endif
     </native:column>
 </native:pressable>
