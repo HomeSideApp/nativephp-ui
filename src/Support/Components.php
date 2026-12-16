@@ -32,6 +32,7 @@ use HomeSide\NativeUi\Components\Recipes\RecipeCard;
 use HomeSide\NativeUi\Components\Shopping\CategoryHeader;
 use HomeSide\NativeUi\Components\Shopping\ProductRow;
 use HomeSide\NativeUi\Components\Shopping\ProductTile;
+use HomeSide\NativeUi\Components\Shopping\RecentProductChip;
 use HomeSide\NativeUi\Components\Shopping\ShoppingListCard;
 
 /**
@@ -75,6 +76,7 @@ final class Components
             'hs-recipe-card' => RecipeCard::class,
             'hs-category-header' => CategoryHeader::class,
             'hs-shopping-list-card' => ShoppingListCard::class,
+            'hs-recent-product-chip' => RecentProductChip::class,
             'hs-product-tile' => ProductTile::class,
             'hs-product-row' => ProductRow::class,
         ];
