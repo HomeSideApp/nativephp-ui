@@ -1,9 +1,13 @@
 <native:stack class="w-full">
-    <native:pressable @press="requestToggle" ref="{{ $label }}" class="row items-center gap-2 rounded-md bg-theme-secondary px-3 py-2">
-        <native:hs-icon name="{{ $resolvedIconName }}" size="16" tint="on-secondary" />
-        <native:text class="text-sm font-semibold text-theme-on-secondary">{{ $label }}</native:text>
-        <native:hs-icon name="chevron-down" size="16" tint="on-secondary" />
-    </native:pressable>
+    <native:row class="w-full">
+        <native:pressable @press="requestToggle" ref="{{ $label }}" class="rounded-md bg-theme-secondary px-3 py-2">
+            <native:row class="row items-center gap-2">
+                <native:hs-icon name="{{ $resolvedIconName }}" size="16" tint="on-secondary" />
+                <native:text class="text-sm font-semibold text-theme-on-secondary">{{ $label }}</native:text>
+                <native:hs-icon name="chevron-down" size="16" tint="on-secondary" />
+            </native:row>
+        </native:pressable>
+    </native:row>
 
     @if ($expanded)
         <native:column class="absolute top-[52] left-0 w-[260] gap-1 rounded-lg border border-theme-outline-variant bg-theme-surface p-1 shadow-lg">

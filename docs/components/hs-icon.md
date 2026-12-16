@@ -41,6 +41,9 @@ None. Icons never emit; put an icon inside `hs-icon-button` or `hs-button` for i
   runtime and never receives raw SVG/XML or a remote URL.
 - The renderer caches parsed `Path` geometry per icon in an `LruCache` (48 entries), so
   recomposition does not re-parse.
+- Size is applied with `Modifier.requiredSize(sizeDp)` (UI-016), so parent constraints can
+  never shrink the requested icon size; measured on the emulator: 16→35 px, 20→44 px,
+  24→53 px, 32→75 px.
 
 ## Accessibility
 

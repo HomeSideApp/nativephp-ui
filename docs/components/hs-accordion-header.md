@@ -34,6 +34,10 @@ expanded / collapsed, with icon and count.
 Text uses theme roles measured AA in both modes (`docs/theming.md`). Status is always carried by
 text, not colour alone. No WebView is involved in any state; the package tree tests assert it.
 
+## Layout
+
+The header is compact (`px-3 py-3`, no own radius or background collapsed; `bg-theme-secondary` expanded) so the consumer can group several headers inside one bordered card with `gap-0` and a `border-t` panel, matching the kit design.
+
 ## Limitations
 
 EDGE rejects slots: the panel is rendered by the consumer (`@if ($expanded)`) right after the header.

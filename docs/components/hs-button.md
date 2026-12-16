@@ -36,6 +36,13 @@ Variants (incl. outline), sizes, disabled, busy, icon, invalid icon fallback.
 Text uses theme roles measured AA in both modes (`docs/theming.md`). Status is always carried by
 text, not colour alone. No WebView is involved in any state; the package tree tests assert it.
 
+## Colour roles
+
+The composite path (icon or outline variant) sets an explicit text and icon tone per variant:
+`primary` → `on-primary`, `secondary` → `on-secondary`, `destructive` → `on-destructive`,
+`outline` → `on-surface`, `ghost` → `primary`. This keeps contrast correct in light mode
+(fixed in UI-016: the composite path previously left text without a theme tone).
+
 ## Limitations
 
 `icon` and `outline` variants depend on hs-icon (Android only). Natural width (not stretched).

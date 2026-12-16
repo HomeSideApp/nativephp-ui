@@ -91,6 +91,11 @@ is a version floor, not a support claim.
 | `hs-wizard-stepper` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:row` | — |
 | `hs-accordion-header` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:pressable` + consumer panel | — |
 
+| `hs-dropdown` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:stack` overlay | — |
+| `hs-recipe-card` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:image` + `native:column` | — |
+| `hs-product-tile` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:pressable` + category tint | — |
+| `hs-product-row` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | same as tile | — |
+
 Rows are updated by the task that delivers each component; a component may only be announced
 once its row says `validated` for Android and the component doc carries the evidence.
 
