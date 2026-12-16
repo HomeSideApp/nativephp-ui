@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\NativeComponents;
 
+use App\Support\ThemeSync;
 use Illuminate\View\View;
 use Native\Mobile\Edge\NativeComponent;
 
@@ -13,6 +14,11 @@ use Native\Mobile\Edge\NativeComponent;
  */
 final class ShoppingScreen extends NativeComponent
 {
+    public function mount(): void
+    {
+        ThemeSync::ensure();
+    }
+
     /** @var array<string, array{checked: bool, pending: bool, failed: bool}> */
     public array $items = [
         'huevos' => ['checked' => false, 'pending' => false, 'failed' => false],

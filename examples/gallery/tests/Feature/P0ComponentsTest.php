@@ -124,9 +124,18 @@ final class P0ComponentsTest extends TestCase
             ->assertSee('Sync on WiFi only');
 
         Native::test(FormsScreen::class)
-            ->tap('Option B')
+            ->assertSet('selectOpen', false)
+            ->tap('Category')
+            ->assertSet('selectOpen', true)
+            ->tap('option-b')
             ->assertSet('selectValue', 'b')
+            ->assertSet('selectOpen', false)
             ->assertSet('lastEvent', 'hs-select-field: value-changed=b');
+
+        Native::test(FormsScreen::class)
+            ->assertSet('errorSelectOpen', false)
+            ->tap('With error')
+            ->assertSet('errorSelectOpen', true);
 
         Native::test(FormsScreen::class)->call('onFieldChanged', 'Leche')->assertSet('fieldValue', 'Leche');
         Native::test(FormsScreen::class)->call('onToggleChanged', true)->assertSet('toggleValue', true);

@@ -10,8 +10,8 @@
             <native:hs-field label="Email" value="" placeholder="you@example.com" keyboard="email" error="Enter a valid address" />
             <native:hs-field label="Disabled" value="read only" :disabled="true" />
 
-            <native:hs-select-field label="Category" :options="$selectOptions" value="{{ $selectValue }}" @value-changed="onSelectChanged" />
-            <native:hs-select-field label="With error" :options="$selectOptions" value="b" error="Choose one option" />
+            <native:hs-select-field label="Category" :options="$selectOptions" value="{{ $selectValue }}" placeholder="Seleccionar" :expanded="$selectOpen" @toggle-requested="toggleSelect" @value-changed="onSelectChanged" @dismissed="dismissSelect" />
+            <native:hs-select-field label="With error" :options="$selectOptions" value="b" placeholder="Seleccionar" error="Choose one option" :expanded="$errorSelectOpen" @toggle-requested="toggleErrorSelect" @value-changed="onErrorSelectChanged" @dismissed="dismissErrorSelect" />
 
             <native:hs-toggle label="Sync on WiFi only" :value="$toggleValue" @value-changed="onToggleChanged" />
             <native:hs-toggle label="Disabled toggle" :value="false" :disabled="true" />
@@ -25,7 +25,7 @@
 
             <native:hs-color-picker label="Selector de color (categorías)" :colors="$swatches" value="{{ $categoryColor }}" @value-changed="onColorChanged" />
 
-            <native:hs-date-field label="Fecha" value="{{ $date }}" placeholder="Elige una fecha" @value-changed="onDateChanged" />
+            <native:hs-date-field label="Fecha" value="{{ $date }}" placeholder="Elegir fecha" :expanded="$dateOpen" :view-year="$viewYear" :view-month="$viewMonth" @toggle-requested="toggleDate" @dismissed="dismissDate" @month-changed="changeDateMonth" @value-changed="onDateChanged" />
 
             <native:hs-search-bar label="Buscador / Añadir rápido" value="{{ $searchValue }}" placeholder="Buscar o añadir producto..." @value-changed="onSearchChanged" @cleared="onSearchCleared" />
             <native:hs-search-bar label="Search (disabled)" value="milk" placeholder="With clear" :enabled="false" />

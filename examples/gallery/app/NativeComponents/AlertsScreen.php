@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\NativeComponents;
 
+use App\Support\ThemeSync;
 use Illuminate\View\View;
 use Native\Mobile\Edge\NativeComponent;
 
@@ -22,6 +23,7 @@ final class AlertsScreen extends NativeComponent
 
     public function mount(): void
     {
+        ThemeSync::ensure();
         $this->resetToasts();
     }
 

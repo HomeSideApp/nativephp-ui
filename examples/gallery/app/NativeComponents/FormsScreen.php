@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\NativeComponents;
 
+use App\Support\ThemeSync;
 use Illuminate\View\View;
 use Native\Mobile\Edge\NativeComponent;
 
@@ -27,6 +28,68 @@ final class FormsScreen extends NativeComponent
 
     public string $date = '2026-12-16';
 
+    public bool $selectOpen = false;
+
+    public bool $errorSelectOpen = false;
+
+    public bool $dateOpen = false;
+
+    public int $viewYear = 2026;
+
+    public int $viewMonth = 12;
+
+    public function mount(): void
+    {
+        ThemeSync::ensure();
+    }
+
+    public function toggleSelect(): void
+    {
+        $this->selectOpen = ! $this->selectOpen;
+    }
+
+    public function dismissSelect(): void
+    {
+        $this->selectOpen = false;
+    }
+
+    public function toggleErrorSelect(): void
+    {
+        $this->errorSelectOpen = ! $this->errorSelectOpen;
+    }
+
+    public function dismissErrorSelect(): void
+    {
+        $this->errorSelectOpen = false;
+    }
+
+    public function toggleDate(): void
+    {
+        $this->dateOpen = ! $this->dateOpen;
+    }
+
+    public function dismissDate(): void
+    {
+        $this->dateOpen = false;
+    }
+
+    public function changeDateMonth(int $delta): void
+    {
+        $month = $this->viewMonth + $delta;
+        $year = $this->viewYear;
+
+        if ($month < 1) {
+            $month = 12;
+            $year--;
+        } elseif ($month > 12) {
+            $month = 1;
+            $year++;
+        }
+
+        $this->viewMonth = $month;
+        $this->viewYear = $year;
+    }
+
     public function goBack(): void
     {
         $this->back();
@@ -41,7 +104,14 @@ final class FormsScreen extends NativeComponent
     public function onSelectChanged(string $id): void
     {
         $this->selectValue = $id;
+        $this->selectOpen = false;
         $this->lastEvent = 'hs-select-field: value-changed='.$id;
+    }
+
+    public function onErrorSelectChanged(string $id): void
+    {
+        $this->errorSelectOpen = false;
+        $this->lastEvent = 'hs-select-field (error): value-changed='.$id;
     }
 
     public function onToggleChanged(bool $value): void
@@ -83,6 +153,7 @@ final class FormsScreen extends NativeComponent
     public function onDateChanged(string $value): void
     {
         $this->date = $value;
+        $this->dateOpen = false;
         $this->lastEvent = 'hs-date-field: value-changed='.$value;
     }
 
