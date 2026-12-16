@@ -15,9 +15,8 @@ Full licence texts ship next to the files in `resources/fonts/licenses/`.
 
 ## Lucide icons
 
-Icon geometry is derived from Lucide (https://lucide.dev), ISC licence. The closed catalog,
-version and licence text live under `resources/icons/` (see `resources/icons/LICENSE-lucide.txt`
-once the catalog lands with UI-004).
+Icon geometry is derived from Lucide (https://lucide.dev), ISC licence. The closed catalog (84 names, lucide-static 1.92.0) lives in `design/icon-map.json` and the copied
+licence text in `resources/icons/LICENSE-lucide.txt`.
 
 ## Runtime dependencies (not redistributed)
 
