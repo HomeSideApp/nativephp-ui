@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Support;
 
 use HomeSide\NativeUi\Support\Theme\NativeUiTheme;
+use Native\Mobile\Edge\TailwindParser;
 use Native\Mobile\UI\Theme;
 
 /**
@@ -71,5 +72,11 @@ final class ThemeMode
         };
 
         Theme::merge($payload);
+
+        // TailwindParser caches parsed class strings (keyed only by the class
+        // string), so a cached `bg-theme-*` would keep the previous hex after
+        // the palette swap. mobile-ui clears the cache only when registering
+        // the resolvers, never when tokens change.
+        TailwindParser::clearCache();
     }
 }

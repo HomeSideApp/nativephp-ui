@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\NativeComponents\Gallery;
 use App\Support\ThemeMode;
+use Native\Mobile\Edge\TailwindParser;
 use Native\Mobile\Testing\Native;
 use Tests\TestCase;
 
@@ -48,6 +49,17 @@ final class ThemeModeTest extends TestCase
 
         self::assertSame('#FBFCFA', config('native-ui.theme.light.background'));
         self::assertSame('#0B2F2F', config('native-ui.theme.dark.background'));
+    }
+
+    public function test_swapping_the_palette_re_resolves_cached_theme_classes(): void
+    {
+        $before = TailwindParser::parse('bg-theme-background');
+        self::assertSame('#FBFCFA', $before['bg'] ?? null);
+
+        ThemeMode::apply(ThemeMode::DARK);
+
+        $after = TailwindParser::parse('bg-theme-background');
+        self::assertSame('#0B2F2F', $after['bg'] ?? null);
     }
 
     public function test_gallery_button_cycles_the_mode(): void
