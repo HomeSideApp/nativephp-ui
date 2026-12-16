@@ -10,7 +10,7 @@
             <text class="text-base font-bold text-theme-on-surface">Light palette</text>
             @foreach ($light as $role => $hex)
                 <row class="w-full items-center gap-3">
-                    <column class="w-10 h-10 rounded-md border border-theme-outline" style="background-color: {{ $hex }}"></column>
+                    <column class="w-10 h-10 rounded-md border border-theme-outline bg-[{{ $hex }}]"></column>
                     <text class="text-sm text-theme-on-surface">{{ $role }}</text>
                     <text class="text-xs text-theme-on-surface-variant">{{ $hex }}</text>
                 </row>
@@ -21,7 +21,7 @@
             <text class="text-base font-bold text-theme-on-surface">Dark palette</text>
             @foreach ($dark as $role => $hex)
                 <row class="w-full items-center gap-3">
-                    <column class="w-10 h-10 rounded-md border border-theme-outline" style="background-color: {{ $hex }}"></column>
+                    <column class="w-10 h-10 rounded-md border border-theme-outline bg-[{{ $hex }}]"></column>
                     <text class="text-sm text-theme-on-surface">{{ $role }}</text>
                     <text class="text-xs text-theme-on-surface-variant">{{ $hex }}</text>
                 </row>
