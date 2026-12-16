@@ -72,7 +72,65 @@ final class ShoppingScreenTest extends TestCase
     public function test_disabled_tile_has_no_pressable(): void
     {
         Native::test(ShoppingScreen::class)
-            ->assertMissingElement('pressable', fn (array $n): bool => ($n['props']['ref'] ?? null) === 'disabled');
+            ->assertMissingElement('pressable', fn (array $n): bool => ($n['props']['ref'] ?? null) === 'manzanas');
+    }
+
+    public function test_shopping_list_cards_render_states_and_emit_intents(): void
+    {
+        Native::test(ShoppingScreen::class)
+            ->assertSee('Compra semanal')
+            ->assertSee('2 / 4 comprados')
+            ->assertSee('Hogar')
+            ->assertSee('Completada')
+            ->assertSee('Lista vacía')
+            ->assertSee('Lista nueva');
+
+        Native::test(ShoppingScreen::class)
+            ->tap('compra')
+            ->assertSet('lastEvent', 'hs-shopping-list-card: open-requested=compra');
+
+        // Long press is a distinct intent: it must not open the list.
+        Native::test(ShoppingScreen::class)
+            ->longPress('fiesta')
+            ->assertSet('lastEvent', 'hs-shopping-list-card: menu-requested=fiesta');
+
+        Native::test(ShoppingScreen::class)
+            ->tap('menu-vacia')
+            ->assertSet('lastEvent', 'hs-shopping-list-card: menu-requested=vacia');
+    }
+
+    public function test_category_headers_collapse_their_products(): void
+    {
+        Native::test(ShoppingScreen::class)
+            ->assertSee('Verduras')
+            ->assertSee('Zanahorias')
+            ->tap('verduras')
+            ->assertSet('lastEvent', 'hs-category-header: toggle-requested=verduras')
+            ->assertDontSee('Zanahorias')
+            ->tap('verduras')
+            ->assertSee('Zanahorias');
+    }
+
+    public function test_products_keep_stable_keys_when_reordered(): void
+    {
+        $component = Native::test(ShoppingScreen::class);
+        $before = (string) json_encode($component->tree());
+        $posHuevos = strpos($before, 'huevos');
+        $posManzanas = strpos($before, 'manzanas');
+        self::assertNotFalse($posHuevos);
+        self::assertNotFalse($posManzanas);
+        self::assertLessThan($posManzanas, $posHuevos, 'huevos renders before manzanas initially');
+
+        $component->tap('Reordenar (último al inicio)');
+        $after = (string) json_encode($component->tree());
+
+        self::assertStringContainsString('"key":"product-manzanas"', $after);
+        self::assertStringContainsString('"key":"product-huevos"', $after);
+        self::assertLessThan(
+            strpos($after, '"key":"product-huevos"'),
+            strpos($after, '"key":"product-manzanas"'),
+            'reordering moves manzanas before huevos while keeping their keys'
+        );
     }
 
     public function test_dropdown_opens_selects_and_emits_action(): void

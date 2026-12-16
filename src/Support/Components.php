@@ -29,8 +29,10 @@ use HomeSide\NativeUi\Components\Navigation\DropdownMenu;
 use HomeSide\NativeUi\Components\Navigation\SegmentedTabs;
 use HomeSide\NativeUi\Components\Navigation\WizardStepper;
 use HomeSide\NativeUi\Components\Recipes\RecipeCard;
+use HomeSide\NativeUi\Components\Shopping\CategoryHeader;
 use HomeSide\NativeUi\Components\Shopping\ProductRow;
 use HomeSide\NativeUi\Components\Shopping\ProductTile;
+use HomeSide\NativeUi\Components\Shopping\ShoppingListCard;
 
 /**
  * Canonical list of registered EDGE composite (Level A) components.
@@ -71,6 +73,8 @@ final class Components
             'hs-dropdown' => Dropdown::class,
             'hs-dropdown-menu' => DropdownMenu::class,
             'hs-recipe-card' => RecipeCard::class,
+            'hs-category-header' => CategoryHeader::class,
+            'hs-shopping-list-card' => ShoppingListCard::class,
             'hs-product-tile' => ProductTile::class,
             'hs-product-row' => ProductRow::class,
         ];

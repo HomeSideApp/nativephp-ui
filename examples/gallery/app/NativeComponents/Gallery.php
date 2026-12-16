@@ -81,6 +81,11 @@ final class Gallery extends NativeComponent
         $this->navigate('/gallery/shopping');
     }
 
+    public function openPerformance(): void
+    {
+        $this->navigate('/gallery/performance');
+    }
+
     public function render(): View
     {
         return view('native.gallery');

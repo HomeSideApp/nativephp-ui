@@ -1,21 +1,105 @@
 <column class="w-full h-full bg-theme-background">
-    <native:stack class="w-full h-full">
-    <native:column class="w-full h-full">
     <row class="w-full row items-center justify-between px-4 pt-3">
-        <text class="text-xl font-bold text-theme-on-background">Shopping kit</text>
+        <text class="text-xl font-bold text-theme-on-background">Shopping</text>
         <native:button size="sm" variant="ghost" @press="goBack">Back</native:button>
     </row>
 
     <scroll-view class="w-full flex-1">
         <column class="w-full gap-3 p-4">
 
-            <row class="w-full row items-start">
-                <native:hs-dropdown
-                    label="{{ $household === 'casa' ? 'Casa' : 'Piso playa' }}"
-                    icon="users"
-                    @toggle-requested="toggleHousehold"
+            <native:hs-dropdown
+                label="{{ $household === 'casa' ? 'Casa' : 'Piso playa' }}"
+                icon="users"
+                @toggle-requested="toggleHousehold"
+            />
+            @if ($householdOpen)
+                <native:hs-dropdown-menu
+                    :options="[['id' => 'casa', 'label' => 'Casa', 'icon' => 'home'], ['id' => 'playa', 'label' => 'Piso playa', 'icon' => 'sun']]"
+                    value="{{ $household }}"
+                    action-label="Crear nuevo hogar"
+                    :expanded="true"
+                    @select-requested="selectHousehold"
+                    @action-requested="createHousehold"
                 />
-            </row>
+            @endif
+
+            <text class="text-base font-bold text-theme-on-surface">Listas</text>
+            @foreach ($lists as $list)
+                <native:hs-shopping-list-card
+                    key="list-{{ $list['id'] }}"
+                    :list-id="$list['id']"
+                    :title="$list['title']"
+                    :completed="$list['completed']"
+                    :total="$list['total']"
+                    :scope-label="$list['scope']"
+                    :tint="$list['tint']"
+                    @open-requested="openList"
+                    @menu-requested="menuList"
+                />
+            @endforeach
+
+            <native:hs-separator />
+
+            <text class="text-base font-bold text-theme-on-surface">Compra semanal · cuadrícula</text>
+            @foreach ($grouped as $group)
+                <column class="w-full gap-2">
+                    <native:hs-category-header
+                        key="category-{{ $group['category']['id'] }}"
+                        :category-id="$group['category']['id']"
+                        :title="$group['category']['title']"
+                        :count="$group['count']"
+                        :expanded="$group['category']['expanded']"
+                        :tint="$group['category']['tint']"
+                        @toggle-requested="toggleCategory"
+                    />
+                    @if ($group['category']['expanded'])
+                        @foreach ($group['rows'] as $chunk)
+                            <row class="w-full gap-2">
+                                @foreach ($chunk as $item)
+                                    <native:hs-product-tile
+                                        key="product-{{ $item['id'] }}"
+                                        :item-id="$item['id']"
+                                        :title="$item['title']"
+                                        :quantity-label="$item['qty']"
+                                        :icon="$item['icon']"
+                                        :category-color="$item['color']"
+                                        :checked="$item['checked']"
+                                        :pending="$item['pending']"
+                                        :failed="$item['failed']"
+                                        :disabled="$item['disabled']"
+                                        @toggle-requested="toggleItem"
+                                        @edit-requested="editItem"
+                                    />
+                                @endforeach
+                            </row>
+                        @endforeach
+                    @endif
+                </column>
+            @endforeach
+
+            <native:hs-separator />
+
+            <text class="text-base font-bold text-theme-on-surface">Compra semanal · lista</text>
+            @foreach ($rows as $item)
+                <native:hs-product-row
+                    key="row-{{ $item['id'] }}"
+                    :item-id="$item['id']"
+                    :title="$item['title']"
+                    :quantity-label="$item['qty']"
+                    :icon="$item['icon']"
+                    :category-color="$item['color']"
+                    :checked="$item['checked']"
+                    :pending="$item['pending']"
+                    :failed="$item['failed']"
+                    :disabled="$item['disabled']"
+                    @toggle-requested="toggleItem"
+                    @edit-requested="editItem"
+                />
+            @endforeach
+
+            <native:hs-button label="Reordenar (último al inicio)" variant="secondary" size="sm" @pressed="moveLastToFirst" />
+
+            <native:hs-separator />
 
             <text class="text-base font-bold text-theme-on-surface">Recipe card (media)</text>
             <native:hs-recipe-card
@@ -50,37 +134,7 @@
                 @pressed="pressCard"
             />
 
-            <text class="text-base font-bold text-theme-on-surface">Food tiles</text>
-            <row class="w-full gap-2">
-                <native:hs-product-tile item-id="huevos" title="Huevos" quantity-label="6 ud" icon="egg" category-color="#42A5F5" :checked="$items['huevos']['checked']" :pending="$items['huevos']['pending']" :failed="$items['huevos']['failed']" @toggle-requested="toggleItem" @edit-requested="editItem" />
-                <native:hs-product-tile item-id="zanahorias" title="Zanahorias" quantity-label="500 g" icon="carrot" category-color="#26A69A" :checked="$items['zanahorias']['checked']" :pending="$items['zanahorias']['pending']" :failed="$items['zanahorias']['failed']" @toggle-requested="toggleItem" @edit-requested="editItem" />
-                <native:hs-product-tile item-id="pan" title="Pan" quantity-label="1 barra" icon="croissant" category-color="#FFA726" :checked="$items['pan']['checked']" :pending="$items['pan']['pending']" :failed="$items['pan']['failed']" @toggle-requested="toggleItem" @edit-requested="editItem" />
-            </row>
-            <row class="w-full gap-2">
-                <native:hs-product-tile item-id="leche" title="Leche" quantity-label="2 L" icon="milk" category-color="#42A5F5" :failed="true" @toggle-requested="toggleItem" @edit-requested="editItem" />
-                <native:hs-product-tile item-id="disabled" title="Disabled" quantity-label="1 ud" icon="apple" category-color="not-a-hex" :disabled="true" />
-            </row>
-
-            <text class="text-base font-bold text-theme-on-surface">Food rows</text>
-            <native:hs-product-row item-id="huevos" title="Huevos" quantity-label="6 ud" icon="egg" category-color="#42A5F5" :checked="$items['huevos']['checked']" @toggle-requested="toggleItem" @edit-requested="editItem" />
-            <native:hs-product-row item-id="pan" title="Pan" quantity-label="1 barra" icon="croissant" category-color="#FFA726" :pending="$items['pan']['pending']" @toggle-requested="toggleItem" @edit-requested="editItem" />
-
             <text class="text-sm text-theme-on-surface">Last event: {{ $lastEvent }}</text>
         </column>
     </scroll-view>
-    </native:column>
-
-    @if ($householdOpen)
-        <native:column class="absolute top-[112] left-4 w-[260]">
-            <native:hs-dropdown-menu
-                :options="[['id' => 'casa', 'label' => 'Casa', 'icon' => 'home'], ['id' => 'playa', 'label' => 'Piso playa', 'icon' => 'sun']]"
-                value="{{ $household }}"
-                action-label="Crear nuevo hogar"
-                :expanded="true"
-                @select-requested="selectHousehold"
-                @action-requested="createHousehold"
-            />
-        </native:column>
-    @endif
-    </native:stack>
 </column>
