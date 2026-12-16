@@ -10,7 +10,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.3",
-        "homeside/nativephp-ui": "@dev",
+        "homeside/nativephp-ui": "dev-feat/mvp-android-first",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0",
         "nativephp/mobile": "^4.9",
@@ -91,12 +91,8 @@
     "prefer-stable": true,
     "repositories": [
         {
-            "name": "homeside-ui",
-            "type": "path",
-            "url": "../../",
-            "options": {
-                "symlink": false
-            }
+            "type": "vcs",
+            "url": "/home/developer/nativephp-ui"
         }
     ]
 }
