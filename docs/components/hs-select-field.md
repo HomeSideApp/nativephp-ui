@@ -1,6 +1,6 @@
 # hs-select-field
 
-Trigger field with an overlay option list (`native:popover`), matching the HomeSide select prototype.
+Trigger field with an attached option panel that looks continuous with the field (full width, no gap, squared joint), matching the HomeSide select prototype.
 Level A (EDGE), class `HomeSide\NativeUi\Components\Forms\SelectField`. Introduced in 0.1.0 (UI-005); reworked to the prototype in UI-020.
 
 ## Props
