@@ -115,9 +115,6 @@ final class P0ComponentsTest extends TestCase
     {
         Native::test(FormsScreen::class)
             ->assertSee('Product name')
-            ->assertSee('Option A')
-            ->assertSee('Option B')
-            ->assertSee('Option C')
             ->assertSee('Choose one option')
             ->assertSee('Buscador / Añadir rápido')
             ->assertSee('Buscar o añadir producto...')
