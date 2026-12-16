@@ -18,11 +18,17 @@
             <divider />
 
             <text class="text-base font-bold text-theme-on-surface">Sizes 16 / 20 / 24 / 32</text>
-            <row class="w-full items-center gap-4">
+            <row class="w-full row items-end gap-4">
                 @foreach ($sizes as $size)
-                    <native:hs-icon name="home" :size="$size" tint="primary" />
+                    <column class="items-center gap-1">
+                        <native:hs-icon name="home" :size="$size" tint="primary" />
+                        <text class="text-xs text-theme-on-surface-variant">{{ $size }}</text>
+                    </column>
                 @endforeach
+            </row>
+            <row class="w-full row items-end gap-4">
                 <native:hs-icon name="home" size="24" tint="on-surface-variant" />
+                <native:hs-icon name="home" size="32" tint="on-surface-variant" />
             </row>
 
             <divider />

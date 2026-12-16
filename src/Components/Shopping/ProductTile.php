@@ -60,11 +60,30 @@ class ProductTile extends NativeComponent
         $this->emit('edit-requested', $this->itemId);
     }
 
+    /**
+     * Surface/outline values for a palette mode. Reads the consumer theme in
+     * config (kept in sync by Theme::merge, so the gallery's forced
+     * light/dark toggle swaps both slots), falling back to tokens.json.
+     *
+     * @return array<string, string>
+     */
+    private function modeTheme(string $mode): array
+    {
+        $configTheme = function_exists('app') && app()->bound('config')
+            ? config('native-ui.theme.'.$mode)
+            : null;
+
+        if (is_array($configTheme) && $configTheme !== []) {
+            return array_map('strval', $configTheme);
+        }
+
+        return Tokens::all()['color'][$mode];
+    }
+
     public function tintClasses(): string
     {
-        $tokens = Tokens::all();
-        $light = CategoryColor::resolve($this->categoryColor, $tokens['color']['light']);
-        $dark = CategoryColor::resolve($this->categoryColor, $tokens['color']['dark']);
+        $light = CategoryColor::resolve($this->categoryColor, $this->modeTheme('light'));
+        $dark = CategoryColor::resolve($this->categoryColor, $this->modeTheme('dark'));
 
         $tint = 'border bg-['.$light['tint'].'] dark:bg-['.$dark['tint'].'] border-['.$light['border'].'] dark:border-['.$dark['border'].']';
 

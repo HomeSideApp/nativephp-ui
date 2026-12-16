@@ -7,6 +7,7 @@ namespace App\NativeComponents;
 use App\Support\ThemeMode;
 use Illuminate\View\View;
 use Native\Mobile\Edge\NativeComponent;
+use Native\Mobile\UI\Theme;
 
 /**
  * Gallery index (UI-002 bootstrap).
@@ -22,6 +23,17 @@ final class Gallery extends NativeComponent
     public int $pressCount = 0;
 
     public string $themeMode = ThemeMode::SYSTEM;
+
+    public function mount(): void
+    {
+        // Re-push the effective theme to the native token store in a live
+        // request. The boot-time push can happen before the bridge is ready
+        // on some devices, leaving mobile-ui elements (progress bar, toggle,
+        // checkbox, date picker, inputs) on its fallback palette.
+        if (class_exists(Theme::class)) {
+            Theme::merge([]);
+        }
+    }
 
     public function cycleTheme(): void
     {

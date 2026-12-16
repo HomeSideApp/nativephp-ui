@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\NativeComponents\Gallery;
 use App\Support\ThemeMode;
+use HomeSide\NativeUi\Components\Shopping\ProductTile;
 use Native\Mobile\Edge\TailwindParser;
 use Native\Mobile\Testing\Native;
 use Tests\TestCase;
@@ -60,6 +61,38 @@ final class ThemeModeTest extends TestCase
 
         $after = TailwindParser::parse('bg-theme-background');
         self::assertSame('#0B2F2F', $after['bg'] ?? null);
+    }
+
+    public function test_product_tint_follows_the_forced_mode(): void
+    {
+        ThemeMode::apply(ThemeMode::LIGHT);
+
+        $tile = new ProductTile;
+        $tile->categoryColor = '#42A5F5';
+        $classes = $tile->tintClasses();
+
+        preg_match_all('/#[0-9A-F]{6}/', $classes, $matches);
+        $unique = array_unique($matches[0]);
+
+        // Forced light: both slots use the light surface, so the dark
+        // companion equals the light tint (no dark-on-light mismatch).
+        self::assertCount(2, $unique, $classes);
+        self::assertStringContainsString('dark:bg-[#E5F2FE]', $classes);
+    }
+
+    public function test_product_tint_keeps_light_and_dark_pair_in_system_mode(): void
+    {
+        ThemeMode::apply(ThemeMode::SYSTEM);
+
+        $tile = new ProductTile;
+        $tile->categoryColor = '#42A5F5';
+        $classes = $tile->tintClasses();
+
+        preg_match_all('/#[0-9A-F]{6}/', $classes, $matches);
+
+        self::assertCount(4, array_unique($matches[0]), 'system mode keeps distinct light + dark tints');
+        self::assertStringContainsString('bg-[#E5F2FE]', $classes);
+        self::assertStringNotContainsString('dark:bg-[#E5F2FE]', $classes);
     }
 
     public function test_gallery_button_cycles_the_mode(): void
