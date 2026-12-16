@@ -25,6 +25,7 @@ use HomeSide\NativeUi\Components\Foundation\SectionHeader;
 use HomeSide\NativeUi\Components\Foundation\Separator;
 use HomeSide\NativeUi\Components\Foundation\Text;
 use HomeSide\NativeUi\Components\Navigation\Dropdown;
+use HomeSide\NativeUi\Components\Navigation\DropdownMenu;
 use HomeSide\NativeUi\Components\Navigation\SegmentedTabs;
 use HomeSide\NativeUi\Components\Navigation\WizardStepper;
 use HomeSide\NativeUi\Components\Recipes\RecipeCard;
@@ -68,6 +69,7 @@ final class Components
             'hs-wizard-stepper' => WizardStepper::class,
             'hs-accordion-header' => AccordionHeader::class,
             'hs-dropdown' => Dropdown::class,
+            'hs-dropdown-menu' => DropdownMenu::class,
             'hs-recipe-card' => RecipeCard::class,
             'hs-product-tile' => ProductTile::class,
             'hs-product-row' => ProductRow::class,

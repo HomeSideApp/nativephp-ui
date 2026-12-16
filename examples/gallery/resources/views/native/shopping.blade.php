@@ -1,4 +1,6 @@
 <column class="w-full h-full bg-theme-background">
+    <native:stack class="w-full h-full">
+    <native:column class="w-full h-full">
     <row class="w-full row items-center justify-between px-4 pt-3">
         <text class="text-xl font-bold text-theme-on-background">Shopping kit</text>
         <native:button size="sm" variant="ghost" @press="goBack">Back</native:button>
@@ -7,17 +9,13 @@
     <scroll-view class="w-full flex-1">
         <column class="w-full gap-3 p-4">
 
-            <native:hs-dropdown
-                label="{{ $household === 'casa' ? 'Casa' : 'Piso playa' }}"
-                icon="users"
-                :options="[['id' => 'casa', 'label' => 'Casa', 'icon' => 'home'], ['id' => 'playa', 'label' => 'Piso playa', 'icon' => 'sun']]"
-                value="{{ $household }}"
-                action-label="Crear nuevo hogar"
-                :expanded="$householdOpen"
-                @toggle-requested="toggleHousehold"
-                @select-requested="selectHousehold"
-                @action-requested="createHousehold"
-            />
+            <row class="w-full row items-start">
+                <native:hs-dropdown
+                    label="{{ $household === 'casa' ? 'Casa' : 'Piso playa' }}"
+                    icon="users"
+                    @toggle-requested="toggleHousehold"
+                />
+            </row>
 
             <text class="text-base font-bold text-theme-on-surface">Recipe card (media)</text>
             <native:hs-recipe-card
@@ -70,4 +68,19 @@
             <text class="text-sm text-theme-on-surface">Last event: {{ $lastEvent }}</text>
         </column>
     </scroll-view>
+    </native:column>
+
+    @if ($householdOpen)
+        <native:column class="absolute top-[96] left-4 w-[260]">
+            <native:hs-dropdown-menu
+                :options="[['id' => 'casa', 'label' => 'Casa', 'icon' => 'home'], ['id' => 'playa', 'label' => 'Piso playa', 'icon' => 'sun']]"
+                value="{{ $household }}"
+                action-label="Crear nuevo hogar"
+                :expanded="true"
+                @select-requested="selectHousehold"
+                @action-requested="createHousehold"
+            />
+        </native:column>
+    @endif
+    </native:stack>
 </column>
