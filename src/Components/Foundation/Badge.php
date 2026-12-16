@@ -22,6 +22,8 @@ final class Badge extends NativeComponent
 
     public string $icon = '';
 
+    public bool $dot = false;
+
     public function normalizedTone(): string
     {
         return in_array($this->tone, self::TONES, true) ? $this->tone : 'neutral';

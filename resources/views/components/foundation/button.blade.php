@@ -1,10 +1,10 @@
 @php
-    $variant = $variant === 'primary' || $variant === 'secondary' || $variant === 'ghost' || $variant === 'destructive' ? $variant : 'primary';
-    $size = $size === 'sm' ? 'sm' : 'md';
+    $variant = in_array($normalizedVariant, ['primary', 'secondary', 'ghost', 'destructive', 'outline'], true) ? $normalizedVariant : 'primary';
+    $size = $normalizedSize === 'sm' ? 'sm' : 'md';
     $iconName = $resolvedIconName;
     $interactive = ! $disabled && ! $busy;
 @endphp
-@if ($iconName === '')
+@if ($iconName === '' && $variant !== 'outline')
     <native:button
         variant="{{ $variant }}"
         size="{{ $size }}"
@@ -17,6 +17,7 @@
             'primary' => 'bg-theme-primary text-theme-on-primary',
             'destructive' => 'bg-theme-destructive text-theme-on-destructive',
             'secondary' => 'bg-theme-secondary text-theme-on-secondary',
+            'outline' => 'border border-theme-outline bg-theme-surface text-theme-on-surface',
             default => 'bg-theme-background text-theme-primary',
         };
         $pad = $size === 'sm' ? 'px-3 py-2' : 'px-4 py-3';
@@ -24,14 +25,16 @@
             'primary' => 'on-primary',
             'destructive' => 'on-destructive',
             'secondary' => 'on-secondary',
-            default => 'primary',
+            default => 'on-surface',
         };
-        $classes = 'row items-center justify-center gap-2 rounded-full '.$pad.' '.$bg.(! $interactive ? ' opacity-50' : '');
+        $classes = 'w-full row items-center justify-center gap-2 rounded-md '.$pad.' '.$bg.(! $interactive ? ' opacity-50' : '');
     @endphp
     <native:pressable @press="requestPress" class="{{ $classes }}">
         <native:row class="row items-center justify-center gap-2">
-            <native:hs-icon name="{{ $iconName }}" size="20" tint="{{ $tint }}" />
-            <native:text class="text-sm font-semibold">{{ $label }}</native:text>
+            @if ($iconName !== '')
+                <native:hs-icon name="{{ $iconName }}" size="16" tint="{{ $tint }}" />
+            @endif
+            <native:text class="text-sm font-semibold {{ $variant === 'outline' ? 'text-theme-on-surface' : '' }}">{{ $label }}</native:text>
         </native:row>
     </native:pressable>
 @endif

@@ -22,6 +22,10 @@ final class IconButton extends NativeComponent
 
     public bool $disabled = false;
 
+    public string $variant = 'ghost';
+
+    public string $shape = 'rounded';
+
     public function resolvedIcon(): string
     {
         return IconCatalog::resolve($this->icon);
@@ -41,6 +45,8 @@ final class IconButton extends NativeComponent
         return view('homeside-ui::components.foundation.icon-button', [
             'resolvedIconName' => $this->resolvedIcon(),
             'pixelSize' => $this->size === 'sm' ? 20 : 24,
+            'normalizedVariant' => in_array($this->variant, ['ghost', 'outline', 'primary'], true) ? $this->variant : 'ghost',
+            'normalizedShape' => $this->shape === 'circle' ? 'circle' : 'rounded',
         ]);
     }
 }

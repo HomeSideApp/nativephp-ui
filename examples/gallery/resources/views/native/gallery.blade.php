@@ -48,5 +48,6 @@
     <row class="w-full gap-2">
         <native:button variant="secondary" size="sm" @press="openFeedback">Feedback</native:button>
         <native:button variant="secondary" size="sm" @press="openNavigation">Navigation</native:button>
+        <native:button variant="secondary" size="sm" @press="openAlerts">Alerts</native:button>
     </row>
 </column>

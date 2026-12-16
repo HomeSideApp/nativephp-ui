@@ -2,6 +2,7 @@
 
 namespace HomeSide\NativeUi\Components\Navigation;
 
+use HomeSide\NativeUi\Support\Icon\IconCatalog;
 use Illuminate\View\View;
 use Native\Mobile\Edge\NativeComponent;
 
@@ -13,21 +14,24 @@ use Native\Mobile\Edge\NativeComponent;
  */
 final class SegmentedTabs extends NativeComponent
 {
-    /** @var array<int, array{id: string, label: string}> */
+    /** @var array<int, array{id: string, label: string, icon?: string}> */
     public array $options = [];
 
     public string $value = '';
 
     public bool $enabled = true;
 
-    /** @return array<int, array{id: string, label: string}> */
+    /** @return array<int, array{id: string, label: string, icon: string}> */
     public function normalizedOptions(): array
     {
         $normalized = [];
 
         foreach ($this->options as $option) {
             if (is_array($option) && isset($option['id'], $option['label'])) {
-                $normalized[] = ['id' => (string) $option['id'], 'label' => (string) $option['label']];
+                $icon = isset($option['icon']) && is_string($option['icon']) && $option['icon'] !== ''
+                    ? IconCatalog::resolve($option['icon'])
+                    : '';
+                $normalized[] = ['id' => (string) $option['id'], 'label' => (string) $option['label'], 'icon' => $icon];
             }
         }
 

@@ -65,6 +65,11 @@ final class Gallery extends NativeComponent
         $this->navigate('/gallery/navigation');
     }
 
+    public function openAlerts(): void
+    {
+        $this->navigate('/gallery/alerts');
+    }
+
     public function render(): View
     {
         return view('native.gallery');

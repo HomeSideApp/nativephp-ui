@@ -27,6 +27,12 @@ final class Field extends NativeComponent
 
     public string $keyboard = 'text';
 
+    public string $prefix = '';
+
+    public string $suffix = '';
+
+    public bool $multiline = false;
+
     public function handleChange(string $value): void
     {
         if ($this->disabled) {

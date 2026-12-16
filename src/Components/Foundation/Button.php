@@ -16,7 +16,7 @@ use Native\Mobile\Edge\NativeComponent;
  */
 final class Button extends NativeComponent
 {
-    public const VARIANTS = ['primary', 'secondary', 'ghost', 'destructive'];
+    public const VARIANTS = ['primary', 'secondary', 'ghost', 'destructive', 'outline'];
 
     public const SIZES = ['sm', 'md'];
 
@@ -69,6 +69,8 @@ final class Button extends NativeComponent
     {
         return view('homeside-ui::components.foundation.button', [
             'resolvedIconName' => $this->resolvedIcon(),
+            'normalizedVariant' => $this->normalizedVariant(),
+            'normalizedSize' => $this->normalizedSize(),
         ]);
     }
 }

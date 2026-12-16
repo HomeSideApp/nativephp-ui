@@ -2,6 +2,7 @@
 
 namespace HomeSide\NativeUi\Components\Foundation;
 
+use HomeSide\NativeUi\Support\Icon\IconCatalog;
 use Illuminate\View\View;
 use Native\Mobile\Edge\NativeComponent;
 
@@ -27,6 +28,15 @@ final class Card extends NativeComponent
 
     public bool $pressable = true;
 
+    public string $icon = '';
+
+    public bool $selected = false;
+
+    public function resolvedIcon(): string
+    {
+        return $this->icon === '' ? '' : IconCatalog::resolve($this->icon);
+    }
+
     public function requestPress(): void
     {
         if ($this->disabled || ! $this->pressable) {
@@ -38,6 +48,8 @@ final class Card extends NativeComponent
 
     public function render(): View
     {
-        return view('homeside-ui::components.foundation.card');
+        return view('homeside-ui::components.foundation.card', [
+            'resolvedIconName' => $this->resolvedIcon(),
+        ]);
     }
 }

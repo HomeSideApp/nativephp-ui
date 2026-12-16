@@ -7,8 +7,11 @@
         value="{{ $value }}"
         placeholder="{{ $placeholder }}"
         supporting="{{ $error }}"
+        prefix="{{ $prefix }}"
+        suffix="{{ $suffix }}"
         keyboard="{{ $kb }}"
         :disabled="$disabled"
+        :multiline="$multiline"
         @change="handleChange"
         @submit="handleSubmit"
     />

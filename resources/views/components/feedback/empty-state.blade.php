@@ -1,10 +1,14 @@
-<native:column class="w-full column items-center gap-2 p-6">
-    <native:hs-icon name="{{ $resolvedIconName }}" size="40" tint="on-surface-variant" />
-    <native:text font="nunitosans-bold" class="text-xl text-theme-on-surface">{{ $title }}</native:text>
-    @if ($body !== '')
-        <native:text class="text-sm text-theme-on-surface-variant">{{ $body }}</native:text>
-    @endif
-    @if ($actionLabel !== '')
-        <native:button variant="secondary" size="sm" @press="requestAction">{{ $actionLabel }}</native:button>
-    @endif
+<native:column class="w-full gap-2 rounded-lg border border-dashed border-theme-outline bg-theme-surface p-5">
+    <native:column class="w-full column items-center gap-2">
+        <native:column class="w-11 h-11 items-center justify-center rounded-full bg-theme-secondary">
+            <native:hs-icon name="{{ $resolvedIconName }}" size="20" tint="primary" />
+        </native:column>
+        <native:text font="nunitosans-bold" class="text-xl text-theme-on-surface">{{ $title }}</native:text>
+        @if ($body !== '')
+            <native:text class="text-sm text-theme-on-surface-variant">{{ $body }}</native:text>
+        @endif
+        @if ($actionLabel !== '')
+            <native:button variant="primary" size="sm" @press="requestAction">{{ $actionLabel }}</native:button>
+        @endif
+    </native:column>
 </native:column>

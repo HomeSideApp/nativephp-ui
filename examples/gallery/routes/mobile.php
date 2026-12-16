@@ -1,5 +1,6 @@
 <?php
 
+use App\NativeComponents\AlertsScreen;
 use App\NativeComponents\FeedbackScreen;
 use App\NativeComponents\FormsScreen;
 use App\NativeComponents\FoundationScreen;
@@ -29,3 +30,4 @@ Route::native('/gallery/foundation', FoundationScreen::class)->name('gallery.fou
 Route::native('/gallery/forms', FormsScreen::class)->name('gallery.forms');
 Route::native('/gallery/feedback', FeedbackScreen::class)->name('gallery.feedback');
 Route::native('/gallery/navigation', NavigationScreen::class)->name('gallery.navigation');
+Route::native('/gallery/alerts', AlertsScreen::class)->name('gallery.alerts');

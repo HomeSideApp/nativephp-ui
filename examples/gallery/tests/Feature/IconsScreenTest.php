@@ -17,7 +17,7 @@ final class IconsScreenTest extends TestCase
             ->assertSee('not-a-real-icon')
             ->assertSee('home')
             ->assertSee('zoom-in')
-            ->assertSee('Catalog (84)');
+            ->assertSee('Catalog (91)');
     }
 
     public function test_wire_props_are_validated_before_reaching_the_renderer(): void
@@ -35,6 +35,6 @@ final class IconsScreenTest extends TestCase
 
     public function test_the_catalog_stays_closed(): void
     {
-        self::assertCount(84, IconCatalog::names());
+        self::assertCount(91, IconCatalog::names());
     }
 }

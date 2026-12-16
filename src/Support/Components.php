@@ -2,13 +2,20 @@
 
 namespace HomeSide\NativeUi\Support;
 
+use HomeSide\NativeUi\Components\Feedback\ConfirmDialog;
 use HomeSide\NativeUi\Components\Feedback\EmptyState;
 use HomeSide\NativeUi\Components\Feedback\ErrorState;
 use HomeSide\NativeUi\Components\Feedback\LoadingState;
+use HomeSide\NativeUi\Components\Feedback\Toast;
+use HomeSide\NativeUi\Components\Forms\CheckboxRow;
+use HomeSide\NativeUi\Components\Forms\ColorPicker;
+use HomeSide\NativeUi\Components\Forms\DateField;
 use HomeSide\NativeUi\Components\Forms\Field;
 use HomeSide\NativeUi\Components\Forms\SearchBar;
 use HomeSide\NativeUi\Components\Forms\SelectField;
+use HomeSide\NativeUi\Components\Forms\Stepper;
 use HomeSide\NativeUi\Components\Forms\Toggle;
+use HomeSide\NativeUi\Components\Foundation\AccordionHeader;
 use HomeSide\NativeUi\Components\Foundation\Badge;
 use HomeSide\NativeUi\Components\Foundation\Button;
 use HomeSide\NativeUi\Components\Foundation\Card;
@@ -18,6 +25,7 @@ use HomeSide\NativeUi\Components\Foundation\SectionHeader;
 use HomeSide\NativeUi\Components\Foundation\Separator;
 use HomeSide\NativeUi\Components\Foundation\Text;
 use HomeSide\NativeUi\Components\Navigation\SegmentedTabs;
+use HomeSide\NativeUi\Components\Navigation\WizardStepper;
 
 /**
  * Canonical list of registered EDGE composite (Level A) components.
@@ -47,6 +55,14 @@ final class Components
             'hs-select-field' => SelectField::class,
             'hs-toggle' => Toggle::class,
             'hs-segmented-tabs' => SegmentedTabs::class,
+            'hs-toast' => Toast::class,
+            'hs-confirm-dialog' => ConfirmDialog::class,
+            'hs-checkbox-row' => CheckboxRow::class,
+            'hs-stepper' => Stepper::class,
+            'hs-color-picker' => ColorPicker::class,
+            'hs-date-field' => DateField::class,
+            'hs-wizard-stepper' => WizardStepper::class,
+            'hs-accordion-header' => AccordionHeader::class,
         ];
     }
 }

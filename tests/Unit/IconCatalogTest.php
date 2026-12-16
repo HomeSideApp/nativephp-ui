@@ -10,11 +10,11 @@ use PHPUnit\Framework\TestCase;
 
 final class IconCatalogTest extends TestCase
 {
-    public function test_catalog_contains_all_84_reference_icons_with_geometry(): void
+    public function test_catalog_contains_all_reference_icons_with_geometry(): void
     {
         $names = IconCatalog::names();
 
-        self::assertCount(84, $names);
+        self::assertCount(91, $names);
 
         foreach ($names as $name) {
             $paths = IconCatalog::paths($name);
