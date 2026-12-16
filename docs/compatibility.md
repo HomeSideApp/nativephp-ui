@@ -39,7 +39,7 @@ is a version floor, not a support claim.
 | `hs-text` | A | 4.9.0 / 0.11.0 | pending | pending | `native:text` | — |
 | `hs-button` | A | 4.9.0 / 0.11.0 | pending | pending | `native:button` | — |
 | `hs-badge` | A | 4.9.0 / 0.11.0 | pending | pending | `native:badge` / `native:chip` | — |
-| `hs-card` | A | 4.9.0 / 0.11.0 | pending | pending | `native:column` + `native:pressable` | — |
+| `hs-card` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:column` + `native:pressable` | — |
 | `hs-icon-button` | A | 4.9.0 / 0.11.0 | pending | pending | `native:pressable` + `hs-icon` | IOS-002 (icon only) |
 | `hs-section-header` | A | 4.9.0 / 0.11.0 | pending | pending | `native:row` + `native:text` | — |
 | `hs-empty-state` | A | 4.9.0 / 0.11.0 | pending | pending | `native:column` + `hs-icon` | IOS-002 (icon only) |
