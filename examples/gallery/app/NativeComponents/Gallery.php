@@ -31,6 +31,11 @@ final class Gallery extends NativeComponent
         $this->navigate('/gallery/tokens');
     }
 
+    public function openIcons(): void
+    {
+        $this->navigate('/gallery/icons');
+    }
+
     public function render(): View
     {
         return view('native.gallery');

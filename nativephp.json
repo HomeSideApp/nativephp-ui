@@ -6,7 +6,16 @@
     "platforms": [
         "android"
     ],
-    "components": [],
+    "components": [
+        {
+            "type": "hs_icon",
+            "element": "HomeSide\\NativeUi\\Elements\\HsIcon",
+            "blade": "HomeSide\\NativeUi\\Blade\\HsIcon",
+            "android_renderer": "cloud.homeside.plugins.ui.HsIconRenderer",
+            "self_closing": true,
+            "element_events": []
+        }
+    ],
     "android": {
         "min_version": 29,
         "dependencies": {
