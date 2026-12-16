@@ -28,6 +28,8 @@ First alpha for Android (emulator API 35 validated; iOS not built).
 - Documentation: inventory, ADRs 0001–0005, theming, compatibility matrix with evidence log, one
   doc per component, getting started, testing, upstream proposal for `native:select`.
 - `examples/gallery` screenshots for every validated state in `docs/captures/`.
+- Laravel Boost guidelines (`resources/boost/guidelines/core.blade.php`) loaded by
+  `php artisan boost:install` in host apps.
 
 
 
