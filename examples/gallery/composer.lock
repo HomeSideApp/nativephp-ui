@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "93fcf0cc80c19a7fd9566fa6f749e442",
+    "content-hash": "210188d41d244fe6e4a950153e0cc4d2",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -1292,7 +1292,7 @@
             "dist": {
                 "type": "path",
                 "url": "../..",
-                "reference": "315b49179dbdf89e3f3c3ccc812e753152269097"
+                "reference": "33e92d774d4697c8556d18a40e6bb4cb7828861e"
             },
             "require": {
                 "illuminate/support": "^13.0",
@@ -1326,6 +1326,17 @@
                     "HomeSide\\NativeUi\\Tests\\": "tests/"
                 }
             },
+            "archive": {
+                "exclude": [
+                    "/examples",
+                    "/tests",
+                    "/docs",
+                    "/phpunit.xml",
+                    "/vendor",
+                    "/artifacts",
+                    "/build"
+                ]
+            },
             "scripts": {
                 "test": [
                     "phpunit"
@@ -1346,6 +1357,7 @@
                 "ui"
             ],
             "transport-options": {
+                "symlink": false,
                 "relative": true
             }
         },

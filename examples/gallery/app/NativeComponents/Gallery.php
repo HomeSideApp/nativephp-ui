@@ -26,6 +26,11 @@ final class Gallery extends NativeComponent
         $this->pressCount++;
     }
 
+    public function openTokens(): void
+    {
+        $this->navigate('/gallery/tokens');
+    }
+
     public function render(): View
     {
         return view('native.gallery');

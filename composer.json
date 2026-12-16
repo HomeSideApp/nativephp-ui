@@ -47,5 +47,16 @@
     },
     "config": {
         "sort-packages": true
+    },
+    "archive": {
+        "exclude": [
+            "/examples",
+            "/tests",
+            "/docs",
+            "/phpunit.xml",
+            "/vendor",
+            "/artifacts",
+            "/build"
+        ]
     }
 }

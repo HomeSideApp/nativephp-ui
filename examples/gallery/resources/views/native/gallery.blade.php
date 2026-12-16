@@ -32,4 +32,6 @@
     />
 
     <text class="text-sm text-theme-on-surface">Last event: {{ $lastEvent }} ({{ $pressCount }})</text>
+
+    <native:button variant="primary" size="md" @press="openTokens">Tokens →</native:button>
 </column>
