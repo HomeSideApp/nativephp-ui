@@ -10,3 +10,4 @@ examples/gallery/storage/*.log
 examples/gallery/.env
 *.log
 .DS_Store
+.phpunit.result.cache
