@@ -7,19 +7,23 @@ use Illuminate\View\View;
 use Native\Mobile\Edge\NativeComponent;
 
 /**
- * hs-date-field — calendar date picker (trigger + "Hoy" + overlay calendar),
- * matching the HomeSide datepicker prototype.
+ * hs-date-field — calendar date picker (trigger + "Hoy" + overlay calendar
+ * with a month/year picker), matching the HomeSide datepicker prototype.
  *
  * Props: label, value (YYYY-MM-DD), placeholder, min, max, expanded,
  *        view-year, view-month (1..12)
  * Events: toggle-requested, dismissed, month-changed (int -1/+1),
- *         value-changed (string YYYY-MM-DD)
+ *         view-changed (int year, int month), value-changed (string YYYY-MM-DD)
  */
 final class DateField extends NativeComponent
 {
     public const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
     public const MONTHS_SHORT = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+
+    public const FIRST_YEAR = 2016;
+
+    public const LAST_YEAR = 2036;
 
     public string $label = '';
 
@@ -37,13 +41,18 @@ final class DateField extends NativeComponent
 
     public int $viewMonth = 0;
 
+    /** Local presentation state: calendar grid vs month/year lists. */
+    public bool $ymMode = false;
+
     public function requestToggle(): void
     {
+        $this->ymMode = false;
         $this->emit('toggle-requested');
     }
 
     public function dismiss(): void
     {
+        $this->ymMode = false;
         $this->emit('dismissed');
     }
 
@@ -55,6 +64,43 @@ final class DateField extends NativeComponent
     public function monthNext(): void
     {
         $this->emit('month-changed', 1);
+    }
+
+    public function toggleYm(): void
+    {
+        $this->ymMode = ! $this->ymMode;
+    }
+
+    public function pickMonth(int $month): void
+    {
+        if ($month < 1 || $month > 12) {
+            return;
+        }
+
+        [$year] = $this->resolvedView();
+        $this->emit('view-changed', $year, $month);
+    }
+
+    public function pickYear(int $year): void
+    {
+        if ($year < self::FIRST_YEAR || $year > self::LAST_YEAR) {
+            return;
+        }
+
+        [, $month] = $this->resolvedView();
+        $this->emit('view-changed', $year, $month);
+    }
+
+    /** "Listo" in grid mode closes; in month/year mode it returns to the days grid. */
+    public function done(): void
+    {
+        if ($this->ymMode) {
+            $this->ymMode = false;
+
+            return;
+        }
+
+        $this->emit('dismissed');
     }
 
     public function pick(string $date): void
@@ -138,6 +184,32 @@ final class DateField extends NativeComponent
         return ucfirst(self::MONTHS[$month - 1]).' '.$year;
     }
 
+    /** @return list<array{number: int, label: string, selected: bool}> */
+    public function monthOptions(): array
+    {
+        [, $current] = $this->resolvedView();
+        $out = [];
+
+        foreach (self::MONTHS as $index => $name) {
+            $out[] = ['number' => $index + 1, 'label' => $name, 'selected' => $index + 1 === $current];
+        }
+
+        return $out;
+    }
+
+    /** @return list<array{year: int, selected: bool}> */
+    public function yearOptions(): array
+    {
+        [$current] = $this->resolvedView();
+        $years = array_unique(array_merge(range(self::FIRST_YEAR, self::LAST_YEAR), [$current]));
+        sort($years);
+
+        return array_map(
+            fn (int $year): array => ['year' => $year, 'selected' => $year === $current],
+            $years
+        );
+    }
+
     /** @return array{0: int, 1: int} */
     private function resolvedView(): array
     {
@@ -173,6 +245,9 @@ final class DateField extends NativeComponent
             'weeks' => $this->weeks(),
             'monthLabel' => $this->monthLabel(),
             'weekdays' => ['L', 'M', 'X', 'J', 'V', 'S', 'D'],
+            'monthOptions' => $this->monthOptions(),
+            'yearOptions' => $this->yearOptions(),
+            'doneLabel' => $this->ymMode ? 'Ver días' : 'Listo',
         ]);
     }
 }

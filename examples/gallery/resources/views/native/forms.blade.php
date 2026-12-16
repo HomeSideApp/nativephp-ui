@@ -25,7 +25,7 @@
 
             <native:hs-color-picker label="Selector de color (categorías)" :colors="$swatches" value="{{ $categoryColor }}" @value-changed="onColorChanged" />
 
-            <native:hs-date-field label="Fecha" value="{{ $date }}" placeholder="Elegir fecha" :expanded="$dateOpen" :view-year="$viewYear" :view-month="$viewMonth" @toggle-requested="toggleDate" @dismissed="dismissDate" @month-changed="changeDateMonth" @value-changed="onDateChanged" />
+            <native:hs-date-field label="Fecha" value="{{ $date }}" placeholder="Elegir fecha" :expanded="$dateOpen" :view-year="$viewYear" :view-month="$viewMonth" @toggle-requested="toggleDate" @dismissed="dismissDate" @month-changed="changeDateMonth" @view-changed="onDateViewChanged" @value-changed="onDateChanged" />
 
             <native:hs-search-bar label="Buscador / Añadir rápido" value="{{ $searchValue }}" placeholder="Buscar o añadir producto..." @value-changed="onSearchChanged" @cleared="onSearchCleared" />
             <native:hs-search-bar label="Search (disabled)" value="milk" placeholder="With clear" :enabled="false" />
