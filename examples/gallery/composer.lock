@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "50a4b6d4e0ecb9f523755b2c2850134e",
+    "content-hash": "0a863e2f672e875e0f0fb3692bd73a0d",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -1288,11 +1288,11 @@
         },
         {
             "name": "homeside/nativephp-ui",
-            "version": "dev-main",
+            "version": "dev-develop",
             "source": {
                 "type": "git",
                 "url": "/home/developer/nativephp-ui",
-                "reference": "ac80a2a15562e38052bfc1a51c7979c5b6d010ba"
+                "reference": "417cc86a98b056d420d5e3d6bc56183bceae2e43"
             },
             "require": {
                 "illuminate/support": "^13.0",
@@ -1357,7 +1357,7 @@
                 "nativephp",
                 "ui"
             ],
-            "time": "2026-12-16T15:05:06+00:00"
+            "time": "2026-12-16T15:19:51+00:00"
         },
         {
             "name": "laravel/framework",

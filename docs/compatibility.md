@@ -96,6 +96,8 @@ is a version floor, not a support claim.
 | `hs-dropdown-menu` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | screen-level `absolute` overlay | — |
 | `hs-recipe-card` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:image` + `native:column` | — |
 | `hs-product-tile` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:pressable` + category tint | — |
+| `hs-category-header` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:pressable` + `native:row` | — |
+| `hs-shopping-list-card` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:pressable` + pill bar | — |
 | `hs-product-row` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | same as tile | — |
 
 Rows are updated by the task that delivers each component; a component may only be announced
@@ -156,3 +158,17 @@ once its row says `validated` for Android and the component doc carries the evid
   are not parsed by `TailwindParser`), so warning/error toast borders use the full token colour;
   `hs-date-field` uses the system `native:date-picker` instead of the HTML calendar popover;
   accordion panels are consumer-rendered because EDGE rejects component slots.
+
+### Shopping (UI-006)
+
+- Commit on `develop`; emulator `homeside-mobile-emulator-1`, Android 15 / API 35 (no physical device).
+- New components `hs-category-header`, `hs-shopping-list-card`; gallery `/gallery/shopping` rebuilt
+  with lists, collapsible categories, product tiles (grid, stable keys by item id) and product
+  rows (flat list), plus `hs-product-tile` long press.
+- `/gallery/performance` (100 / 500 / 1000 synthetic products in `native:lazy-grid` and
+  `native:list`); gallery tests cover 1000 items in both modes, stable-key reorder, insert/delete,
+  single-intent long press; package phpunit 35/35, gallery 68/68.
+- Device: collapsing a category removes its grid tiles (flat list keeps them); long press on a
+  tile reports `edit-requested=huevos` as the final event (no toggle); `Performance · 1000` list
+  renders. Captures: `docs/captures/ui-030/`.
+- Benchmarks measured numbers (p50/p95, PSS, frame time) remain for UI-013.

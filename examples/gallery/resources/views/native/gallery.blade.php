@@ -16,13 +16,15 @@
                 <native:button variant="primary" size="sm" @press="openIcons">Icons →</native:button>
                 <native:button variant="primary" size="sm" @press="openAlerts">Alerts →</native:button>
                 <native:button variant="primary" size="sm" @press="openShopping">Shopping →</native:button>
-                <native:button variant="secondary" size="sm" @press="openPerformance">Perf</native:button>
             </row>
             <row class="w-full gap-2">
                 <native:button variant="secondary" size="sm" @press="openFoundation">Foundation</native:button>
                 <native:button variant="secondary" size="sm" @press="openForms">Forms</native:button>
                 <native:button variant="secondary" size="sm" @press="openFeedback">Feedback</native:button>
+            </row>
+            <row class="w-full gap-2">
                 <native:button variant="secondary" size="sm" @press="openNavigation">Navigation</native:button>
+                <native:button variant="secondary" size="sm" @press="openPerformance">Perf</native:button>
             </row>
 
             <text class="text-base font-bold text-theme-on-surface">hs-card</text>

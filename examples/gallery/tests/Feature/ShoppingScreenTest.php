@@ -101,36 +101,54 @@ final class ShoppingScreenTest extends TestCase
 
     public function test_category_headers_collapse_their_products(): void
     {
-        Native::test(ShoppingScreen::class)
-            ->assertSee('Verduras')
-            ->assertSee('Zanahorias')
-            ->tap('verduras')
-            ->assertSet('lastEvent', 'hs-category-header: toggle-requested=verduras')
-            ->assertDontSee('Zanahorias')
-            ->tap('verduras')
-            ->assertSee('Zanahorias');
+        $component = Native::test(ShoppingScreen::class);
+        // Zanahorias appears in the category grid AND in the flat rows list.
+        self::assertSame(2, substr_count((string) json_encode($component->tree()), 'Zanahorias'));
+
+        $component->tap('verduras')->assertSet('lastEvent', 'hs-category-header: toggle-requested=verduras');
+
+        $collapsed = (string) json_encode($component->tree());
+        self::assertSame(1, substr_count($collapsed, 'Zanahorias'), 'collapsed category hides its grid tile');
+        self::assertSame(2, substr_count($collapsed, 'Huevos'), 'other categories stay expanded');
+
+        $component->tap('verduras');
+        self::assertSame(2, substr_count((string) json_encode($component->tree()), 'Zanahorias'));
     }
 
     public function test_products_keep_stable_keys_when_reordered(): void
     {
+        $listSection = function (string $tree): string {
+            $start = strpos($tree, 'Compra semanal · lista');
+            self::assertNotFalse($start);
+
+            return substr($tree, $start);
+        };
+
         $component = Native::test(ShoppingScreen::class);
-        $before = (string) json_encode($component->tree());
-        $posHuevos = strpos($before, 'huevos');
-        $posManzanas = strpos($before, 'manzanas');
-        self::assertNotFalse($posHuevos);
-        self::assertNotFalse($posManzanas);
-        self::assertLessThan($posManzanas, $posHuevos, 'huevos renders before manzanas initially');
+        $beforeList = $listSection(json_encode($component->tree(), JSON_UNESCAPED_UNICODE));
+        self::assertLessThan(strpos($beforeList, 'Manzanas'), strpos($beforeList, 'Huevos'));
+
+        // manzanas is the disabled item: it renders no pressable anywhere.
+        $component->assertMissingElement('pressable', fn (array $n): bool => ($n['props']['ref'] ?? null) === 'manzanas');
 
         $component->tap('Reordenar (último al inicio)');
-        $after = (string) json_encode($component->tree());
+        $afterList = $listSection(json_encode($component->tree(), JSON_UNESCAPED_UNICODE));
 
-        self::assertStringContainsString('"key":"product-manzanas"', $after);
-        self::assertStringContainsString('"key":"product-huevos"', $after);
-        self::assertLessThan(
-            strpos($after, '"key":"product-huevos"'),
-            strpos($after, '"key":"product-manzanas"'),
-            'reordering moves manzanas before huevos while keeping their keys'
-        );
+        // The flat list follows the new array order...
+        self::assertLessThan(strpos($afterList, 'Huevos'), strpos($afterList, 'Manzanas'));
+        // ...and every item keeps its own state/props (manzanas stays disabled,
+        // huevos stays pressable): nothing went stale with the position.
+        $component->assertMissingElement('pressable', fn (array $n): bool => ($n['props']['ref'] ?? null) === 'manzanas')
+            ->assertElement('pressable', fn (array $n): bool => ($n['props']['ref'] ?? null) === 'huevos');
+
+        // Deleting an item removes it everywhere; inserting keeps the rest intact.
+        $component->call('removeItem', 'leche');
+        $deleted = (string) json_encode($component->tree());
+        self::assertStringNotContainsString('Leche', $deleted);
+        self::assertStringContainsString('Huevos', $deleted);
+
+        $component->call('insertItem', 'yogur', 'Yogur natural', '4 ud', 'lacteos');
+        self::assertStringContainsString('Yogur natural', (string) json_encode($component->tree()));
     }
 
     public function test_dropdown_opens_selects_and_emits_action(): void

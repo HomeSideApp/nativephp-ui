@@ -112,6 +112,27 @@ final class ShoppingScreen extends NativeComponent
     }
 
     /** Moves the last item to the front to prove stable keys survive reordering. */
+    public function removeItem(string $id): void
+    {
+        unset($this->items[$id]);
+    }
+
+    public function insertItem(string $id, string $title, string $qty, string $category): void
+    {
+        $this->items[$id] = [
+            'id' => $id,
+            'title' => $title,
+            'qty' => $qty,
+            'icon' => 'milk',
+            'color' => '#42A5F5',
+            'category' => $category,
+            'checked' => false,
+            'pending' => false,
+            'failed' => false,
+            'disabled' => false,
+        ];
+    }
+
     public function openRecipe(string $id): void
     {
         $this->lastEvent = 'hs-recipe-card: open-requested='.$id;

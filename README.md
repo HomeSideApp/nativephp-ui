@@ -13,12 +13,13 @@ nothing here claims validated iOS support yet (per-component state lives in
 - **Design tokens** — `design/tokens.json` (single source of truth: colour roles light/dark with
   measured WCAG AA pairs, radii, spacing, typography, motion) plus bundled OFL fonts
   (Inter, Nunito Sans, JetBrains Mono).
-- **26 composite (Level A) components** registered with `ComponentRegistry` and shipped as Blade
+- **28 composite (Level A) components** registered with `ComponentRegistry` and shipped as Blade
   views: `hs-text, hs-button, hs-badge, hs-card, hs-icon-button, hs-section-header, hs-separator,
   hs-progress, hs-accordion-header, hs-empty-state, hs-loading-state, hs-error-state, hs-toast,
   hs-confirm-dialog, hs-search-bar, hs-field, hs-select-field, hs-toggle, hs-checkbox-row,
   hs-stepper, hs-color-picker, hs-date-field, hs-segmented-tabs, hs-wizard-stepper, hs-dropdown,
-  hs-dropdown-menu, hs-recipe-card, hs-product-tile, hs-product-row`.
+  hs-dropdown-menu, hs-recipe-card, hs-product-tile, hs-product-row, hs-category-header,
+  hs-shopping-list-card`.
 - **Level B native elements** with a Kotlin Compose renderer: `hs-icon` (closed 91-name Lucide
   catalog with fallback) and `hs-overlay-panel` (zero-gap attached floating panel used by the
   select).
