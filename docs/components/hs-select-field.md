@@ -26,7 +26,7 @@ Level A (EDGE), class `HomeSide\NativeUi\Components\Forms\SelectField`. Introduc
 
 Trigger = rounded field (`border-theme-outline-variant bg-theme-background`) with the selected label or
 placeholder and a chevron; the menu is a `native:popover` (`placement="bottom"`) anchored to the field, so
-it overlays content instead of pushing layout. The popover surface comes from mobile-ui (24dp radius,
+it overlays content instead of pushing layout. The trigger and the popover live in a `gap-0` wrapper so the menu sits right below the field (the popover adds its own 8dp gap). The popover surface comes from mobile-ui (24dp radius,
 surface colour, shadow, outline-variant border); option rows use `py-2 px-3`, selected = `bg-theme-secondary`
 + primary text + check icon.
 

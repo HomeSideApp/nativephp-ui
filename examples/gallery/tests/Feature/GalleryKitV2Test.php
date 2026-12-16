@@ -122,20 +122,16 @@ final class GalleryKitV2Test extends TestCase
     public function test_date_field_navigates_months_with_wrapping(): void
     {
         Native::test(FormsScreen::class)
+            ->tap('date-trigger')
             ->tap('date-next')
-            ->assertSet('viewMonth', 1)
-            ->assertSet('viewYear', 2027)
             ->assertSee('Enero 2027')
             ->tap('date-prev')
-            ->assertSet('viewMonth', 12)
-            ->assertSet('viewYear', 2026)
             ->assertSee('Diciembre 2026')
             ->tap('date-prev')
-            ->assertSet('viewMonth', 11)
-            ->assertSet('viewYear', 2026);
+            ->assertSee('Noviembre 2026');
     }
 
-    public function test_date_field_month_year_picker(): void
+    public function test_date_field_month_year_picker_stays_open_until_ver_dias(): void
     {
         Native::test(FormsScreen::class)
             ->tap('date-trigger')
@@ -145,13 +141,13 @@ final class GalleryKitV2Test extends TestCase
             ->assertSee('Ver días')
             ->assertSee('2036')
             ->tap('ym-month-3')
-            ->assertSet('viewMonth', 3)
+            ->assertSee('Ver días')
             ->tap('ym-year-2027')
-            ->assertSet('viewYear', 2027)
-            ->assertSee('Marzo 2027')
+            ->assertSee('Ver días')
             ->tap('foot-done')
-            ->assertSet('dateOpen', true)
+            ->assertSee('Marzo 2027')
             ->assertSee('Listo')
+            ->assertSet('dateOpen', true)
             ->tap('foot-done')
             ->assertSet('dateOpen', false);
     }

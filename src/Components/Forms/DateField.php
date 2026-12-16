@@ -44,6 +44,11 @@ final class DateField extends NativeComponent
     /** Local presentation state: calendar grid vs month/year lists. */
     public bool $ymMode = false;
 
+    /** Local presentation state for the displayed month/year (0 = use props/default). */
+    public int $shownYear = 0;
+
+    public int $shownMonth = 0;
+
     public function requestToggle(): void
     {
         $this->ymMode = false;
@@ -58,12 +63,29 @@ final class DateField extends NativeComponent
 
     public function monthPrev(): void
     {
-        $this->emit('month-changed', -1);
+        $this->shiftMonth(-1);
     }
 
     public function monthNext(): void
     {
-        $this->emit('month-changed', 1);
+        $this->shiftMonth(1);
+    }
+
+    private function shiftMonth(int $delta): void
+    {
+        [$year, $month] = $this->resolvedView();
+        $month += $delta;
+
+        if ($month < 1) {
+            $month = 12;
+            $year--;
+        } elseif ($month > 12) {
+            $month = 1;
+            $year++;
+        }
+
+        $this->shownYear = $year;
+        $this->shownMonth = $month;
     }
 
     public function toggleYm(): void
@@ -78,7 +100,8 @@ final class DateField extends NativeComponent
         }
 
         [$year] = $this->resolvedView();
-        $this->emit('view-changed', $year, $month);
+        $this->shownYear = $year;
+        $this->shownMonth = $month;
     }
 
     public function pickYear(int $year): void
@@ -88,7 +111,8 @@ final class DateField extends NativeComponent
         }
 
         [, $month] = $this->resolvedView();
-        $this->emit('view-changed', $year, $month);
+        $this->shownYear = $year;
+        $this->shownMonth = $month;
     }
 
     /** "Listo" in grid mode closes; in month/year mode it returns to the days grid. */
@@ -213,6 +237,10 @@ final class DateField extends NativeComponent
     /** @return array{0: int, 1: int} */
     private function resolvedView(): array
     {
+        if ($this->shownYear > 0 && $this->shownMonth >= 1 && $this->shownMonth <= 12) {
+            return [$this->shownYear, $this->shownMonth];
+        }
+
         $year = $this->viewYear > 0 ? $this->viewYear : (int) date('Y');
         $month = $this->viewMonth >= 1 && $this->viewMonth <= 12 ? $this->viewMonth : (int) date('n');
 

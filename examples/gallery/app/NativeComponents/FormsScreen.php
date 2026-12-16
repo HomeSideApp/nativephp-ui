@@ -73,29 +73,6 @@ final class FormsScreen extends NativeComponent
         $this->dateOpen = false;
     }
 
-    public function onDateViewChanged(int $year, int $month): void
-    {
-        $this->viewYear = $year;
-        $this->viewMonth = $month;
-    }
-
-    public function changeDateMonth(int $delta): void
-    {
-        $month = $this->viewMonth + $delta;
-        $year = $this->viewYear;
-
-        if ($month < 1) {
-            $month = 12;
-            $year--;
-        } elseif ($month > 12) {
-            $month = 1;
-            $year++;
-        }
-
-        $this->viewMonth = $month;
-        $this->viewYear = $year;
-    }
-
     public function goBack(): void
     {
         $this->back();
