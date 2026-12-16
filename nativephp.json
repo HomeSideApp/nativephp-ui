@@ -1,0 +1,23 @@
+{
+    "name": "homeside/nativephp-ui",
+    "version": "0.1.0",
+    "description": "Native design system and reusable EDGE components for HomeSide",
+    "namespace": "HomeSideUi",
+    "platforms": [
+        "android"
+    ],
+    "components": [],
+    "android": {
+        "min_version": 29,
+        "dependencies": {
+            "implementation": []
+        }
+    },
+    "ios": {
+        "min_version": "15.0",
+        "dependencies": {
+            "swift_packages": [],
+            "pods": []
+        }
+    }
+}

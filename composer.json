@@ -1,0 +1,51 @@
+{
+    "name": "homeside/nativephp-ui",
+    "description": "Native design system and reusable EDGE components for HomeSide",
+    "type": "nativephp-plugin",
+    "license": "MIT",
+    "keywords": [
+        "nativephp",
+        "homeside",
+        "ui",
+        "edge",
+        "design-system"
+    ],
+    "require": {
+        "php": "^8.5",
+        "illuminate/support": "^13.0",
+        "illuminate/view": "^13.0",
+        "nativephp/mobile": "^4.9",
+        "nativephp/mobile-ui": "^0.11"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.27",
+        "phpunit/phpunit": "^12.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "HomeSide\\NativeUi\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "HomeSide\\NativeUi\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "HomeSide\\NativeUi\\HomeSideUiServiceProvider"
+            ]
+        },
+        "nativephp": {
+            "manifest": "nativephp.json"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "lint": "pint --test"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
