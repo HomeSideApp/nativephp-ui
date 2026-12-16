@@ -17,7 +17,7 @@
             <native:hs-toggle label="Disabled toggle" :value="false" :disabled="true" />
 
             <native:hs-field label="Amount" value="24,50" suffix="€" keyboard="numeric" />
-            <native:hs-field label="Notes" value="" placeholder="Extra details" :multiline="true" />
+            <native:hs-field label="Notes" value="" placeholder="Extra details" :multiline="true" :min-lines="2" />
 
             <native:hs-checkbox-row item-id="item-1" label="Comprado" :checked="$bought" subtitle="Producto de la lista" @toggle-requested="onBoughtToggled" />
 

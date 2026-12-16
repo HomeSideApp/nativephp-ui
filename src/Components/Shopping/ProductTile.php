@@ -66,15 +66,17 @@ class ProductTile extends NativeComponent
         $light = CategoryColor::resolve($this->categoryColor, $tokens['color']['light']);
         $dark = CategoryColor::resolve($this->categoryColor, $tokens['color']['dark']);
 
+        $tint = 'border bg-['.$light['tint'].'] dark:bg-['.$dark['tint'].'] border-['.$light['border'].'] dark:border-['.$dark['border'].']';
+
         if ($this->failed) {
-            return 'border-2 border-theme-destructive';
+            return $tint.' border-2 border-theme-destructive';
         }
 
         if ($this->checked) {
-            return 'border-2 border-theme-primary';
+            return $tint.' border-2 border-theme-primary';
         }
 
-        return 'border bg-['.$light['tint'].'] dark:bg-['.$dark['tint'].'] border-['.$light['border'].'] dark:border-['.$dark['border'].']';
+        return $tint;
     }
 
     public function stateIndicator(): string

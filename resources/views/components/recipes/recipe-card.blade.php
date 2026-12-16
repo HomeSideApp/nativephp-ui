@@ -16,7 +16,7 @@
             <native:image src="{{ $imageSource }}" alt="{{ $imageAlt }}" fit="cover" class="w-full h-40" />
         @else
             <native:column class="w-full h-40 items-center justify-center bg-theme-secondary">
-                <native:hs-icon name="image" size="32" tint="on-surface-variant" />
+                <native:hs-icon name="image" size="40" tint="on-surface-variant" />
             </native:column>
         @endif
 

@@ -33,6 +33,10 @@ final class Field extends NativeComponent
 
     public bool $multiline = false;
 
+    public int $minLines = 0;
+
+    public int $maxLines = 0;
+
     public function handleChange(string $value): void
     {
         if ($this->disabled) {

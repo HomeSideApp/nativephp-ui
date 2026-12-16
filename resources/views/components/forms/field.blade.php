@@ -12,6 +12,8 @@
         keyboard="{{ $kb }}"
         :disabled="$disabled"
         :multiline="$multiline"
+        @if ($minLines > 0) :min-lines="$minLines" @endif
+        @if ($maxLines > 0) :max-lines="$maxLines" @endif
         @change="handleChange"
         @submit="handleSubmit"
     />

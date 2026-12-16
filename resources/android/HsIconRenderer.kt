@@ -2,6 +2,7 @@ package cloud.homeside.plugins.ui
 
 import android.util.LruCache
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -43,7 +44,9 @@ object HsIconRenderer {
         val requested = props.getString("name", HsIconCatalog.FALLBACK)
         val name = if (HsIconCatalog.paths.containsKey(requested)) requested else HsIconCatalog.FALLBACK
         val sizeDp = props.getInt("size", DEFAULT_SIZE).coerceIn(MIN_SIZE, MAX_SIZE).dp
-        val tint = resolveTint(props.getString("tint", "on-surface"), LocalNativeUITheme.current)
+        val tintLight = props.getString("tint", "")
+        val tintDark = props.getString("dark_tint", tintLight)
+        val tint = resolveTint(if (isSystemInDarkTheme()) tintDark else tintLight, LocalNativeUITheme.current)
         val decorative = props.getBool("decorative", true)
         val label = props.getString("label", "")
 
@@ -98,6 +101,9 @@ object HsIconRenderer {
         if (value.startsWith("#")) {
             return parseHex(value) ?: tokens.onSurface
         }
+
+        // Role names are only a compatibility path: PHP resolves roles to
+        // explicit light/dark hex pairs before they reach this renderer.
 
         return when (value) {
             "primary" -> tokens.primary

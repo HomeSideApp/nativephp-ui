@@ -54,16 +54,18 @@ final class IconCatalogTest extends TestCase
         self::assertSame(24, IconCatalog::clampSize(null));
     }
 
-    public function test_tint_accepts_hex_or_theme_role_and_falls_back_otherwise(): void
+    public function test_tint_resolves_theme_roles_to_light_and_dark_hex_pairs(): void
     {
-        self::assertSame('#1E6B63', IconTint::resolve('#1e6b63'));
-        self::assertSame('#7CCBA2', IconTint::resolve('  #7CCBA2 '));
-        self::assertSame('primary', IconTint::resolve('primary'));
-        self::assertSame('on-surface-variant', IconTint::resolve('on-surface-variant'));
-        self::assertSame('destructive-text', IconTint::resolve('destructive-text'));
+        self::assertSame(['light' => '#1E6B63', 'dark' => '#1E6B63'], IconTint::pair('#1e6b63'));
+        self::assertSame(['light' => '#1E6B63', 'dark' => '#7CCBA2'], IconTint::pair('primary'));
+        self::assertSame(['light' => '#4F5D66', 'dark' => '#B8C9C6'], IconTint::pair('on-surface-variant'));
+        self::assertSame(['light' => '#1E6B63', 'dark' => '#F4F1E8'], IconTint::pair('on-secondary'));
+        self::assertSame(['light' => '#B42318', 'dark' => '#F98F87'], IconTint::pair('destructive-text'));
+        self::assertSame('#1E6B63', IconTint::resolve('primary'));
 
+        $fallback = ['light' => '#153C3A', 'dark' => '#F4F1E8'];
         foreach (['', 'nope', '#12345', 'bg-red-500', null, 7] as $invalid) {
-            self::assertSame(IconTint::DEFAULT_ROLE, IconTint::resolve($invalid));
+            self::assertSame($fallback, IconTint::pair($invalid), var_export($invalid, true).' must fall back to on-surface');
         }
     }
 }

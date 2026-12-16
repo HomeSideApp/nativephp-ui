@@ -67,7 +67,9 @@ final class HsIcon extends Element
 
     public function tint(string $tint): static
     {
-        $this->iconProps['tint'] = IconTint::resolve($tint);
+        $pair = IconTint::pair($tint);
+        $this->iconProps['tint'] = $pair['light'];
+        $this->iconProps['dark_tint'] = $pair['dark'];
 
         return $this;
     }
@@ -88,10 +90,13 @@ final class HsIcon extends Element
 
     protected function resolveProps(CallbackRegistry $registry): array
     {
+        $pair = IconTint::pair($this->iconProps['tint'] ?? null);
+
         return [
             'name' => IconCatalog::resolve($this->iconProps['name'] ?? null),
             'size' => IconCatalog::clampSize($this->iconProps['size'] ?? null),
-            'tint' => IconTint::resolve($this->iconProps['tint'] ?? null),
+            'tint' => $pair['light'],
+            'dark_tint' => $pair['dark'],
             'decorative' => (bool) ($this->iconProps['decorative'] ?? true),
             'label' => (string) ($this->iconProps['label'] ?? ''),
         ];
