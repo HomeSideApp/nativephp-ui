@@ -1,6 +1,8 @@
-<native:column class="w-full">
+<native:column class="w-full gap-1">
+    @if ($label !== '')
+        <native:text class="text-sm font-semibold text-theme-on-surface">{{ $label }}</native:text>
+    @endif
     <native:date-picker
-        label="{{ $label }}"
         value="{{ $value }}"
         placeholder="{{ $placeholder }}"
         @if ($min !== '') min="{{ $min }}" @endif

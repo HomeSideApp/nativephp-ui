@@ -42,7 +42,7 @@ return [
             'accent' => '#D9E8B6',
             'on-accent' => '#1E6B63',
 
-            'warning' => '#FFF2C7',
+            'warning' => '#E5E3DF',
             'on-warning' => '#654A00',
 
             'info' => '#E9F2FF',
@@ -77,7 +77,7 @@ return [
             'accent' => '#1E574F',
             'on-accent' => '#D9E8B6',
 
-            'warning' => '#4A3F1F',
+            'warning' => '#164641',
             'on-warning' => '#F4F1E8',
 
             'info' => '#1B3A5C',

@@ -17,6 +17,8 @@ final class SearchBar extends NativeComponent
 
     public string $placeholder = 'Buscar';
 
+    public string $label = '';
+
     public bool $loading = false;
 
     public bool $enabled = true;

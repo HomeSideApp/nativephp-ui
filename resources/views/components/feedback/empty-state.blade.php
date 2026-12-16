@@ -8,7 +8,12 @@
             <native:text class="text-sm text-theme-on-surface-variant">{{ $body }}</native:text>
         @endif
         @if ($actionLabel !== '')
-            <native:button variant="primary" size="sm" @press="requestAction">{{ $actionLabel }}</native:button>
+            <native:pressable @press="requestAction" class="row items-center justify-center gap-2 rounded-md bg-theme-primary px-4 py-2">
+                <native:row class="row items-center justify-center gap-2">
+                    <native:hs-icon name="plus" size="16" tint="on-primary" />
+                    <native:text class="text-sm font-semibold text-theme-on-primary">{{ $actionLabel }}</native:text>
+                </native:row>
+            </native:pressable>
         @endif
     </native:column>
 </native:column>

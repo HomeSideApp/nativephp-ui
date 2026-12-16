@@ -37,17 +37,20 @@ final class P0ComponentsTest extends TestCase
 
     public function test_progress_maths_is_safe(): void
     {
-        $zero = Native::test(Progress::class)->set('total', 0)->set('current', 5);
-        $zero->assertElement('progress_bar', fn (array $n): bool => ($n['props']['value'] ?? null) == 0.0);
+        $percentFor = function (int $current, int $total): ?int {
+            $component = Native::test(Progress::class)->set('total', $total)->set('current', $current);
+            $tree = (string) json_encode($component->tree());
+            if (preg_match('/w-\[(\d+)%\]/', $tree, $m) === 1) {
+                return (int) $m[1];
+            }
 
-        $half = Native::test(Progress::class)->set('total', 10)->set('current', 5);
-        $half->assertElement('progress_bar', fn (array $n): bool => abs((float) ($n['props']['value'] ?? -1) - 0.5) < 0.001);
+            return null;
+        };
 
-        $clamped = Native::test(Progress::class)->set('total', 10)->set('current', 20);
-        $clamped->assertElement('progress_bar', fn (array $n): bool => abs((float) ($n['props']['value'] ?? -1) - 1.0) < 0.001);
-
-        $negative = Native::test(Progress::class)->set('total', -3)->set('current', 4);
-        $negative->assertElement('progress_bar', fn (array $n): bool => ($n['props']['value'] ?? null) == 0.0);
+        self::assertNull($percentFor(5, 0), 'total 0 renders an empty track');
+        self::assertNull($percentFor(4, -3), 'negative total renders an empty track');
+        self::assertSame(50, $percentFor(5, 10));
+        self::assertSame(100, $percentFor(20, 10), 'current above total clamps to 100%');
     }
 
     public function test_enabled_button_emits_once_and_disabled_busy_are_blocked(): void

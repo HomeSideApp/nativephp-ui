@@ -27,8 +27,8 @@
 
             <native:hs-date-field label="Fecha" value="{{ $date }}" placeholder="Elige una fecha" @value-changed="onDateChanged" />
 
-            <native:hs-search-bar value="{{ $searchValue }}" placeholder="Search products" @value-changed="onSearchChanged" @cleared="onSearchCleared" />
-            <native:hs-search-bar value="milk" placeholder="With clear" :enabled="false" />
+            <native:hs-search-bar label="Buscador / Añadir rápido" value="{{ $searchValue }}" placeholder="Buscar o añadir producto..." @value-changed="onSearchChanged" @cleared="onSearchCleared" />
+            <native:hs-search-bar label="Search (disabled)" value="milk" placeholder="With clear" :enabled="false" />
 
             <native:hs-separator />
 

@@ -3,9 +3,11 @@
     $minL = $minLines > 0 ? $minLines : null;
     $maxL = $maxLines > 0 ? $maxLines : null;
 @endphp
-<native:column class="w-full">
+<native:column class="w-full gap-1">
+    @if ($label !== '')
+        <native:text class="text-sm font-semibold text-theme-on-surface">{{ $label }}</native:text>
+    @endif
     <native:outlined-text-input
-        label="{{ $label }}"
         value="{{ $value }}"
         placeholder="{{ $placeholder }}"
         supporting="{{ $error }}"
