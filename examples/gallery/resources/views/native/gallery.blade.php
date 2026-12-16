@@ -1,0 +1,35 @@
+<column class="w-full h-full gap-4 p-4 bg-theme-background">
+    <text class="text-xl font-bold text-theme-on-background">HomeSide UI Gallery</text>
+    <text class="text-sm text-theme-on-surface-variant">Android first · UI-002 bootstrap</text>
+
+    <divider />
+
+    <text class="text-base font-bold text-theme-on-surface">hs-card</text>
+
+    <native:hs-card
+        title="Filled card"
+        subtitle="Pressable, default variant"
+        @pressed="onCardPressed"
+    />
+
+    <native:hs-card
+        title="Outlined card"
+        subtitle="Outlined variant"
+        variant="outlined"
+        @pressed="onCardPressed"
+    />
+
+    <native:hs-card
+        title="Title only"
+        @pressed="onCardPressed"
+    />
+
+    <native:hs-card
+        title="Disabled card"
+        subtitle="Not pressable"
+        :disabled="true"
+        @pressed="onCardPressed"
+    />
+
+    <text class="text-sm text-theme-on-surface">Last event: {{ $lastEvent }} ({{ $pressCount }})</text>
+</column>

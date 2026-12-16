@@ -27,11 +27,6 @@ final class Card extends NativeComponent
 
     public bool $pressable = true;
 
-    public function variantClass(): string
-    {
-        return in_array($this->variant, self::VARIANTS, true) ? $this->variant : 'filled';
-    }
-
     public function requestPress(): void
     {
         if ($this->disabled || ! $this->pressable) {
