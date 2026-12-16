@@ -100,3 +100,23 @@ the APK.
 
 `php artisan homeside-ui:doctor` prints versions, plugin registration, registered components,
 font presence and a theme diff summary (`kept` / `missing` / `differ`). It never writes.
+
+## Gallery theme override (light / dark / system)
+
+mobile-ui 0.11.0 has no mode setter: every renderer picks the active tokens with
+`isSystemInDarkTheme()` (Kotlin) and PHP resolves `*-theme-*` classes into a light hex plus a
+dark companion the native layer selects at draw time. The gallery's `Theme: System → Light →
+Dark` button (root screen) therefore forces a mode by pushing the desired palette into **both**
+slots:
+
+- Light: `light = light`, `dark = light`
+- Dark: `light = dark`, `dark = dark`
+- System: original pair
+
+Implementation: `examples/gallery/app/Support/ThemeMode.php` (`Theme::merge` +
+`TailwindParser::clearCache()`). The cache clear is required: `TailwindParser` caches parsed
+class strings keyed only by the class string, so a cached `bg-theme-*` kept the previous hex
+after the palette swap (found on device, pinned by `tests/Feature/ThemeModeTest.php`).
+
+Limits: gallery-only demo helper, not a package feature; the mode resets to `System` when the
+PHP runtime cold-starts. iOS untested.
