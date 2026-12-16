@@ -22,10 +22,14 @@ Introduced in 0.1.0 (UI-004).
 | `decorative` | bool | `true` | when true the icon is silent to screen readers |
 | `label` | string | `''` | used as `contentDescription` only when `decorative=false` |
 
-`tint` as a **role name** is resolved inside the renderer against the active token set
-(`LocalNativeUITheme.current`, `mobile-ui` 0.11.0), so it follows light/dark. `#RRGGBB` is
-literal. Limitation: `warning`/`info` are not fields of mobile-ui's `NativeUITokens`; they fall
-back to `on-surface` (use a hex if a warning/info colour is needed).
+`tint` as a **role name** is resolved in PHP (`Support\Icon\IconTint::pair`) to an explicit
+light + dark `#RRGGBB` pair read from the consumer theme (`config('native-ui.theme.light|dark.*')`,
+kept in sync by `Theme::merge`, falling back to `design/tokens.json`); the wire carries `tint`
+(light) and `dark_tint`, and the renderer picks by `isSystemInDarkTheme()`. Earlier revisions
+resolved roles inside Kotlin from `LocalNativeUITheme`, which in a plugin renderer resolved to
+mobile-ui's *fallback* palette (`primary #0F766E`, `on-secondary #FFFFFF`): icons painted in the
+wrong colour (white icons on light buttons). Fixed in UI-017; the native palette is no longer
+used for icon tints.
 
 ## Events
 
