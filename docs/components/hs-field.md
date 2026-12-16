@@ -1,6 +1,6 @@
 # hs-field
 
-Labelled text input with optional prefix/suffix and multiline.
+Labelled text input. The label is rendered above the native input in dark semibold text (reference look); the native field only carries value/placeholder.
 
 Level A (EDGE composition), class `HomeSide\NativeUi\Components\Forms\Field`. Introduced in 0.1.0 (UI-005; kit v2 in UI-015).
 

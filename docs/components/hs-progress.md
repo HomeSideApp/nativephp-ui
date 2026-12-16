@@ -1,6 +1,6 @@
 # hs-progress
 
-Determinate progress bar with safe maths.
+Determinate pill progress bar with safe maths (8dp rounded track in the secondary token, rounded primary fill, percent width via `w-[N%]`).
 
 Level A (EDGE composition), class `HomeSide\NativeUi\Components\Foundation\Progress`. Introduced in 0.1.0 (UI-005; kit v2 in UI-015).
 

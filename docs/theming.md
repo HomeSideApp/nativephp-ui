@@ -31,7 +31,7 @@ Light and dark expose the exact same roles. Added on top of DESIGN.md, measured 
 
 | Role | Light | Dark | Why |
 | --- | --- | --- | --- |
-| `warning` / `on-warning` | `#FFF2C7` / `#654A00` | `#4A3F1F` / `#F4F1E8` | dark pair was missing everywhere |
+| `warning` / `on-warning` | `#E5E3DF` / `#654A00` | `#164641` / `#F4F1E8` | aligned with the reference captures (light = warning #7B7460 at 20% over white; dark = secondary surface); ratios 6.47:1 and 9.36:1 |
 | `info` / `on-info` | `#E9F2FF` / `#184E88` | `#1B3A5C` / `#F4F1E8` | dark pair was missing everywhere |
 | `destructive-text` | `#B42318` | `#F98F87` | `destructive` dark (`#EF6A60`) is only 4.04:1 as text on `surface`; `#F98F87` is 5.45:1 |
 
