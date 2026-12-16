@@ -22,24 +22,26 @@
             </native:pressable>
         </native:row>
 
-        @if (! $isEmpty)
-        <native:row class="w-full row items-center justify-between gap-2">
-            @if ($isComplete)
-                <native:row class="row items-center gap-1">
-                    <native:hs-icon name="check-circle-2" size="16" tint="primary" />
-                    <native:text class="text-xs font-semibold text-theme-primary">Completada</native:text>
-                </native:row>
-            @else
-                <native:text class="text-xs text-theme-on-surface-variant">{{ $completed }} / {{ $total }} comprados</native:text>
-            @endif
-            <native:text class="text-xs font-semibold text-theme-on-surface-variant">{{ $percent }}%</native:text>
-        </native:row>
+        @if ($showProgress)
+            <native:row class="w-full row items-center justify-between gap-2">
+                @if ($isEmpty)
+                    <native:text class="text-xs text-theme-on-surface-variant">Lista vacía</native:text>
+                @elseif ($isComplete)
+                    <native:row class="row items-center gap-1">
+                        <native:hs-icon name="check-circle-2" size="16" tint="primary" />
+                        <native:text class="text-xs font-semibold text-theme-primary">Completada</native:text>
+                    </native:row>
+                @else
+                    <native:text class="text-xs text-theme-on-surface-variant">{{ $completed }} / {{ $total }} comprados</native:text>
+                @endif
+                <native:text class="text-xs font-semibold text-theme-on-surface-variant">{{ $percent }}%</native:text>
+            </native:row>
 
-        <native:column class="w-full h-2 rounded-full bg-theme-secondary">
-            @if ($percent > 0)
-                <native:column class="h-2 rounded-full bg-theme-primary w-[{{ $percent }}%]"></native:column>
-            @endif
-        </native:column>
+            <native:column class="w-full h-2 rounded-full bg-theme-secondary">
+                @if ($percent > 0)
+                    <native:column class="h-2 rounded-full bg-theme-primary w-[{{ $percent }}%]"></native:column>
+                @endif
+            </native:column>
         @endif
     </native:column>
 </native:pressable>

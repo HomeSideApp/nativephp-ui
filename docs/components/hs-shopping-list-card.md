@@ -9,6 +9,7 @@ Level A (EDGE), class `HomeSide\NativeUi\Components\Shopping\ShoppingListCard`. 
 | `title` | string | `''` | list name |
 | `completed` | int | `0` | checked items |
 | `total` | int | `0` | total items; `0` renders the empty state |
+| `show-progress` | bool | `true` | `false` hides the whole progress block (for callers with no counts) |
 | `scope-label` | string | `''` | e.g. Hogar / Personal (secondary pill) |
 | `tint` | string | `''` | optional `#RRGGBB` dot; invalid hex is omitted |
 
@@ -22,6 +23,7 @@ Level A (EDGE), class `HomeSide\NativeUi\Components\Shopping\ShoppingListCard`. 
 ## States
 
 - empty (`total <= 0`): "Lista vacía" + 0 %.
+- `show-progress=false`: no progress row nor bar (only title, scope and menu).
 - complete (`completed >= total`): check icon + "Completada".
 - in progress: "`completed` / `total` comprados" + percent.
 - Progress uses the pill bar (secondary track, primary fill, percent width `w-[N%]`).

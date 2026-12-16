@@ -13,7 +13,7 @@ nothing here claims validated iOS support yet (per-component state lives in
 - **Design tokens** — `design/tokens.json` (single source of truth: colour roles light/dark with
   measured WCAG AA pairs, radii, spacing, typography, motion) plus bundled OFL fonts
   (Inter, Nunito Sans, JetBrains Mono).
-- **28 composite (Level A) components** registered with `ComponentRegistry` and shipped as Blade
+- **49 composite (Level A) components** registered with `ComponentRegistry` and shipped as Blade
   views: `hs-text, hs-button, hs-badge, hs-card, hs-icon-button, hs-section-header, hs-separator,
   hs-progress, hs-accordion-header, hs-empty-state, hs-loading-state, hs-error-state, hs-toast,
   hs-confirm-dialog, hs-search-bar, hs-field, hs-select-field, hs-toggle, hs-checkbox-row,

@@ -10,7 +10,8 @@ use Native\Mobile\Edge\NativeComponent;
 /**
  * hs-shopping-list-card — one shopping list summary with progress.
  *
- * Props: listId, title, completed, total, scopeLabel, tint (#RRGGBB, optional)
+ * Props: listId, title, completed, total, scopeLabel, tint (#RRGGBB, optional),
+ *        showProgress (default true; false hides the whole progress block)
  * Events: open-requested (string listId) on press, menu-requested (string listId)
  *         on long press or on the trailing menu button
  */
@@ -27,6 +28,8 @@ final class ShoppingListCard extends NativeComponent
     public string $scopeLabel = '';
 
     public string $tint = '';
+
+    public bool $showProgress = true;
 
     public function percent(): int
     {

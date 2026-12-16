@@ -19,7 +19,7 @@ Level A (EDGE), class `HomeSide\NativeUi\Components\Shopping\CategoryHeader`. In
 
 ## States
 
-expanded, collapsed, with/without tint, invalid tint (no dot), count 0.
+expanded, collapsed, with/without tint, invalid tint (no dot). `count <= 0` hides the counter (no zero shown).
 
 ## Usage
 

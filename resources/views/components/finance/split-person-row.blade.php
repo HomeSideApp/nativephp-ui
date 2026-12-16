@@ -10,7 +10,9 @@
                     <native:text class="text-xs text-theme-on-surface-variant">{{ $amountLabel }}</native:text>
                 @endif
             </native:column>
-            <native:hs-icon name="{{ $selected ? 'check-circle-2' : 'circle' }}" size="16" tint="{{ $selected ? 'primary' : 'on-surface-variant' }}" />
+            @if ($selected)
+                <native:hs-icon name="check-circle-2" size="16" tint="primary" />
+            @endif
         </native:row>
     </native:pressable>
     @if ($removable)

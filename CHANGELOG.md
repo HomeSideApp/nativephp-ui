@@ -4,6 +4,13 @@ All notable changes to this project are documented here. Format: Keep a Changelo
 
 ## [Unreleased]
 
+### Added
+- P1 functional components: `hs-tag-chip`, `hs-status-banner`, `hs-image-preview`, `hs-bottom-actions`, `hs-sheet-header`, `hs-attachment-row`, `hs-icon-picker`, `hs-ingredient-row`, `hs-recipe-step-card`, `hs-timer-display`, `hs-expense-row`, `hs-balance-card`, `hs-split-person-row`, `hs-household-card`, `hs-member-row`, `hs-setting-row`, `hs-invitation-row` and `hs-recent-product-chip`.
+
+### Changed
+- `hs-shopping-list-card`: new optional `show-progress` prop (default `true`, existing behaviour unchanged); `false` hides the progress block for callers without item counts.
+- `hs-category-header`: the counter is hidden when `count <= 0` instead of rendering `0`.
+
 ## [0.1.0-alpha] - 2026-12-16
 
 First alpha for Android (emulator API 35 validated; iOS not built).
