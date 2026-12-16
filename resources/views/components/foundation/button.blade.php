@@ -27,7 +27,7 @@
             'secondary' => 'on-secondary',
             default => 'on-surface',
         };
-        $classes = 'w-full row items-center justify-center gap-2 rounded-md '.$pad.' '.$bg.(! $interactive ? ' opacity-50' : '');
+        $classes = 'row items-center justify-center gap-2 rounded-md '.$pad.' '.$bg.(! $interactive ? ' opacity-50' : '');
     @endphp
     <native:pressable @press="requestPress" class="{{ $classes }}">
         <native:row class="row items-center justify-center gap-2">
