@@ -5,12 +5,19 @@ namespace HomeSide\NativeUi\Support;
 use HomeSide\NativeUi\Components\Feedback\ConfirmDialog;
 use HomeSide\NativeUi\Components\Feedback\EmptyState;
 use HomeSide\NativeUi\Components\Feedback\ErrorState;
+use HomeSide\NativeUi\Components\Feedback\ImagePreview;
 use HomeSide\NativeUi\Components\Feedback\LoadingState;
+use HomeSide\NativeUi\Components\Feedback\StatusBanner;
 use HomeSide\NativeUi\Components\Feedback\Toast;
+use HomeSide\NativeUi\Components\Finance\BalanceCard;
+use HomeSide\NativeUi\Components\Finance\ExpenseRow;
+use HomeSide\NativeUi\Components\Finance\SplitPersonRow;
+use HomeSide\NativeUi\Components\Forms\AttachmentRow;
 use HomeSide\NativeUi\Components\Forms\CheckboxRow;
 use HomeSide\NativeUi\Components\Forms\ColorPicker;
 use HomeSide\NativeUi\Components\Forms\DateField;
 use HomeSide\NativeUi\Components\Forms\Field;
+use HomeSide\NativeUi\Components\Forms\IconPicker;
 use HomeSide\NativeUi\Components\Forms\SearchBar;
 use HomeSide\NativeUi\Components\Forms\SelectField;
 use HomeSide\NativeUi\Components\Forms\Stepper;
@@ -23,12 +30,22 @@ use HomeSide\NativeUi\Components\Foundation\IconButton;
 use HomeSide\NativeUi\Components\Foundation\Progress;
 use HomeSide\NativeUi\Components\Foundation\SectionHeader;
 use HomeSide\NativeUi\Components\Foundation\Separator;
+use HomeSide\NativeUi\Components\Foundation\TagChip;
 use HomeSide\NativeUi\Components\Foundation\Text;
+use HomeSide\NativeUi\Components\Household\HouseholdCard;
+use HomeSide\NativeUi\Components\Household\InvitationRow;
+use HomeSide\NativeUi\Components\Household\MemberRow;
+use HomeSide\NativeUi\Components\Household\SettingRow;
+use HomeSide\NativeUi\Components\Navigation\BottomActions;
 use HomeSide\NativeUi\Components\Navigation\Dropdown;
 use HomeSide\NativeUi\Components\Navigation\DropdownMenu;
 use HomeSide\NativeUi\Components\Navigation\SegmentedTabs;
+use HomeSide\NativeUi\Components\Navigation\SheetHeader;
 use HomeSide\NativeUi\Components\Navigation\WizardStepper;
+use HomeSide\NativeUi\Components\Recipes\IngredientRow;
 use HomeSide\NativeUi\Components\Recipes\RecipeCard;
+use HomeSide\NativeUi\Components\Recipes\RecipeStepCard;
+use HomeSide\NativeUi\Components\Recipes\TimerDisplay;
 use HomeSide\NativeUi\Components\Shopping\CategoryHeader;
 use HomeSide\NativeUi\Components\Shopping\ProductRow;
 use HomeSide\NativeUi\Components\Shopping\ProductTile;
@@ -79,6 +96,23 @@ final class Components
             'hs-recent-product-chip' => RecentProductChip::class,
             'hs-product-tile' => ProductTile::class,
             'hs-product-row' => ProductRow::class,
+            'hs-tag-chip' => TagChip::class,
+            'hs-status-banner' => StatusBanner::class,
+            'hs-image-preview' => ImagePreview::class,
+            'hs-bottom-actions' => BottomActions::class,
+            'hs-sheet-header' => SheetHeader::class,
+            'hs-attachment-row' => AttachmentRow::class,
+            'hs-icon-picker' => IconPicker::class,
+            'hs-ingredient-row' => IngredientRow::class,
+            'hs-recipe-step-card' => RecipeStepCard::class,
+            'hs-timer-display' => TimerDisplay::class,
+            'hs-expense-row' => ExpenseRow::class,
+            'hs-balance-card' => BalanceCard::class,
+            'hs-split-person-row' => SplitPersonRow::class,
+            'hs-household-card' => HouseholdCard::class,
+            'hs-member-row' => MemberRow::class,
+            'hs-setting-row' => SettingRow::class,
+            'hs-invitation-row' => InvitationRow::class,
         ];
     }
 }
