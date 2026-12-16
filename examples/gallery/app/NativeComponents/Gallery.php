@@ -36,6 +36,26 @@ final class Gallery extends NativeComponent
         $this->navigate('/gallery/icons');
     }
 
+    public function openFoundation(): void
+    {
+        $this->navigate('/gallery/foundation');
+    }
+
+    public function openForms(): void
+    {
+        $this->navigate('/gallery/forms');
+    }
+
+    public function openFeedback(): void
+    {
+        $this->navigate('/gallery/feedback');
+    }
+
+    public function openNavigation(): void
+    {
+        $this->navigate('/gallery/navigation');
+    }
+
     public function render(): View
     {
         return view('native.gallery');

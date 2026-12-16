@@ -35,7 +35,7 @@ is a version floor, not a support claim.
 
 | Tag | Level | SDK tested | Android | iOS | EDGE alternative | Portability issue |
 | --- | --- | --- | --- | --- | --- | --- |
-| `hs-icon` | B (Kotlin renderer, closed Lucide catalog) | 4.9.0 / 0.11.0 | pending | not implemented | none complete: `native:icon` covers 28/84 Lucide names only | IOS-002 |
+| `hs-icon` | B (Kotlin renderer, closed Lucide catalog) | 4.9.0 / 0.11.0 | validated (emulator API 35) | not implemented | none complete: `native:icon` covers 28/84 Lucide names only | IOS-002 |
 | `hs-text` | A | 4.9.0 / 0.11.0 | pending | pending | `native:text` | — |
 | `hs-button` | A | 4.9.0 / 0.11.0 | pending | pending | `native:button` | — |
 | `hs-badge` | A | 4.9.0 / 0.11.0 | pending | pending | `native:badge` / `native:chip` | — |
@@ -84,3 +84,18 @@ is a version floor, not a support claim.
 
 Rows are updated by the task that delivers each component; a component may only be announced
 once its row says `validated` for Android and the component doc carries the evidence.
+
+## Evidence log
+
+### hs-icon (UI-004)
+
+- Commit `9ff383c`; SDK 4.9.0 / mobile-ui 0.11.0; emulator `homeside-mobile-emulator-1`, AVD
+  `homeside`, Android 15 / API 35, `sdk_gphone64_x86_64` (no physical device).
+- Manifest: `hs_icon` → `cloud.homeside.plugins.ui.HsIconRenderer`, no `ios_renderer`,
+  `element_events: []`; `native:plugin:validate` OK (only the expected "no bridge_functions"
+  warning).
+- Tests: package `phpunit` 31/31 (974 assertions), gallery `php artisan test` 11/11
+  (90 assertions); Pint clean.
+- Build `native:run android --no-tty` exit 0; `uiautomator` shows the 84-name catalog,
+  fallback section and `content-desc="Fallback icon"`, no WebView; no FATAL in logcat.
+- Capture: `docs/captures/ui-004/icons-android-light.png`.

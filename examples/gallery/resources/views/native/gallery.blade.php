@@ -37,4 +37,12 @@
         <native:button variant="primary" size="md" @press="openTokens">Tokens →</native:button>
         <native:button variant="secondary" size="md" @press="openIcons">Icons →</native:button>
     </row>
+    <row class="w-full gap-2">
+        <native:button variant="secondary" size="sm" @press="openFoundation">Foundation</native:button>
+        <native:button variant="secondary" size="sm" @press="openForms">Forms</native:button>
+    </row>
+    <row class="w-full gap-2">
+        <native:button variant="secondary" size="sm" @press="openFeedback">Feedback</native:button>
+        <native:button variant="secondary" size="sm" @press="openNavigation">Navigation</native:button>
+    </row>
 </column>

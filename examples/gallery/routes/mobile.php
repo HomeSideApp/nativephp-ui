@@ -1,6 +1,10 @@
 <?php
 
+use App\NativeComponents\FeedbackScreen;
+use App\NativeComponents\FormsScreen;
+use App\NativeComponents\FoundationScreen;
 use App\NativeComponents\Gallery;
+use App\NativeComponents\NavigationScreen;
 use App\NativeComponents\IconsScreen;
 use App\NativeComponents\TokensScreen;
 use Illuminate\Support\Facades\Route;
@@ -21,3 +25,7 @@ Route::native('/', Gallery::class)->name('home');
 Route::native('/gallery', Gallery::class)->name('gallery');
 Route::native('/gallery/tokens', TokensScreen::class)->name('gallery.tokens');
 Route::native('/gallery/icons', IconsScreen::class)->name('gallery.icons');
+Route::native('/gallery/foundation', FoundationScreen::class)->name('gallery.foundation');
+Route::native('/gallery/forms', FormsScreen::class)->name('gallery.forms');
+Route::native('/gallery/feedback', FeedbackScreen::class)->name('gallery.feedback');
+Route::native('/gallery/navigation', NavigationScreen::class)->name('gallery.navigation');
