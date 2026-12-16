@@ -1,5 +1,7 @@
 @php
     $kb = in_array($keyboard, ['text', 'email', 'numeric', 'phone'], true) ? $keyboard : 'text';
+    $minL = $minLines > 0 ? $minLines : null;
+    $maxL = $maxLines > 0 ? $maxLines : null;
 @endphp
 <native:column class="w-full">
     <native:outlined-text-input
@@ -12,8 +14,8 @@
         keyboard="{{ $kb }}"
         :disabled="$disabled"
         :multiline="$multiline"
-        @if ($minLines > 0) :min-lines="$minLines" @endif
-        @if ($maxLines > 0) :max-lines="$maxLines" @endif
+        :min-lines="$minL"
+        :max-lines="$maxL"
         @change="handleChange"
         @submit="handleSubmit"
     />
