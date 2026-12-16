@@ -14,6 +14,14 @@
             "android_renderer": "cloud.homeside.plugins.ui.HsIconRenderer",
             "self_closing": true,
             "element_events": []
+        },
+        {
+            "type": "hs_overlay_panel",
+            "element": "HomeSide\\NativeUi\\Elements\\OverlayPanel",
+            "blade": "HomeSide\\NativeUi\\Blade\\OverlayPanel",
+            "android_renderer": "cloud.homeside.plugins.ui.OverlayPanelRenderer",
+            "self_closing": false,
+            "element_events": []
         }
     ],
     "android": {
