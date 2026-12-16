@@ -2,7 +2,7 @@
 
 Section title with optional subtitle and action.
 
-Level A (EDGE composition), class `HomeSide\NativeUi\Components\Foundation\SectionHeader`. Introduced in 0.1.0 (UI-005).
+Level A (EDGE composition), class `HomeSide\NativeUi\Components\Foundation\SectionHeader`. Introduced in 0.1.0 (UI-005; kit v2 in UI-015).
 
 ## Minimal example
 
@@ -16,22 +16,22 @@ Level A (EDGE composition), class `HomeSide\NativeUi\Components\Foundation\Secti
 | --- | --- | --- | --- |
 | `title` | string | '' |  |
 | `subtitle` | string | '' | omitted when empty |
-| `action-label` | string | '' | renders a ghost button when set |
+| `action-label` | string | '' | ghost button when set |
 
 ## Events
 
 | Event | Payload | Notes |
 | --- | --- | --- |
-| `action-requested` | none | only when action-label is set |
+| `action-requested` | none | only with action-label |
 
 ## States
 
-With/without subtitle, with/without action.
+with/without subtitle, with/without action.
 
 ## Accessibility and contrast
 
 Text uses theme roles measured AA in both modes (`docs/theming.md`). Status is always carried by
-text, not colour alone.
+text, not colour alone. No WebView is involved in any state; the package tree tests assert it.
 
 ## Limitations
 
@@ -41,5 +41,5 @@ text, not colour alone.
 
 | Platform | State | Evidence |
 | --- | --- | --- |
-| Android | validated (emulator API 35) | AVD `homeside`, Android 15 / API 35, `sdk_gphone64_x86_64` (emulator, no physical device); `docs/captures/ui-005/foundation-android-light.png` |
+| Android | validated (emulator API 35) | AVD `homeside`, Android 15 / API 35, `sdk_gphone64_x86_64` (emulator, no physical device); `docs/captures/ui-015/foundation-android-light.png` |
 | iOS | pending | EDGE composition is portable, never built or run |

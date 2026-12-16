@@ -1,8 +1,8 @@
 # hs-field
 
-Labelled text input.
+Labelled text input with optional prefix/suffix and multiline.
 
-Level A (EDGE composition), class `HomeSide\NativeUi\Components\Forms\Field`. Introduced in 0.1.0 (UI-005).
+Level A (EDGE composition), class `HomeSide\NativeUi\Components\Forms\Field`. Introduced in 0.1.0 (UI-005; kit v2 in UI-015).
 
 ## Minimal example
 
@@ -15,11 +15,14 @@ Level A (EDGE composition), class `HomeSide\NativeUi\Components\Forms\Field`. In
 | Prop (Blade) | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `label` | string | '' |  |
-| `value` | string | '' | controlled by the consumer |
+| `value` | string | '' | controlled |
 | `placeholder` | string | '' |  |
-| `error` | string | '' | passed as supporting text |
+| `error` | string | '' | supporting text |
 | `disabled` | bool | false | blocks events |
 | `keyboard` | text|email|numeric|phone | text | unknown → text |
+| `prefix` | string | '' | leading text (e.g. currency) |
+| `suffix` | string | '' | trailing text (e.g. €) |
+| `multiline` | bool | false | textarea-like input |
 
 ## Events
 
@@ -30,20 +33,20 @@ Level A (EDGE composition), class `HomeSide\NativeUi\Components\Forms\Field`. In
 
 ## States
 
-default, error (supporting text), disabled, keyboard types.
+default, error, disabled, keyboard, suffix, multiline.
 
 ## Accessibility and contrast
 
 Text uses theme roles measured AA in both modes (`docs/theming.md`). Status is always carried by
-text, not colour alone.
+text, not colour alone. No WebView is involved in any state; the package tree tests assert it.
 
 ## Limitations
 
-The error is rendered as supporting text; no coloured error border (the native input has no verified error prop).
+Error is supporting text (no coloured border).
 
 ## Platform availability
 
 | Platform | State | Evidence |
 | --- | --- | --- |
-| Android | validated (emulator API 35) | AVD `homeside`, Android 15 / API 35, `sdk_gphone64_x86_64` (emulator, no physical device); `docs/captures/ui-005/forms-android-light.png` |
+| Android | validated (emulator API 35) | AVD `homeside`, Android 15 / API 35, `sdk_gphone64_x86_64` (emulator, no physical device); `docs/captures/ui-015/forms-android-light.png` |
 | iOS | pending | EDGE composition is portable, never built or run |

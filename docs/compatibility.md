@@ -82,6 +82,15 @@ is a version floor, not a support claim.
 | `hs-setting-row` | A | 4.9.0 / 0.11.0 | pending | pending | `native:pressable` + `native:row` | — |
 | `hs-invitation-row` | A | 4.9.0 / 0.11.0 | pending | pending | `native:row` + `hs-button` | — |
 
+| `hs-toast` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:row` + `hs-icon` | — |
+| `hs-confirm-dialog` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:modal` | — |
+| `hs-checkbox-row` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:checkbox` | — |
+| `hs-stepper` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:row` + `hs-icon-button` | — |
+| `hs-color-picker` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:row` + `bg-[#hex]` | — |
+| `hs-date-field` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:date-picker` | — |
+| `hs-wizard-stepper` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:row` | — |
+| `hs-accordion-header` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:pressable` + consumer panel | — |
+
 Rows are updated by the task that delivers each component; a component may only be announced
 once its row says `validated` for Android and the component doc carries the evidence.
 
@@ -114,3 +123,29 @@ once its row says `validated` for Android and the component doc carries the evid
   renders a controlled option list because `native:select` accepts only string options;
   `hs-field` shows errors as supporting text; `hs-button` with `icon` depends on `hs-icon`
   (Android only).
+
+### Alerts/notifications + UI kit v2 (UI-015)
+
+- Commit `cb6ba88` (+ fixes `cbf21b9`, `8a36bb9`); SDK 4.9.0 / mobile-ui 0.11.0; emulator
+  `homeside-mobile-emulator-1`, Android 15 / API 35, `sdk_gphone64_x86_64` (no physical device).
+- Icon catalog extended to 91 names (added `alert-triangle, bell, calendar, filter, minus,
+  plus-circle, shopping-cart`); `HsIconCatalog.kt` regenerated.
+- 8 new Level A components (`hs-toast, hs-confirm-dialog, hs-checkbox-row, hs-stepper,
+  hs-color-picker, hs-date-field, hs-wizard-stepper, hs-accordion-header`) and kit alignment of
+  existing ones (`hs-button` outline, `hs-badge` dot, `hs-card` icon/selected, `hs-icon-button`
+  variant/shape, `hs-field` prefix/suffix/multiline, `hs-segmented-tabs` icons + surface style,
+  `hs-search-bar` leading icon, `hs-empty-state` dashed card).
+- Tests: package `phpunit` 31/31 (1012 assertions); gallery `php artisan test` 48/48
+  (489 assertions); Pint clean; `native:run android --no-tty` exit 0.
+- Device: `/gallery/alerts` renders the 4 toast tones, tap `Creado` spawns another toast
+  (`Producto añadido` x2), dismiss content-desc x4, no WebView; `/gallery/foundation` shows
+  outline button, FAB, badge dots, selected card with icon, accordion expands/collapses
+  (panel hidden after toggle); `/gallery/forms` shows suffix `€`, multiline, checkbox row,
+  stepper, colour swatches, date field (`Dec 16, 2026`); `/gallery/feedback` opens the confirm
+  dialog (`¿Eliminar elemento?`, `Cancelar`, `Eliminar`); `/gallery/navigation` shows tab icons
+  and the 5-pill wizard. No WebView node in any tree; no FATAL in logcat.
+- Captures: `docs/captures/ui-015/{alerts,forms,foundation,confirm-dialog,navigation}-android-light.png`.
+- Known deviations: no alpha modifiers on theme tokens (`bg-theme-*/20`, `ring-*`, `tabular-nums`
+  are not parsed by `TailwindParser`), so warning/error toast borders use the full token colour;
+  `hs-date-field` uses the system `native:date-picker` instead of the HTML calendar popover;
+  accordion panels are consumer-rendered because EDGE rejects component slots.

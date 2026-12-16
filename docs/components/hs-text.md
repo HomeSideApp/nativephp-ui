@@ -2,7 +2,7 @@
 
 Typography scale entry point.
 
-Level A (EDGE composition), class `HomeSide\NativeUi\Components\Foundation\Text`. Introduced in 0.1.0 (UI-005).
+Level A (EDGE composition), class `HomeSide\NativeUi\Components\Foundation\Text`. Introduced in 0.1.0 (UI-005; kit v2 in UI-015).
 
 ## Minimal example
 
@@ -17,7 +17,7 @@ Level A (EDGE composition), class `HomeSide\NativeUi\Components\Foundation\Text`
 | `text` | string | '' | rendered verbatim |
 | `variant` | display|headline|title|body|label|caption|code | body | unknown → body |
 | `tone` | on-surface|on-surface-variant|on-background|primary|destructive-text | on-surface | unknown → on-surface |
-| `max-lines` | int | 0 | 0 = unbounded; >0 sets native maxLines |
+| `max-lines` | int | 0 | 0 = unbounded |
 
 ## Events
 
@@ -27,20 +27,20 @@ Level A (EDGE composition), class `HomeSide\NativeUi\Components\Foundation\Text`
 
 ## States
 
-All seven variants + tones; unknown variant fallback; maxLines clipping.
+All variants + unknown fallback + maxLines clipping.
 
 ## Accessibility and contrast
 
 Text uses theme roles measured AA in both modes (`docs/theming.md`). Status is always carried by
-text, not colour alone.
+text, not colour alone. No WebView is involved in any state; the package tree tests assert it.
 
 ## Limitations
 
-Display/headline use the compact sizes (32/28). Expanded 48 size is not exposed yet.
+Compact sizes only; expanded 48 is not exposed yet.
 
 ## Platform availability
 
 | Platform | State | Evidence |
 | --- | --- | --- |
-| Android | validated (emulator API 35) | AVD `homeside`, Android 15 / API 35, `sdk_gphone64_x86_64` (emulator, no physical device); `docs/captures/ui-005/foundation-android-light.png` |
+| Android | validated (emulator API 35) | AVD `homeside`, Android 15 / API 35, `sdk_gphone64_x86_64` (emulator, no physical device); `docs/captures/ui-015/foundation-android-light.png` |
 | iOS | pending | EDGE composition is portable, never built or run |
