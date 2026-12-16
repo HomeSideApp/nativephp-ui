@@ -36,22 +36,22 @@ is a version floor, not a support claim.
 | Tag | Level | SDK tested | Android | iOS | EDGE alternative | Portability issue |
 | --- | --- | --- | --- | --- | --- | --- |
 | `hs-icon` | B (Kotlin renderer, closed Lucide catalog) | 4.9.0 / 0.11.0 | validated (emulator API 35) | not implemented | none complete: `native:icon` covers 28/84 Lucide names only | IOS-002 |
-| `hs-text` | A | 4.9.0 / 0.11.0 | pending | pending | `native:text` | — |
-| `hs-button` | A | 4.9.0 / 0.11.0 | pending | pending | `native:button` | — |
-| `hs-badge` | A | 4.9.0 / 0.11.0 | pending | pending | `native:badge` / `native:chip` | — |
+| `hs-text` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:text` | — |
+| `hs-button` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:button` | — |
+| `hs-badge` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:badge` / `native:chip` | — |
 | `hs-card` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:column` + `native:pressable` | — |
-| `hs-icon-button` | A | 4.9.0 / 0.11.0 | pending | pending | `native:pressable` + `hs-icon` | IOS-002 (icon only) |
-| `hs-section-header` | A | 4.9.0 / 0.11.0 | pending | pending | `native:row` + `native:text` | — |
-| `hs-empty-state` | A | 4.9.0 / 0.11.0 | pending | pending | `native:column` + `hs-icon` | IOS-002 (icon only) |
-| `hs-loading-state` | A | 4.9.0 / 0.11.0 | pending | pending | `native:activity-indicator` | — |
-| `hs-error-state` | A | 4.9.0 / 0.11.0 | pending | pending | `native:column` + `native:button` | — |
-| `hs-separator` | A | 4.9.0 / 0.11.0 | pending | pending | `native:divider` | — |
-| `hs-progress` | A | 4.9.0 / 0.11.0 | pending | pending | `native:progress-bar` | — |
-| `hs-search-bar` | A | 4.9.0 / 0.11.0 | pending | pending | `native:outlined-text-input` | — |
-| `hs-segmented-tabs` | A | 4.9.0 / 0.11.0 | pending | pending | `native:tab-row` + `native:tab` | — |
-| `hs-field` | A | 4.9.0 / 0.11.0 | pending | pending | `native:outlined-text-input` | — |
-| `hs-select-field` | A | 4.9.0 / 0.11.0 | pending | pending | `native:select` | — |
-| `hs-toggle` | A | 4.9.0 / 0.11.0 | pending | pending | `native:toggle` | — |
+| `hs-icon-button` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:pressable` + `hs-icon` | IOS-002 (icon only) |
+| `hs-section-header` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:row` + `native:text` | — |
+| `hs-empty-state` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:column` + `hs-icon` | IOS-002 (icon only) |
+| `hs-loading-state` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:activity-indicator` | — |
+| `hs-error-state` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:column` + `native:button` | — |
+| `hs-separator` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:divider` | — |
+| `hs-progress` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:progress-bar` | — |
+| `hs-search-bar` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:outlined-text-input` | — |
+| `hs-segmented-tabs` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:tab-row` + `native:tab` | — |
+| `hs-field` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:outlined-text-input` | — |
+| `hs-select-field` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:select` | — |
+| `hs-toggle` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:toggle` | — |
 | `hs-checkbox-row` | A | 4.9.0 / 0.11.0 | pending | pending | `native:checkbox` | — |
 | `hs-tag-chip` | A | 4.9.0 / 0.11.0 | pending | pending | `native:chip` | — |
 | `hs-stepper` | A | 4.9.0 / 0.11.0 | pending | pending | `native:row` + `hs-icon-button` | IOS-002 (icon only) |
@@ -99,3 +99,18 @@ once its row says `validated` for Android and the component doc carries the evid
 - Build `native:run android --no-tty` exit 0; `uiautomator` shows the 84-name catalog,
   fallback section and `content-desc="Fallback icon"`, no WebView; no FATAL in logcat.
 - Capture: `docs/captures/ui-004/icons-android-light.png`.
+
+### P0 foundation / forms / feedback / navigation (UI-005)
+
+- Emulator `homeside-mobile-emulator-1`, AVD `homeside`, Android 15 / API 35,
+  `sdk_gphone64_x86_64` (no physical device); build `native:run android --no-tty` exit 0.
+- Package `phpunit`: 31/31 (974 assertions); gallery `php artisan test`: 23/23 (267 assertions);
+  Pint clean; `homeside-ui:doctor` healthy (theme 65 kept / 0 missing / 0 differ).
+- Device: `/gallery/foundation` (23 texts), `/gallery/forms` (16), `/gallery/feedback` (8),
+  `/gallery/navigation` (11); uiautomator shows no `WebView` node in any screen; no FATAL in
+  logcat. Captures: `docs/captures/ui-005/{foundation,forms,feedback,navigation}-android-light.png`.
+- Component docs: `docs/components/hs-*.md` (15 files).
+- Known limitations recorded per component: `hs-progress` has no `tone`; `hs-select-field`
+  renders a controlled option list because `native:select` accepts only string options;
+  `hs-field` shows errors as supporting text; `hs-button` with `icon` depends on `hs-icon`
+  (Android only).

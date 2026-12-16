@@ -1,0 +1,45 @@
+# hs-segmented-tabs
+
+Two-or-more way switcher.
+
+Level A (EDGE composition), class `HomeSide\NativeUi\Components\Navigation\SegmentedTabs`. Introduced in 0.1.0 (UI-005).
+
+## Minimal example
+
+```blade
+<native:hs-segmented-tabs ... />
+```
+
+## Props
+
+| Prop (Blade) | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `options` | array of {id,label} | [] | malformed entries are dropped |
+| `value` | string | '' | selected option id |
+| `enabled` | bool | true | when false nothing is pressable |
+
+## Events
+
+| Event | Payload | Notes |
+| --- | --- | --- |
+| `value-changed` | string id | never for the already selected option |
+
+## States
+
+selected, unselected, disabled.
+
+## Accessibility and contrast
+
+Text uses theme roles measured AA in both modes (`docs/theming.md`). Status is always carried by
+text, not colour alone.
+
+## Limitations
+
+—
+
+## Platform availability
+
+| Platform | State | Evidence |
+| --- | --- | --- |
+| Android | validated (emulator API 35) | AVD `homeside`, Android 15 / API 35, `sdk_gphone64_x86_64` (emulator, no physical device); `docs/captures/ui-005/navigation-android-light.png` |
+| iOS | pending | EDGE composition is portable, never built or run |
