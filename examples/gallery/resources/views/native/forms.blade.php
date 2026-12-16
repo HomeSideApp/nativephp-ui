@@ -16,6 +16,17 @@
             <native:hs-toggle label="Sync on WiFi only" :value="$toggleValue" @value-changed="onToggleChanged" />
             <native:hs-toggle label="Disabled toggle" :value="false" :disabled="true" />
 
+            <native:hs-field label="Amount" value="24,50" suffix="€" keyboard="numeric" />
+            <native:hs-field label="Notes" value="" placeholder="Extra details" :multiline="true" />
+
+            <native:hs-checkbox-row item-id="item-1" label="Comprado" :checked="$bought" subtitle="Producto de la lista" @toggle-requested="onBoughtToggled" />
+
+            <native:hs-stepper label="Raciones / Cantidad" :value="$quantity" :min="1" :max="10" @value-changed="onQuantityChanged" />
+
+            <native:hs-color-picker label="Selector de color (categorías)" :colors="$swatches" value="{{ $categoryColor }}" @value-changed="onColorChanged" />
+
+            <native:hs-date-field label="Fecha" value="{{ $date }}" placeholder="Elige una fecha" @value-changed="onDateChanged" />
+
             <native:hs-search-bar value="{{ $searchValue }}" placeholder="Search products" @value-changed="onSearchChanged" @cleared="onSearchCleared" />
             <native:hs-search-bar value="milk" placeholder="With clear" :enabled="false" />
 

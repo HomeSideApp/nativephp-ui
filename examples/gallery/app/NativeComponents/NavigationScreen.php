@@ -13,6 +13,8 @@ final class NavigationScreen extends NativeComponent
 
     public string $tab = 'lists';
 
+    public string $wizardStep = 'ingredients';
+
     public function goBack(): void
     {
         $this->back();
@@ -24,13 +26,26 @@ final class NavigationScreen extends NativeComponent
         $this->lastEvent = 'hs-segmented-tabs: value-changed='.$id;
     }
 
+    public function onStepRequested(string $id): void
+    {
+        $this->wizardStep = $id;
+        $this->lastEvent = 'hs-wizard-stepper: step-requested='.$id;
+    }
+
     public function render(): View
     {
         return view('native.navigation', [
             'tabs' => [
-                ['id' => 'lists', 'label' => 'Lists'],
-                ['id' => 'recipes', 'label' => 'Recipes'],
-                ['id' => 'expenses', 'label' => 'Expenses'],
+                ['id' => 'lists', 'label' => 'Lists', 'icon' => 'layout-grid'],
+                ['id' => 'recipes', 'label' => 'Recipes', 'icon' => 'list'],
+                ['id' => 'expenses', 'label' => 'Expenses', 'icon' => 'wallet'],
+            ],
+            'wizardSteps' => [
+                ['id' => 'general', 'label' => '1. Datos'],
+                ['id' => 'ingredients', 'label' => '2. Ingr.'],
+                ['id' => 'utensils', 'label' => '3. Útiles'],
+                ['id' => 'steps', 'label' => '4. Pasos'],
+                ['id' => 'review', 'label' => '5. Rev.'],
             ],
         ]);
     }

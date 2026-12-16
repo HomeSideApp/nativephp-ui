@@ -19,6 +19,14 @@ final class FormsScreen extends NativeComponent
 
     public string $searchValue = '';
 
+    public bool $bought = true;
+
+    public int $quantity = 4;
+
+    public string $categoryColor = '#42A5F5';
+
+    public string $date = '2026-12-16';
+
     public function goBack(): void
     {
         $this->back();
@@ -54,6 +62,30 @@ final class FormsScreen extends NativeComponent
         $this->lastEvent = 'hs-search-bar: cleared';
     }
 
+    public function onBoughtToggled(string $id): void
+    {
+        $this->bought = ! $this->bought;
+        $this->lastEvent = 'hs-checkbox-row: toggle-requested='.$id;
+    }
+
+    public function onQuantityChanged(int $value): void
+    {
+        $this->quantity = $value;
+        $this->lastEvent = 'hs-stepper: value-changed='.$value;
+    }
+
+    public function onColorChanged(string $hex): void
+    {
+        $this->categoryColor = $hex;
+        $this->lastEvent = 'hs-color-picker: value-changed='.$hex;
+    }
+
+    public function onDateChanged(string $value): void
+    {
+        $this->date = $value;
+        $this->lastEvent = 'hs-date-field: value-changed='.$value;
+    }
+
     public function render(): View
     {
         return view('native.forms', [
@@ -61,6 +93,15 @@ final class FormsScreen extends NativeComponent
                 ['id' => 'a', 'label' => 'Option A'],
                 ['id' => 'b', 'label' => 'Option B'],
                 ['id' => 'c', 'label' => 'Option C'],
+            ],
+            'swatches' => [
+                ['hex' => '#42A5F5', 'label' => 'Azul'],
+                ['hex' => '#26A69A', 'label' => 'Verde'],
+                ['hex' => '#FFA726', 'label' => 'Naranja'],
+                ['hex' => '#EF5350', 'label' => 'Rojo'],
+                ['hex' => '#AB47BC', 'label' => 'Morado'],
+                ['hex' => '#9CCC65', 'label' => 'Lima'],
+                ['hex' => 'not-a-hex', 'label' => 'Inválido'],
             ],
         ]);
     }

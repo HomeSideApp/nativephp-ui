@@ -64,6 +64,34 @@
             <native:hs-progress :current="5" :total="10" label="5 of 10" />
             <native:hs-progress :current="20" :total="10" label="20 of 10 (clamped)" />
 
+            <row class="w-full gap-2">
+                <native:hs-button label="Outline" variant="outline" @pressed="onButtonPressed" />
+                <native:hs-icon-button icon="sliders-horizontal" label="Editar" variant="outline" @pressed="onIconButtonPressed" />
+                <native:hs-icon-button icon="plus" label="Añadir" variant="primary" shape="circle" size="sm" @pressed="onIconButtonPressed" />
+            </row>
+
+            <row class="w-full gap-2">
+                <native:hs-badge label="Activo" tone="accent" dot />
+                <native:hs-badge label="Lácteos" tone="neutral" dot />
+                <native:hs-badge label="Pendiente" tone="warning" />
+            </row>
+
+            <native:hs-card title="Casa (Hogar activo)" subtitle="Tarjeta sin imagen · 4 miembros" icon="home" :selected="true" @pressed="onCardPressed" />
+
+            <native:hs-accordion-header title="Miembros del hogar" icon="users" count="3" :expanded="$membersExpanded" @toggle-requested="toggleMembers" />
+            @if ($membersExpanded)
+                <column class="w-full gap-2 rounded-md border border-theme-outline-variant bg-theme-background p-3">
+                    <text class="text-sm text-theme-on-surface">Tú · Admin</text>
+                    <text class="text-sm text-theme-on-surface">Ana · Miembro</text>
+                </column>
+            @endif
+            <native:hs-accordion-header title="Notificaciones" icon="bell" :expanded="$notificationsExpanded" @toggle-requested="toggleNotifications" />
+            @if ($notificationsExpanded)
+                <column class="w-full gap-2 rounded-md border border-theme-outline-variant bg-theme-background p-3">
+                    <text class="text-sm text-theme-on-surface">Cambios en la lista · Activado</text>
+                </column>
+            @endif
+
             <native:hs-card title="Card in foundation" @pressed="onCardPressed" />
 
             <text class="text-sm text-theme-on-surface">Last event: {{ $lastEvent }} ({{ $pressCount }})</text>

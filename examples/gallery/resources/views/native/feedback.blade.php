@@ -12,7 +12,20 @@
             <native:hs-loading-state label="Skeleton" variant="skeleton" />
             <native:hs-error-state title="Could not sync" message="Check your connection and try again" retry-label="Retry" @retry-requested="onRetry" />
             <native:hs-error-state title="Without retry" message="No action available" />
+            <native:hs-button label="Open confirm dialog" variant="secondary" size="sm" @pressed="openDialog" />
+
             <text class="text-sm text-theme-on-surface">Last event: {{ $lastEvent }} ({{ $count }})</text>
+
+            <native:hs-confirm-dialog
+                :visible="$dialogVisible"
+                title="¿Eliminar elemento?"
+                message="Esta acción no se puede deshacer."
+                confirm-label="Eliminar"
+                cancel-label="Cancelar"
+                :destructive="true"
+                @confirmed="confirmDialog"
+                @dismissed="dismissDialog"
+            />
         </column>
     </scroll-view>
 </column>

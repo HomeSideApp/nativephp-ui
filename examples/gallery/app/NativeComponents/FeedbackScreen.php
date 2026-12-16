@@ -13,6 +13,8 @@ final class FeedbackScreen extends NativeComponent
 
     public int $count = 0;
 
+    public bool $dialogVisible = false;
+
     public function goBack(): void
     {
         $this->back();
@@ -28,6 +30,24 @@ final class FeedbackScreen extends NativeComponent
     {
         $this->lastEvent = 'hs-error-state: retry-requested';
         $this->count++;
+    }
+
+    public function openDialog(): void
+    {
+        $this->dialogVisible = true;
+    }
+
+    public function confirmDialog(): void
+    {
+        $this->dialogVisible = false;
+        $this->lastEvent = 'hs-confirm-dialog: confirmed';
+        $this->count++;
+    }
+
+    public function dismissDialog(): void
+    {
+        $this->dialogVisible = false;
+        $this->lastEvent = 'hs-confirm-dialog: dismissed';
     }
 
     public function render(): View

@@ -34,8 +34,8 @@
                         :title="$toast['title']"
                         :description="$toast['description']"
                         :action-label="$toast['action']"
-                        @action-requested="retryToast($toast['id'])"
-                        @dismissed="dismissToast($toast['id'])"
+                        @action-requested="retryToast({{ $toast['id'] }})"
+                        @dismissed="dismissToast({{ $toast['id'] }})"
                     />
                 @elseif ($toast['tone'] === 'deleted')
                     <native:hs-toast
@@ -44,8 +44,8 @@
                         :title="$toast['title']"
                         :description="$toast['description']"
                         :action-label="$toast['action']"
-                        @action-requested="undoToast($toast['id'])"
-                        @dismissed="dismissToast($toast['id'])"
+                        @action-requested="undoToast({{ $toast['id'] }})"
+                        @dismissed="dismissToast({{ $toast['id'] }})"
                     />
                 @else
                     <native:hs-toast
@@ -53,7 +53,7 @@
                         :tone="$toast['tone']"
                         :title="$toast['title']"
                         :description="$toast['description']"
-                        :dismissed="dismissToast($toast['id'])"
+                        @dismissed="dismissToast({{ $toast['id'] }})"
                     />
                 @endif
             @endforeach
