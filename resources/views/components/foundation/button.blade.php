@@ -29,7 +29,9 @@
         $classes = 'row items-center justify-center gap-2 rounded-full '.$pad.' '.$bg.(! $interactive ? ' opacity-50' : '');
     @endphp
     <native:pressable @press="requestPress" class="{{ $classes }}">
-        <native:hs-icon name="{{ $iconName }}" size="20" tint="{{ $tint }}" />
-        <native:text class="text-sm font-semibold">{{ $label }}</native:text>
+        <native:row class="row items-center justify-center gap-2">
+            <native:hs-icon name="{{ $iconName }}" size="20" tint="{{ $tint }}" />
+            <native:text class="text-sm font-semibold">{{ $label }}</native:text>
+        </native:row>
     </native:pressable>
 @endif

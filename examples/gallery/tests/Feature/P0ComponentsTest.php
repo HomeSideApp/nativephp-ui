@@ -24,7 +24,7 @@ final class P0ComponentsTest extends TestCase
             ->assertSee('caption')
             ->assertSee('let x = 1;')
             ->assertSee('unknown variant falls back to body')
-            ->assertSee('maxLines=1: a long text that should be truncated by the native text element');
+            ->assertSee('maxLines=1: a long text that should be clipped by the native text element');
     }
 
     public function test_text_component_keeps_max_lines_zero_by_default(): void
