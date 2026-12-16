@@ -40,7 +40,7 @@ final class P0ComponentsTest extends TestCase
         $percentFor = function (int $current, int $total): ?int {
             $component = Native::test(Progress::class)->set('total', $total)->set('current', $current);
             $tree = (string) json_encode($component->tree());
-            if (preg_match('/w-\[(\d+)%\]/', $tree, $m) === 1) {
+            if (preg_match('/"width":"(\d+)%"/', $tree, $m) === 1) {
                 return (int) $m[1];
             }
 
@@ -119,7 +119,8 @@ final class P0ComponentsTest extends TestCase
             ->assertSee('Option B')
             ->assertSee('Option C')
             ->assertSee('Choose one option')
-            ->assertSee('Search products')
+            ->assertSee('Buscador / Añadir rápido')
+            ->assertSee('Buscar o añadir producto...')
             ->assertSee('Sync on WiFi only');
 
         Native::test(FormsScreen::class)
