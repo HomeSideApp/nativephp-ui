@@ -1,8 +1,8 @@
 <native:column class="w-full">
     <native:toggle
         label="{{ $label }}"
-        :value="{{ $value ? 'true' : 'false' }}"
-        :disabled="{{ $disabled ? 'true' : 'false' }}"
+        :value="$value"
+        :disabled="$disabled"
         @change="handleChange"
     />
 </native:column>

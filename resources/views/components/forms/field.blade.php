@@ -8,7 +8,7 @@
         placeholder="{{ $placeholder }}"
         supporting="{{ $error }}"
         keyboard="{{ $kb }}"
-        :disabled="{{ $disabled ? 'true' : 'false' }}"
+        :disabled="$disabled"
         @change="handleChange"
         @submit="handleSubmit"
     />

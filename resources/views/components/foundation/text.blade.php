@@ -17,6 +17,9 @@
         'label' => 'inter-semibold',
         default => 'inter',
     };
-    $lines = $maxLines > 0 ? ' :max-lines="'.$maxLines.'"' : '';
 @endphp
-<native:text font="{{ $font }}" class="{{ $class }} text-theme-{{ $tone }}"{!! $lines !!}>{{ $text }}</native:text>
+@if ($maxLines > 0)
+    <native:text font="{{ $font }}" class="{{ $class }} text-theme-{{ $tone }}" :max-lines="$maxLines">{{ $text }}</native:text>
+@else
+    <native:text font="{{ $font }}" class="{{ $class }} text-theme-{{ $tone }}">{{ $text }}</native:text>
+@endif

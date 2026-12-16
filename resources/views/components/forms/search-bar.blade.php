@@ -3,7 +3,7 @@
         class="flex-1"
         value="{{ $value }}"
         placeholder="{{ $placeholder }}"
-        :disabled="{{ $enabled ? 'false' : 'true' }}"
+        :disabled="! $enabled"
         @change="handleChange"
         @submit="handleSubmit"
     />

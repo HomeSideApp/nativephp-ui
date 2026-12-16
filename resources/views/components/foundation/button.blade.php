@@ -8,7 +8,7 @@
     <native:button
         variant="{{ $variant }}"
         size="{{ $size }}"
-        :disabled="{{ $disabled || $busy ? 'true' : 'false' }}"
+        :disabled="$disabled || $busy"
         @press="requestPress"
     >{{ $label }}</native:button>
 @else

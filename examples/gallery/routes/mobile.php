@@ -4,8 +4,8 @@ use App\NativeComponents\FeedbackScreen;
 use App\NativeComponents\FormsScreen;
 use App\NativeComponents\FoundationScreen;
 use App\NativeComponents\Gallery;
-use App\NativeComponents\NavigationScreen;
 use App\NativeComponents\IconsScreen;
+use App\NativeComponents\NavigationScreen;
 use App\NativeComponents\TokensScreen;
 use Illuminate\Support\Facades\Route;
 
