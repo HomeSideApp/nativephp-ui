@@ -90,7 +90,11 @@ final class HsIcon extends Element
 
     protected function resolveProps(CallbackRegistry $registry): array
     {
-        $pair = IconTint::pair($this->iconProps['tint'] ?? null);
+        // `tint()` already stored the resolved light/dark hex pair; do not
+        // resolve it a second time (that collapsed dark into light).
+        $pair = isset($this->iconProps['tint'])
+            ? ['light' => (string) $this->iconProps['tint'], 'dark' => (string) ($this->iconProps['dark_tint'] ?? $this->iconProps['tint'])]
+            : IconTint::pair(null);
 
         return [
             'name' => IconCatalog::resolve($this->iconProps['name'] ?? null),
