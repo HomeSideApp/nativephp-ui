@@ -22,14 +22,14 @@ matching the HomeSide datepicker prototype. Level A (EDGE), class `HomeSide\Nati
 | --- | --- | --- |
 | `toggle-requested` | none | trigger press |
 | `dismissed` | none | outside tap, **Listo** (grid mode), or after Hoy/Ayer |
-| `month-changed` | int (-1 / +1) | prev/next month buttons (consumer wraps year) |
-| `view-changed` | int year, int month | month/year picked from the header lists (consumer updates view-year/view-month) |
 | `value-changed` | string `YYYY-MM-DD` | day press, quick **Hoy**, footer **Hoy/Ayer** |
 
 ## Calendar
 
 Header shows `‹ Mes Año ›`; tapping the month-year label toggles the **month/year picker** (two scrollable lists,
-currently selected in primary, footer button becomes **Ver días** and returns to the grid without closing).
+currently selected in primary). Picking a month or year keeps the picker open (view state is local presentation
+state, `view-year`/`view-month` are only the initial view); the footer button becomes **Ver días** and returns to
+the grid of that month/year without closing. Prev/next arrows wrap the year.
 Monday-first 7-column grid computed in PHP for `view-year`/`view-month`; selected day = primary fill,
 today = secondary fill + primary text, disabled = 40 % opacity; weekday row `L M X J V S D`; footer with
 Hoy / Ayer (secondary) and Listo (primary). The calendar is a `native:popover` (`placement="bottom"`)
