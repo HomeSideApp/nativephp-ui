@@ -27,7 +27,7 @@ final class IconsScreenTest extends TestCase
             ->assertElement('hs_icon', fn (array $node): bool => ($node['props']['name'] ?? null) === 'alert-circle')
             ->assertElement('hs_icon', fn (array $node): bool => ($node['props']['size'] ?? null) === 16)
             ->assertElement('hs_icon', fn (array $node): bool => ($node['props']['size'] ?? null) === 32)
-            ->assertElement('hs_icon', fn (array $node): bool => ($node['props']['tint'] ?? null) === 'on-surface')
+            ->assertElement('hs_icon', fn (array $node): bool => ($node['props']['tint'] ?? null) === '#153C3A' && ($node['props']['dark_tint'] ?? null) === '#F4F1E8')
             ->assertElement('hs_icon', fn (array $node): bool => ($node['props']['tint'] ?? null) === '#B42318')
             ->assertElement('hs_icon', fn (array $node): bool => ($node['props']['decorative'] ?? true) === false)
             ->assertMissingElement('webview');
