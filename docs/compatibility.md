@@ -91,7 +91,8 @@ is a version floor, not a support claim.
 | `hs-wizard-stepper` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:row` | — |
 | `hs-accordion-header` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:pressable` + consumer panel | — |
 
-| `hs-dropdown` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:stack` overlay | — |
+| `hs-dropdown` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:pressable` | — |
+| `hs-dropdown-menu` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | screen-level `absolute` overlay | — |
 | `hs-recipe-card` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:image` + `native:column` | — |
 | `hs-product-tile` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | `native:pressable` + category tint | — |
 | `hs-product-row` | A | 4.9.0 / 0.11.0 | validated (emulator API 35) | pending | same as tile | — |

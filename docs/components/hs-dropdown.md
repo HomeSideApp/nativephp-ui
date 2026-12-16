@@ -1,6 +1,6 @@
 # hs-dropdown
 
-Trigger with a controlled overlay menu (household switcher).
+Trigger for the household/option switcher. The overlay panel is `hs-dropdown-menu` (see `docs/components/hs-dropdown-menu.md`).
 
 Level A (EDGE composition), class `HomeSide\NativeUi\Components\Navigation\Dropdown`. Introduced in 0.1.0 (UI-016).
 
@@ -20,8 +20,6 @@ Level A (EDGE composition), class `HomeSide\NativeUi\Components\Navigation\Dropd
 | Event | Payload | Notes |
 | --- | --- | --- |
 | `toggle-requested` | none | trigger press |
-| `select-requested` | string id | option press |
-| `action-requested` | none | action row press |
 
 ## States
 
@@ -29,7 +27,7 @@ collapsed, expanded with selected check, action row, malformed options dropped.
 
 ## Limitations
 
-Rendered on `native:stack` with an absolutely positioned menu (`absolute top-[52] left-0 w-[260]`); it overlays content instead of pushing layout. The menu does not close on outside tap by itself: the consumer owns `expanded` (dim/backdrop or a screen-level tap can close it).
+The trigger is just a pressable; pair it with `hs-dropdown-menu` rendered in a screen-level absolute overlay layer (a tall absolute child inside a small `stack` grows the stack in Compose, which pushed layout and overlapped the trigger in UI-016). The consumer owns `expanded` and closes on outside/back.
 
 ## Platform availability
 

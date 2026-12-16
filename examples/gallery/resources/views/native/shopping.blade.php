@@ -71,7 +71,7 @@
     </native:column>
 
     @if ($householdOpen)
-        <native:column class="absolute top-[96] left-4 w-[260]">
+        <native:column class="absolute top-[112] left-4 w-[260]">
             <native:hs-dropdown-menu
                 :options="[['id' => 'casa', 'label' => 'Casa', 'icon' => 'home'], ['id' => 'playa', 'label' => 'Piso playa', 'icon' => 'sun']]"
                 value="{{ $household }}"
