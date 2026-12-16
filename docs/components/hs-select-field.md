@@ -1,46 +1,38 @@
 # hs-select-field
 
-Single choice from [{id, label}] as a controlled option list.
-
-Level A (EDGE composition), class `HomeSide\NativeUi\Components\Forms\SelectField`. Introduced in 0.1.0 (UI-005; kit v2 in UI-015).
-
-## Minimal example
-
-```blade
-<native:hs-select-field ... />
-```
+Trigger field with an overlay option list (`native:popover`), matching the HomeSide select prototype.
+Level A (EDGE), class `HomeSide\NativeUi\Components\Forms\SelectField`. Introduced in 0.1.0 (UI-005); reworked to the prototype in UI-020.
 
 ## Props
 
 | Prop (Blade) | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `label` | string | '' |  |
-| `options` | array of {id,label} | [] | malformed entries dropped |
-| `value` | string | '' | selected id |
-| `error` | string | '' | shown under the list |
+| `label` | string | `''` | label above the field (dark semibold) |
+| `options` | array of {id,label} | `[]` | malformed entries dropped |
+| `value` | string | `''` | selected option id (shown in the trigger + highlight + check) |
+| `placeholder` | string | `Seleccionar` | shown when no option is selected |
+| `error` | string | `''` | destructive text below the field |
+| `expanded` | bool | `false` | controlled by the consumer; opens the popover menu |
 
 ## Events
 
 | Event | Payload | Notes |
 | --- | --- | --- |
-| `value-changed` | string id | never for the selected option |
+| `toggle-requested` | none | trigger press |
+| `value-changed` | string id | option press (not for the already selected option) |
+| `dismissed` | none | outside tap on the popover |
 
-## States
+## Layout
 
-selected, unselected, error, malformed options dropped.
-
-## Accessibility and contrast
-
-Text uses theme roles measured AA in both modes (`docs/theming.md`). Status is always carried by
-text, not colour alone. No WebView is involved in any state; the package tree tests assert it.
-
-## Limitations
-
-mobile-ui native:select only accepts list<string>, so id != label cannot be represented; this renders a radio-style list.
+Trigger = rounded field (`border-theme-outline-variant bg-theme-background`) with the selected label or
+placeholder and a chevron; the menu is a `native:popover` (`placement="bottom"`) anchored to the field, so
+it overlays content instead of pushing layout. The popover surface comes from mobile-ui (24dp radius,
+surface colour, shadow, outline-variant border); option rows use `py-2 px-3`, selected = `bg-theme-secondary`
++ primary text + check icon.
 
 ## Platform availability
 
 | Platform | State | Evidence |
 | --- | --- | --- |
-| Android | validated (emulator API 35) | AVD `homeside`, Android 15 / API 35, `sdk_gphone64_x86_64` (emulator, no physical device); `docs/captures/ui-015/forms-android-light.png` |
+| Android | validated (emulator API 35) | AVD `homeside`, Android 15 / API 35, `sdk_gphone64_x86_64` (emulator, no physical device); `docs/captures/ui-023/select-android-light.png` |
 | iOS | pending | EDGE composition is portable, never built or run |

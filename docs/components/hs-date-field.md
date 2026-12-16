@@ -1,47 +1,40 @@
 # hs-date-field
 
-Native date picker field.
-
-Level A (EDGE composition), class `HomeSide\NativeUi\Components\Forms\DateField`. Introduced in 0.1.0 (UI-005; kit v2 in UI-015).
-
-## Minimal example
-
-```blade
-<native:hs-date-field ... />
-```
+Calendar date picker: trigger field + quick **Hoy** button + overlay calendar (`native:popover`),
+matching the HomeSide datepicker prototype. Level A (EDGE), class `HomeSide\NativeUi\Components\Forms\DateField`.
 
 ## Props
 
 | Prop (Blade) | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `label` | string | '' |  |
-| `value` | string | '' | YYYY-MM-DD or empty |
-| `placeholder` | string | '' |  |
-| `min` | string | '' |  |
-| `max` | string | '' |  |
+| `label` | string | `''` | label above the field |
+| `value` | string | `''` | `YYYY-MM-DD`; displayed as `16 dic 2026` |
+| `placeholder` | string | `Seleccionar fecha` | shown when value is empty |
+| `min` | string | `''` | `YYYY-MM-DD`; earlier days become disabled |
+| `max` | string | `''` | `YYYY-MM-DD`; later days become disabled |
+| `expanded` | bool | `false` | controlled by the consumer; opens the calendar |
+| `view-year` | int | current year | month being displayed in the calendar |
+| `view-month` | int | current month | 1..12 |
 
 ## Events
 
 | Event | Payload | Notes |
 | --- | --- | --- |
-| `value-changed` | string | when the native picker changes |
+| `toggle-requested` | none | trigger press |
+| `dismissed` | none | outside tap, **Listo**, or after Hoy/Ayer |
+| `month-changed` | int (-1 / +1) | prev/next month buttons (consumer wraps year) |
+| `value-changed` | string `YYYY-MM-DD` | day press, quick **Hoy**, footer **Hoy/Ayer** |
 
-## States
+## Calendar
 
-empty, selected, min/max bounds.
-
-## Accessibility and contrast
-
-Text uses theme roles measured AA in both modes (`docs/theming.md`). Status is always carried by
-text, not colour alone. No WebView is involved in any state; the package tree tests assert it.
-
-## Limitations
-
-Uses native:date-picker (system picker), not the HTML calendar popover; interaction happens in the native dialog.
+Monday-first 7-column grid computed in PHP for `view-year`/`view-month`; selected day = primary fill,
+today = secondary fill + primary text, disabled = 40 % opacity; weekday row `L M X J V S D`; footer with
+Hoy / Ayer (secondary) and Listo (primary). The calendar is a `native:popover` (`placement="bottom"`)
+so it overlays the form instead of pushing layout.
 
 ## Platform availability
 
 | Platform | State | Evidence |
 | --- | --- | --- |
-| Android | validated (emulator API 35) | AVD `homeside`, Android 15 / API 35, `sdk_gphone64_x86_64` (emulator, no physical device); `docs/captures/ui-015/forms-android-light.png` |
+| Android | validated (emulator API 35) | AVD `homeside`, Android 15 / API 35, `sdk_gphone64_x86_64` (emulator, no physical device); `docs/captures/ui-023/datepicker-android-light.png` |
 | iOS | pending | EDGE composition is portable, never built or run |
