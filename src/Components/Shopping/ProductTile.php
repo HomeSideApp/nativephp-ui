@@ -15,7 +15,7 @@ use Native\Mobile\Edge\NativeComponent;
  *        checked, pending, failed, disabled
  * Events: toggle-requested (string itemId) on press, edit-requested (string itemId) on long press
  */
-final class ProductTile extends NativeComponent
+class ProductTile extends NativeComponent
 {
     public string $itemId = '';
 
