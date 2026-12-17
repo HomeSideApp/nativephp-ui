@@ -1,6 +1,6 @@
 # hs-recent-product-chip
 
-Compact product shortcut for recents and category catalogues.
+Compact neutral product chip for recents and category catalogues (fixed 76 height, centered content; shows image, catalog icon or the uppercase initial).
 Level A (EDGE), class `HomeSide\NativeUi\Components\Shopping\RecentProductChip`. Introduced in 0.2.0 (UI-002).
 
 | Prop (Blade) | Type | Default | Notes |

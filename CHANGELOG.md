@@ -5,6 +5,7 @@ All notable changes to this project are documented here. Format: Keep a Changelo
 ## [Unreleased]
 
 ### Added
+- `hs-list-card`: list summary card with cover/icon tile, scope pill, pending pill and open/edit/delete actions.
 - P1 functional components: `hs-tag-chip`, `hs-status-banner`, `hs-image-preview`, `hs-bottom-actions`, `hs-sheet-header`, `hs-attachment-row`, `hs-icon-picker`, `hs-ingredient-row`, `hs-recipe-step-card`, `hs-timer-display`, `hs-expense-row`, `hs-balance-card`, `hs-split-person-row`, `hs-household-card`, `hs-member-row`, `hs-setting-row`, `hs-invitation-row` and `hs-recent-product-chip`.
 
 ### Changed

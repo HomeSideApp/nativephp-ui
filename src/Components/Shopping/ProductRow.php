@@ -13,6 +13,7 @@ final class ProductRow extends ProductTile
     {
         return view('homeside-ui::components.shopping.product-row', [
             'resolvedIconName' => $this->resolvedIcon(),
+            'initial' => $this->initial(),
             'tintClass' => $this->tintClasses(),
             'indicator' => $this->stateIndicator(),
         ]);

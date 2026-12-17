@@ -7,7 +7,7 @@
             class="flex-1"
             value="{{ $value }}"
             placeholder="{{ $placeholder }}"
-            leading-icon="search"
+            leading-icon="{{ $icon }}"
             :disabled="! $enabled"
             @change="handleChange"
             @submit="handleSubmit"
