@@ -25,6 +25,8 @@ final class SearchBar extends NativeComponent
 
     public string $icon = 'search';
 
+    public bool $compact = false;
+
     public function handleChange(string $value): void
     {
         if (! $this->enabled) {
