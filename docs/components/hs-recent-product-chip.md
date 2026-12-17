@@ -9,7 +9,7 @@ Level A (EDGE), class `HomeSide\NativeUi\Components\Shopping\RecentProductChip`.
 | `title` | string | `''` | product name |
 | `image-source` | string | `''` | optional product image (falls back to the icon) |
 | `icon` | string | `shopping-basket` | catalog icon name, resolved through the allowlist; empty string means no icon and the card shows the product initial |
-| `category-color` | string | `''` | `#RRGGBB`; drives the soft tint and border |
+| `category-color` | string | `''` | kept for compatibility; the chip is neutral (`bg-theme-secondary`) per the final design |
 | `disabled` | bool | `false` | renders a static, dimmed chip and emits nothing |
 
 ## Events

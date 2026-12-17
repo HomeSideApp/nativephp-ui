@@ -17,6 +17,7 @@ Level A (EDGE composition), class `HomeSide\NativeUi\Components\Forms\SearchBar`
 | `value` | string | '' |  |
 | `placeholder` | string | Buscar |  |
 | `loading` | bool | false | activity indicator |
+| `icon` | string | `search` | native leading icon name (e.g. `plus` for quick-add) |
 | `enabled` | bool | true | disabled input, emits nothing |
 
 ## Events
