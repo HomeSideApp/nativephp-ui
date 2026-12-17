@@ -8,12 +8,12 @@ use Native\Mobile\Edge\NativeComponent;
 /**
  * hs-field — labelled text input.
  *
- * Props: label, value, placeholder, error, disabled, keyboard (text|email|numeric|phone)
+ * Props: label, value, placeholder, error, disabled, keyboard (text|email|numeric|decimal|phone)
  * Events: value-changed(string), submitted(string)
  */
 final class Field extends NativeComponent
 {
-    public const KEYBOARDS = ['text', 'email', 'numeric', 'phone'];
+    public const KEYBOARDS = ['text', 'email', 'numeric', 'decimal', 'phone'];
 
     public string $label = '';
 

@@ -10,6 +10,8 @@ All notable changes to this project are documented here. Format: Keep a Changelo
 ### Changed
 - `hs-shopping-list-card`: new optional `show-progress` prop (default `true`, existing behaviour unchanged); `false` hides the progress block for callers without item counts.
 - `hs-category-header`: the counter is hidden when `count <= 0` instead of rendering `0`.
+- `hs-field`: `keyboard` now accepts `decimal` (passed through to the native input; previously coerced to `text`).
+- `hs-product-tile` and `hs-recent-product-chip`: with an empty `icon` and no image, the uppercase initial of `title` is shown.
 
 ## [0.1.0-alpha] - 2026-12-16
 

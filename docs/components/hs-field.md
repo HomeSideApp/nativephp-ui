@@ -19,7 +19,7 @@ Level A (EDGE composition), class `HomeSide\NativeUi\Components\Forms\Field`. In
 | `placeholder` | string | '' |  |
 | `error` | string | '' | supporting text |
 | `disabled` | bool | false | blocks events |
-| `keyboard` | text|email|numeric|phone | text | unknown → text |
+| `keyboard` | text|email|numeric|decimal|phone | text | unknown → text |
 | `prefix` | string | '' | leading text (e.g. currency) |
 | `suffix` | string | '' | trailing text (e.g. €) |
 | `multiline` | bool | false | textarea-like input |

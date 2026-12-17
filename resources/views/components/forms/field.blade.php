@@ -1,5 +1,5 @@
 @php
-    $kb = in_array($keyboard, ['text', 'email', 'numeric', 'phone'], true) ? $keyboard : 'text';
+    $kb = in_array($keyboard, ['text', 'email', 'numeric', 'decimal', 'phone'], true) ? $keyboard : 'text';
     $minL = $minLines > 0 ? $minLines : null;
     $maxL = $maxLines > 0 ? $maxLines : null;
 @endphp
