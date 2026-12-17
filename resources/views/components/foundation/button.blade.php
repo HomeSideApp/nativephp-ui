@@ -1,5 +1,5 @@
 @php
-    $variant = in_array($normalizedVariant, ['primary', 'secondary', 'ghost', 'destructive', 'outline'], true) ? $normalizedVariant : 'primary';
+    $variant = in_array($normalizedVariant, ['primary', 'secondary', 'ghost', 'destructive', 'destructive-outline', 'outline'], true) ? $normalizedVariant : 'primary';
     $size = $normalizedSize === 'sm' ? 'sm' : 'md';
     $iconName = $resolvedIconName;
     $interactive = ! $disabled && ! $busy;
@@ -16,6 +16,7 @@
         $bg = match ($variant) {
             'primary' => 'bg-theme-primary text-theme-on-primary',
             'destructive' => 'bg-theme-destructive text-theme-on-destructive',
+            'destructive-outline' => 'border border-theme-destructive bg-theme-surface text-theme-destructive-text',
             'secondary' => 'bg-theme-secondary text-theme-on-secondary',
             'outline' => 'border border-theme-outline bg-theme-surface text-theme-on-surface',
             default => 'bg-theme-background text-theme-primary',
@@ -24,6 +25,7 @@
         $tint = match ($variant) {
             'primary' => 'on-primary',
             'destructive' => 'on-destructive',
+            'destructive-outline' => 'destructive-text',
             'secondary' => 'on-secondary',
             'outline' => 'on-surface',
             default => 'primary',
@@ -31,6 +33,7 @@
         $textTone = match ($variant) {
             'primary' => 'text-theme-on-primary',
             'destructive' => 'text-theme-on-destructive',
+            'destructive-outline' => 'text-theme-destructive-text',
             'secondary' => 'text-theme-on-secondary',
             'outline' => 'text-theme-on-surface',
             default => 'text-theme-primary',

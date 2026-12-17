@@ -10,13 +10,13 @@ use Native\Mobile\Edge\NativeComponent;
 /**
  * hs-button — primary action button.
  *
- * Props: label, icon (optional hs-icon name), variant (primary|secondary|ghost|destructive),
+ * Props: label, icon (optional hs-icon name), variant (primary|secondary|ghost|destructive|destructive-outline|outline),
  *        size (sm|md), disabled, busy
  * Events: pressed (no payload) — never while disabled or busy.
  */
 final class Button extends NativeComponent
 {
-    public const VARIANTS = ['primary', 'secondary', 'ghost', 'destructive', 'outline'];
+    public const VARIANTS = ['primary', 'secondary', 'ghost', 'destructive', 'destructive-outline', 'outline'];
 
     public const SIZES = ['sm', 'md'];
 
@@ -52,6 +52,7 @@ final class Button extends NativeComponent
         return IconTint::resolve(match ($this->normalizedVariant()) {
             'primary' => 'on-primary',
             'destructive' => 'on-destructive',
+            'destructive-outline' => 'destructive-text',
             default => 'primary',
         });
     }
