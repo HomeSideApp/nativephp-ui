@@ -16,7 +16,7 @@ Level A (EDGE composition), class `HomeSide\NativeUi\Components\Foundation\Butto
 | --- | --- | --- | --- |
 | `label` | string | '' | required |
 | `icon` | string | '' | hs-icon name; unknown → fallback |
-| `variant` | primary|secondary|ghost|destructive|destructive-outline|outline|outline | primary | unknown → primary |
+| `variant` | primary|secondary|ghost|destructive|destructive-outline|outline | primary | unknown → primary |
 | `size` | sm|md | md | unknown → md |
 | `disabled` | bool | false | no pressable, 50 % opacity |
 | `busy` | bool | false | blocks press |
