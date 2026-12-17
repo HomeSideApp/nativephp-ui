@@ -40,3 +40,7 @@ Tint is computed per mode with CategoryColor (light + dark companions). Long pre
 | --- | --- | --- |
 | Android | validated (emulator API 35) | AVD `homeside`, Android 15 / API 35, `sdk_gphone64_x86_64` (emulator, no physical device); `docs/captures/ui-016/shopping-android-light.png` |
 | iOS | pending | EDGE composition is portable, never built or run |
+
+## Fallback
+
+With no `image-source` and an empty `icon`, the tile shows the uppercase initial of `title` (custom products).

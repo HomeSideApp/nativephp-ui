@@ -39,7 +39,15 @@ class ProductTile extends NativeComponent
 
     public function resolvedIcon(): string
     {
-        return IconCatalog::resolve($this->icon);
+        // Empty icon means "no icon": the view falls back to the product initial.
+        return trim($this->icon) === '' ? '' : IconCatalog::resolve($this->icon);
+    }
+
+    public function initial(): string
+    {
+        $title = trim($this->title);
+
+        return $title === '' ? '?' : mb_strtoupper(mb_substr($title, 0, 1));
     }
 
     public function requestToggle(): void
@@ -115,6 +123,7 @@ class ProductTile extends NativeComponent
     {
         return view('homeside-ui::components.shopping.product-tile', [
             'resolvedIconName' => $this->resolvedIcon(),
+            'initial' => $this->initial(),
             'tintClass' => $this->tintClasses(),
             'indicator' => $this->stateIndicator(),
         ]);

@@ -30,7 +30,15 @@ final class RecentProductChip extends NativeComponent
 
     public function resolvedIcon(): string
     {
-        return IconCatalog::resolve($this->icon);
+        // Empty icon means "no icon": the view falls back to the product initial.
+        return trim($this->icon) === '' ? '' : IconCatalog::resolve($this->icon);
+    }
+
+    public function initial(): string
+    {
+        $title = trim($this->title);
+
+        return $title === '' ? '?' : mb_strtoupper(mb_substr($title, 0, 1));
     }
 
     public function requestAdd(): void
@@ -60,6 +68,7 @@ final class RecentProductChip extends NativeComponent
     {
         return view('homeside-ui::components.shopping.recent-product-chip', [
             'resolvedIconName' => $this->resolvedIcon(),
+            'initial' => $this->initial(),
             'tint' => $this->tint(),
         ]);
     }
