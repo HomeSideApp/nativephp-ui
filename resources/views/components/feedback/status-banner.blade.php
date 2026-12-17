@@ -9,7 +9,7 @@
 @endphp
 <native:row class="w-full row items-center gap-2 rounded-lg {{ $bg }} px-3 py-2">
     <native:hs-icon name="{{ $icon }}" size="16" tint="{{ $tone }}" />
-    <native:text class="flex-1 text-sm font-semibold text-theme-{{ $tone }}">{{ $message }}</native:text>
+    <native:text class="flex-1 text-sm font-semibold text-theme-{{ $tone }}">{{ $message ?? '' }}</native:text>
     @if ($actionLabel !== '')
         <native:pressable @press="requestAction" ref="{{ $actionLabel }}" class="rounded-md bg-theme-surface px-2 py-1">
             <native:text class="text-xs font-semibold text-theme-on-surface">{{ $actionLabel }}</native:text>

@@ -16,7 +16,7 @@ final class StatusBanner extends NativeComponent
 
     public string $tone = 'info';
 
-    public string $message = '';
+    public ?string $message = '';
 
     public string $actionLabel = '';
 
