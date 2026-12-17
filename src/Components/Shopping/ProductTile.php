@@ -40,7 +40,7 @@ class ProductTile extends NativeComponent
     public function resolvedIcon(): string
     {
         // Empty icon means "no icon": the view falls back to the product initial.
-        return trim($this->icon) === '' ? '' : IconCatalog::resolve($this->icon);
+        return $this->icon === '' ? '' : IconCatalog::resolve($this->icon);
     }
 
     public function initial(): string
