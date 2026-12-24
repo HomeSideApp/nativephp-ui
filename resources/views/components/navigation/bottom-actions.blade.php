@@ -1,4 +1,4 @@
-<native:row class="w-full row items-center gap-2">
+<native:row class="w-full row items-center gap-2{{ $bordered ? ' border-t border-theme-outline-variant pt-2' : '' }}">
     @if ($secondaryLabel !== '')
         @if ($disabled || $busy)
             <native:column class="flex-1 items-center justify-center rounded-md bg-theme-secondary px-4 py-3 opacity-50">

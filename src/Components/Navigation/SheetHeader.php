@@ -7,12 +7,14 @@ use Native\Mobile\Edge\NativeComponent;
 
 /**
  * hs-sheet-header — title row for a bottom sheet / modal.
- * Props: title, subtitle, canDismiss
+ * Props: title, description, subtitle, canDismiss
  * Events: dismissed
  */
 final class SheetHeader extends NativeComponent
 {
     public string $title = '';
+
+    public string $description = '';
 
     public string $subtitle = '';
 

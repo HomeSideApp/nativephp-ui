@@ -1,6 +1,9 @@
 <native:row class="w-full row items-center justify-between gap-2">
     <native:column class="gap-1 flex-1">
         <native:text class="text-lg font-bold text-theme-on-surface">{{ $title }}</native:text>
+        @if ($description !== '')
+            <native:text class="text-sm text-theme-on-surface-variant">{{ $description }}</native:text>
+        @endif
         @if ($subtitle !== '')
             <native:text class="text-xs text-theme-on-surface-variant">{{ $subtitle }}</native:text>
         @endif

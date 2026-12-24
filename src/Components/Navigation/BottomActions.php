@@ -7,7 +7,7 @@ use Native\Mobile\Edge\NativeComponent;
 
 /**
  * hs-bottom-actions — sticky primary/secondary action bar.
- * Props: primaryLabel, secondaryLabel, disabled, busy, destructive
+ * Props: primaryLabel, secondaryLabel, disabled, busy, destructive, bordered
  * Events: primary-requested, secondary-requested
  */
 final class BottomActions extends NativeComponent
@@ -21,6 +21,8 @@ final class BottomActions extends NativeComponent
     public bool $busy = false;
 
     public bool $destructive = false;
+
+    public bool $bordered = false;
 
     public function requestPrimary(): void
     {

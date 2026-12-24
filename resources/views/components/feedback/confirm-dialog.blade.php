@@ -1,4 +1,4 @@
-<native:modal :visible="$visible" :dismissible="true" @dismiss="dismiss">
+<native:bottom-sheet :visible="$visible" @dismiss="dismiss" detents="fit">
     <native:column class="w-full gap-3 rounded-lg border border-theme-outline-variant bg-theme-surface p-4 shadow-lg">
         <native:row class="w-full row items-start gap-3">
             <native:column class="w-9 h-9 items-center justify-center rounded-full {{ $destructive ? 'bg-theme-destructive' : 'bg-theme-secondary' }}">
@@ -25,4 +25,4 @@
             </native:pressable>
         </native:row>
     </native:column>
-</native:modal>
+</native:bottom-sheet>

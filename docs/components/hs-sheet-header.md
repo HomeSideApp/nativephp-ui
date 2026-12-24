@@ -3,7 +3,7 @@
 Cabecera de bottom sheet / modal con cierre.
 
 ## Props
-title, subtitle, canDismiss
+title, description, subtitle, canDismiss
 
 ## Eventos
 dismissed

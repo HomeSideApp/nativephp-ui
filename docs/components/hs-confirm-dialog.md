@@ -1,6 +1,6 @@
 # hs-confirm-dialog
 
-Modal confirmation built on native:modal.
+Confirmación en bottom sheet content-sized (`native:bottom-sheet` con `detents="fit"`), según el diseño de Sheet del kit.
 
 Level A (EDGE composition), class `HomeSide\NativeUi\Components\Feedback\ConfirmDialog`. Introduced in 0.1.0 (UI-005; kit v2 in UI-015).
 
@@ -39,7 +39,7 @@ text, not colour alone. No WebView is involved in any state; the package tree te
 
 ## Limitations
 
-Timers/back behaviour follow native:modal; no focus trap override.
+Follows `native:bottom-sheet` detents/dismiss behaviour; content sits on `fit`, so a long message grows the sheet instead of opening full screen.
 
 ## Platform availability
 
