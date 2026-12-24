@@ -18,6 +18,7 @@ use HomeSide\NativeUi\Components\Forms\ColorPicker;
 use HomeSide\NativeUi\Components\Forms\DateField;
 use HomeSide\NativeUi\Components\Forms\Field;
 use HomeSide\NativeUi\Components\Forms\IconPicker;
+use HomeSide\NativeUi\Components\Forms\MultiSelect;
 use HomeSide\NativeUi\Components\Forms\SearchBar;
 use HomeSide\NativeUi\Components\Forms\SelectField;
 use HomeSide\NativeUi\Components\Forms\Stepper;
@@ -79,6 +80,7 @@ final class Components
             'hs-search-bar' => SearchBar::class,
             'hs-field' => Field::class,
             'hs-select-field' => SelectField::class,
+            'hs-multiselect' => MultiSelect::class,
             'hs-toggle' => Toggle::class,
             'hs-segmented-tabs' => SegmentedTabs::class,
             'hs-toast' => Toast::class,
