@@ -23,6 +23,9 @@
                 <native:button variant="secondary" size="sm" @press="openFeedback">Feedback</native:button>
             </row>
             <row class="w-full gap-2">
+                <native:button variant="primary" size="sm" @press="openKit">Kit T0 (sheet/multiselect/avatar) →</native:button>
+            </row>
+            <row class="w-full gap-2">
                 <native:button variant="secondary" size="sm" @press="openNavigation">Navigation</native:button>
                 <native:button variant="secondary" size="sm" @press="openPerformance">Perf</native:button>
             </row>

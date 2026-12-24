@@ -66,6 +66,11 @@ final class Gallery extends NativeComponent
         $this->navigate('/gallery/feedback');
     }
 
+    public function openKit(): void
+    {
+        $this->navigate('/gallery/kit');
+    }
+
     public function openNavigation(): void
     {
         $this->navigate('/gallery/navigation');
