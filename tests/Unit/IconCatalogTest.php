@@ -14,7 +14,7 @@ final class IconCatalogTest extends TestCase
     {
         $names = IconCatalog::names();
 
-        self::assertCount(91, $names);
+        self::assertCount(92, $names);
 
         foreach ($names as $name) {
             $paths = IconCatalog::paths($name);
