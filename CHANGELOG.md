@@ -5,10 +5,17 @@ All notable changes to this project are documented here. Format: Keep a Changelo
 ## [Unreleased]
 
 ### Added
+- `hs-multiselect`: multiple selector with searchable overlay, selected chips, empty state and "Limpiar" footer.
+- `hs-avatar` (image/initials fallback, sizes 32/40/48dp, group counter), `hs-skeleton` (circle/line/block) and `hs-spinner` (activity indicator with label).
+- CI workflow (Pint + PHPUnit) and `Release` workflow that only creates `v*` tags after green gates; tag ruleset in `scripts/tag-ruleset.json` and `docs/releasing.md`.
+- `hs-sheet` pattern doc: sheets use `native:bottom-sheet` with `detents="fit"` (content-sized) instead of full-height panels.
 - `hs-list-card`: list summary card with cover/icon tile, scope pill, pending pill and open/edit/delete actions.
 - P1 functional components: `hs-tag-chip`, `hs-status-banner`, `hs-image-preview`, `hs-bottom-actions`, `hs-sheet-header`, `hs-attachment-row`, `hs-icon-picker`, `hs-ingredient-row`, `hs-recipe-step-card`, `hs-timer-display`, `hs-expense-row`, `hs-balance-card`, `hs-split-person-row`, `hs-household-card`, `hs-member-row`, `hs-setting-row`, `hs-invitation-row` and `hs-recent-product-chip`.
 
 ### Changed
+- `hs-confirm-dialog`: now a content-sized bottom sheet (`native:bottom-sheet detents="fit"`) instead of a full-screen `native:modal`.
+- `hs-sheet-header`: new `description` prop (title + description + close, per the design kit).
+- `hs-bottom-actions`: new `bordered` prop for the sheet footer top border.
 - `hs-shopping-list-card`: new optional `show-progress` prop (default `true`, existing behaviour unchanged); `false` hides the progress block for callers without item counts.
 - `hs-category-header`: the counter is hidden when `count <= 0` instead of rendering `0`.
 - `hs-field`: `keyboard` now accepts `decimal` (passed through to the native input; previously coerced to `text`).
