@@ -54,4 +54,17 @@ final class KitScreenTest extends TestCase
             ->assertSet('confirmVisible', false)
             ->assertSet('lastEvent', 'hs-confirm-dialog: confirmed');
     }
+
+    public function test_centred_dialog_opens_and_saves(): void
+    {
+        Native::test(KitScreen::class)
+            ->assertSet('dialogVisible', false)
+            ->call('openDialog')
+            ->assertSet('dialogVisible', true)
+            ->call('setListIcon', 'home')
+            ->assertSet('listIcon', 'home')
+            ->call('saveDialog')
+            ->assertSet('dialogVisible', false)
+            ->assertSet('lastEvent', 'hs-dialog: saved Compra semanal');
+    }
 }

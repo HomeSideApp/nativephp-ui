@@ -65,6 +65,42 @@
                 @secondary-requested="cancelSheet"
             />
 
+            <text class="text-base font-bold text-theme-on-surface">Diálogo centrado (hs-dialog, diseño movil-fix)</text>
+            <native:button variant="primary" @press="openDialog">Abrir diálogo (editar lista)</native:button>
+            <native:hs-dialog :visible="$dialogVisible" @dismiss="closeDialog">
+                <column class="w-full">
+                    <row class="w-full row items-center gap-2 p-4 pb-3">
+                        <text class="text-lg font-bold text-theme-on-surface">Editar lista</text>
+                        <row class="row items-center gap-1 rounded-full border border-theme-outline-variant px-2 py-0.5">
+                            <native:hs-icon name="home" size="12" tint="on-surface-variant" />
+                            <text class="text-[11px] font-semibold text-theme-on-surface-variant">Hogar: Casa</text>
+                        </row>
+                        <column class="flex-1"></column>
+                        <native:hs-icon-button icon="x" label="Cerrar" size="sm" variant="ghost" @pressed="closeDialog" />
+                    </row>
+
+                    <column class="w-full px-4">
+                        <column class="w-full h-[96] items-center justify-center gap-1 rounded-md bg-theme-secondary">
+                            <native:hs-icon name="image" size="20" tint="primary" />
+                            <text class="text-xs text-theme-on-surface-variant">Foto opcional de portada</text>
+                        </column>
+                    </column>
+
+                    <column class="w-full gap-3 p-4 pt-3">
+                        <native:hs-field label="Nombre" :value="$listName" @value-changed="setListName" />
+                        <text class="text-sm font-semibold text-theme-on-surface">Icono</text>
+                        <native:hs-icon-picker :icons="$listIcons" :selected="$listIcon" :columns="6" @selected="setListIcon" />
+                    </column>
+
+                    <row class="w-full row items-center gap-2 border-t border-theme-outline-variant p-4 pt-3">
+                        <native:hs-button label="Eliminar" icon="trash-2" variant="destructive-outline" size="sm" @pressed="deleteFromDialog" />
+                        <column class="flex-1"></column>
+                        <native:hs-button label="Cancelar" variant="outline" size="sm" @pressed="closeDialog" />
+                        <native:hs-button label="Guardar" icon="check" size="sm" @pressed="saveDialog" />
+                    </row>
+                </column>
+            </native:hs-dialog>
+
             <text class="text-base font-bold text-theme-on-surface">Sheet del diseño (detents="fit")</text>
             <native:button variant="primary" @press="openSheet">Abrir sheet</native:button>
             <native:button variant="secondary" @press="openConfirm">Abrir confirmación (sheet)</native:button>

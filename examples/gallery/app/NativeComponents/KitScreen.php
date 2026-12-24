@@ -27,6 +27,15 @@ final class KitScreen extends NativeComponent
 
     public bool $confirmVisible = false;
 
+    public bool $dialogVisible = false;
+
+    public string $listName = 'Compra semanal';
+
+    public string $listIcon = 'shopping-basket';
+
+    /** @var list<string> */
+    public array $listIcons = ['shopping-basket', 'home', 'trees', 'bag', 'utensils', 'sparkles', 'lock', 'heart'];
+
     public bool $multiExpanded = false;
 
     public string $multiSearch = '';
@@ -109,6 +118,39 @@ final class KitScreen extends NativeComponent
     {
         $this->sheetVisible = false;
         $this->log('hs-bottom-actions: secondary-requested');
+    }
+
+    public function openDialog(): void
+    {
+        $this->dialogVisible = true;
+    }
+
+    public function closeDialog(): void
+    {
+        $this->dialogVisible = false;
+        $this->log('hs-dialog: dismissed');
+    }
+
+    public function saveDialog(): void
+    {
+        $this->dialogVisible = false;
+        $this->log('hs-dialog: saved '.$this->listName);
+    }
+
+    public function deleteFromDialog(): void
+    {
+        $this->dialogVisible = false;
+        $this->log('hs-dialog: delete requested');
+    }
+
+    public function setListName(string $value): void
+    {
+        $this->listName = $value;
+    }
+
+    public function setListIcon(string $value): void
+    {
+        $this->listIcon = $value;
     }
 
     public function openConfirm(): void
