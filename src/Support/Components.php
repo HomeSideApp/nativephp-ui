@@ -7,6 +7,8 @@ use HomeSide\NativeUi\Components\Feedback\EmptyState;
 use HomeSide\NativeUi\Components\Feedback\ErrorState;
 use HomeSide\NativeUi\Components\Feedback\ImagePreview;
 use HomeSide\NativeUi\Components\Feedback\LoadingState;
+use HomeSide\NativeUi\Components\Feedback\Skeleton;
+use HomeSide\NativeUi\Components\Feedback\Spinner;
 use HomeSide\NativeUi\Components\Feedback\StatusBanner;
 use HomeSide\NativeUi\Components\Feedback\Toast;
 use HomeSide\NativeUi\Components\Finance\BalanceCard;
@@ -24,6 +26,7 @@ use HomeSide\NativeUi\Components\Forms\SelectField;
 use HomeSide\NativeUi\Components\Forms\Stepper;
 use HomeSide\NativeUi\Components\Forms\Toggle;
 use HomeSide\NativeUi\Components\Foundation\AccordionHeader;
+use HomeSide\NativeUi\Components\Foundation\Avatar;
 use HomeSide\NativeUi\Components\Foundation\Badge;
 use HomeSide\NativeUi\Components\Foundation\Button;
 use HomeSide\NativeUi\Components\Foundation\Card;
@@ -68,6 +71,7 @@ final class Components
         return [
             'hs-text' => Text::class,
             'hs-button' => Button::class,
+            'hs-avatar' => Avatar::class,
             'hs-badge' => Badge::class,
             'hs-card' => Card::class,
             'hs-icon-button' => IconButton::class,
@@ -76,6 +80,8 @@ final class Components
             'hs-progress' => Progress::class,
             'hs-empty-state' => EmptyState::class,
             'hs-loading-state' => LoadingState::class,
+            'hs-skeleton' => Skeleton::class,
+            'hs-spinner' => Spinner::class,
             'hs-error-state' => ErrorState::class,
             'hs-search-bar' => SearchBar::class,
             'hs-field' => Field::class,
