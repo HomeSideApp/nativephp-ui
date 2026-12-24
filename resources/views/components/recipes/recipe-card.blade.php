@@ -36,6 +36,13 @@
                 <native:text class="text-sm text-theme-on-surface-variant">{{ $body }}</native:text>
             @endif
 
+            @if ($statusLabel !== '')
+                <native:row class="row items-center gap-1.5">
+                    <native:hs-icon name="{{ $statusIcon !== '' ? $statusIcon : 'lock' }}" size="14" tint="on-surface-variant" />
+                    <native:text class="text-xs text-theme-on-surface-variant">{{ $statusLabel }}</native:text>
+                </native:row>
+            @endif
+
             @if ($normalizedMeta !== [])
                 <native:row class="w-full row items-center gap-4 border-t border-theme-outline-variant pt-2">
                     @foreach ($normalizedMeta as $item)

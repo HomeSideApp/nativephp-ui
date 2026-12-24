@@ -5,6 +5,7 @@ Media card: image (or placeholder), difficulty badge, description and a meta row
 Level A (EDGE composition), class `HomeSide\NativeUi\Components\Recipes\RecipeCard`. Introduced in 0.1.0 (UI-016).
 
 ## Props
+recipeId, title, imageSource, imageAlt, badgeLabel, badgeTone, body, statusLabel, statusIcon, meta ([{icon, label}])
 
 | Prop (Blade) | Type | Default | Notes |
 | --- | --- | --- | --- |

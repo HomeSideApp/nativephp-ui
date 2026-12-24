@@ -11,7 +11,7 @@ use Native\Mobile\Edge\NativeComponent;
  * description and a meta row of icon + label pairs.
  *
  * Props: recipeId, title, imageSource, imageAlt, badgeLabel, badgeTone, body,
- *        meta ([{icon, label}])
+ *        statusLabel, statusIcon, meta ([{icon, label}])
  * Events: open-requested (string recipeId)
  */
 final class RecipeCard extends NativeComponent
@@ -29,6 +29,10 @@ final class RecipeCard extends NativeComponent
     public string $badgeTone = 'accent';
 
     public string $body = '';
+
+    public string $statusLabel = '';
+
+    public string $statusIcon = '';
 
     /** @var array<int, array{icon?: string, label?: string}> */
     public array $meta = [];

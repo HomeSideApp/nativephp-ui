@@ -7,6 +7,7 @@ namespace HomeSide\NativeUi\Tests\Contracts;
 use HomeSide\NativeUi\Components\Feedback\Skeleton;
 use HomeSide\NativeUi\Components\Feedback\Spinner;
 use HomeSide\NativeUi\Components\Foundation\Avatar;
+use HomeSide\NativeUi\Components\Recipes\RecipeCard;
 use HomeSide\NativeUi\Support\Components;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
@@ -92,5 +93,17 @@ final class KitChromeContractTest extends TestCase
 
         $blade = (string) file_get_contents($this->root().'/resources/views/components/feedback/spinner.blade.php');
         self::assertStringContainsString('native:activity-indicator', $blade);
+    }
+
+    public function test_recipe_card_supports_the_share_status_row(): void
+    {
+        $reflection = new ReflectionClass(RecipeCard::class);
+        $card = $reflection->newInstanceWithoutConstructor();
+        self::assertSame('', $card->statusLabel);
+        self::assertSame('', $card->statusIcon);
+
+        $blade = (string) file_get_contents($this->root().'/resources/views/components/recipes/recipe-card.blade.php');
+        self::assertStringContainsString('$statusLabel', $blade);
+        self::assertStringContainsString('$statusIcon', $blade);
     }
 }
