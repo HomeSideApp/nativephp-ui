@@ -1,6 +1,6 @@
 # hs-confirm-dialog
 
-Confirmación en bottom sheet content-sized (`native:bottom-sheet` con `detents="fit"`), según el diseño de Sheet del kit.
+Diálogo de confirmación centrado (`hs-dialog`): icono + título + mensaje + footer separado con Cancelar y confirmar (destructivo o primario), según el mockup del kit.
 
 Level A (EDGE composition), class `HomeSide\NativeUi\Components\Feedback\ConfirmDialog`. Introduced in 0.1.0 (UI-005; kit v2 in UI-015).
 
@@ -39,7 +39,7 @@ text, not colour alone. No WebView is involved in any state; the package tree te
 
 ## Limitations
 
-Follows `native:bottom-sheet` detents/dismiss behaviour; content sits on `fit`, so a long message grows the sheet instead of opening full screen.
+Dismiss comes from `hs-dialog` (tap on scrim or back); Android only like the rest of the Level B containers.
 
 ## Platform availability
 

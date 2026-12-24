@@ -22,6 +22,14 @@
             "android_renderer": "cloud.homeside.plugins.ui.OverlayPanelRenderer",
             "self_closing": false,
             "element_events": []
+        },
+        {
+            "type": "hs_dialog",
+            "element": "HomeSide\\NativeUi\\Elements\\Dialog",
+            "blade": "HomeSide\\NativeUi\\Blade\\Dialog",
+            "android_renderer": "cloud.homeside.plugins.ui.DialogRenderer",
+            "self_closing": false,
+            "element_events": []
         }
     ],
     "android": {

@@ -27,12 +27,16 @@ separado, respetando el diseño de Stitch ("Paquete de Componentes (Móvil)", se
 
 ## Reglas
 
-- Las hojas se presentan con `native:bottom-sheet` y `detents="fit"` (el sheet toma la altura de su
-  contenido). Nunca `detents="large"` por defecto: `large` abre a pantalla completa y rompe el diseño.
+- Los **diálogos** (editar lista, confirmación de eliminación) van centrados con `hs-dialog`
+  (tarjeta centrada sobre scrim oscurecido, ver `hs-dialog.md`). El mockup del kit muestra la
+  tarjeta centrada, no una hoja inferior.
+- Las **hojas inferiores** de contenido se presentan con `native:bottom-sheet` y `detents="fit"`
+  (el sheet toma la altura de su contenido). Nunca `detents="large"` por defecto: `large` abre a
+  pantalla completa y rompe el diseño.
 - Contenido que no entra en pantalla: `detents="fit,large"` o una fracción (`0.6`) solo cuando el
   cuerpo es un formulario largo o una lista scrolleable.
-- Prohibido `native:modal` para sheets (ocupa toda la pantalla). `hs-confirm-dialog` ya usa
-  `native:bottom-sheet` con `detents="fit"`.
+- Prohibido `native:modal` (pinta una superficie opaca a pantalla completa). `hs-confirm-dialog`
+  usa `hs-dialog`.
 - Cabecera con `hs-sheet-header` (`title`, `description`, `canDismiss`, evento `dismissed`).
 - Footer con `hs-bottom-actions bordered` (borde superior + acciones primaria/secundaria).
 - El consumidor controla `visible` y cierra por `@dismiss` / `@dismissed`; el componente no guarda

@@ -17,13 +17,13 @@ final class SheetContractTest extends TestCase
         return dirname(__DIR__, 2);
     }
 
-    public function test_confirm_dialog_is_a_content_sized_bottom_sheet(): void
+    public function test_confirm_dialog_is_a_centred_dialog(): void
     {
         $blade = (string) file_get_contents($this->root().'/resources/views/components/feedback/confirm-dialog.blade.php');
 
-        self::assertStringContainsString('<native:bottom-sheet', $blade);
-        self::assertStringContainsString('detents="fit"', $blade);
+        self::assertStringContainsString('<native:hs-dialog', $blade);
         self::assertStringNotContainsString('native:modal', $blade);
+        self::assertStringNotContainsString('native:bottom-sheet', $blade);
     }
 
     public function test_confirm_dialog_keeps_its_public_contract(): void
