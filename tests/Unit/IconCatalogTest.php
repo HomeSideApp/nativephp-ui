@@ -14,7 +14,11 @@ final class IconCatalogTest extends TestCase
     {
         $names = IconCatalog::names();
 
-        self::assertCount(92, $names);
+        self::assertCount(105, $names);
+
+        foreach (['package', 'boxes', 'qr-code', 'map-pin', 'arrow-right-left', 'undo-2', 'file-text', 'tag', 'archive', 'scan-line', 'layers', 'history', 'printer'] as $required) {
+            self::assertTrue(IconCatalog::has($required), "{$required} is missing from the catalog");
+        }
 
         foreach ($names as $name) {
             $paths = IconCatalog::paths($name);

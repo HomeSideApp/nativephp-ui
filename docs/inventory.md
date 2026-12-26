@@ -67,21 +67,25 @@ Source: `/home/developer/movil-app-branding` — 34 Stitch exports, each `<slug>
    to a token without measuring contrast; map it to `on-surface-variant` (`#B8C9C6`) unless the
    visual review asks otherwise.
 
-### 1.3 Icon set — 84 Lucide names (extended to 91)
+### 1.3 Icon set — 105 Lucide names
 
 The alerts/notifications and UI-kit v2 designs (UI-015) introduced 7 more Lucide names
-(`alert-triangle, bell, calendar, filter, minus, plus-circle, shopping-cart`), so the closed
-catalog has **91** names (all lucide-static 1.92.0).
+(`alert-triangle, bell, calendar, filter, minus, plus-circle, shopping-cart`), `phone` was added for
+the contacts work, and the inventory/storage kit added 13 more (`archive, arrow-right-left, boxes,
+file-text, history, layers, map-pin, package, printer, qr-code, scan-line, tag, undo-2`), so the
+closed catalog has **105** names (all lucide-static 1.92.0).
 
-`alert-circle, apple, arrow-down-left, arrow-left, arrow-right, arrow-up-down, beef, book-open,
-braces, brain, building-2, camera, carrot, check, check-circle-2, chef-hat, chevron-down,
-chevron-left, chevron-right, clock, cloud, coffee, cookie, copy, cpu, croissant, egg, eye, fish,
-flame, globe, heart-pulse, help-circle, home, image, image-plus, laptop, layout-dashboard,
-layout-grid, link, list, lock, log-out, mail, milk, monitor, moon, mountain, paperclip, pencil,
-play, plug-zap, plus, receipt, refresh-cw, repeat, rotate-ccw, search, send, server, settings,
-shield, shield-check, shopping-basket, sliders-horizontal, sparkles, spray-can, sun, tent-tree,
-timer, train-front, trash-2, trees, user, user-minus, user-plus, users, utensils, wallet, wheat,
-wrench, x, zap, zoom-in`.
+`alert-circle, alert-triangle, apple, archive, arrow-down-left, arrow-left, arrow-right,
+arrow-right-left, arrow-up-down, beef, bell, book-open, boxes, braces, brain, building-2, calendar,
+camera, carrot, check, check-circle-2, chef-hat, chevron-down, chevron-left, chevron-right, clock,
+cloud, coffee, cookie, copy, cpu, croissant, egg, eye, file-text, filter, fish, flame, globe,
+heart-pulse, help-circle, history, home, image, image-plus, laptop, layers, layout-dashboard,
+layout-grid, link, list, lock, log-out, mail, map-pin, milk, minus, monitor, moon, mountain,
+package, paperclip, pencil, phone, play, plug-zap, plus, plus-circle, printer, qr-code, receipt,
+refresh-cw, repeat, rotate-ccw, scan-line, search, send, server, settings, shield, shield-check,
+shopping-basket, shopping-cart, sliders-horizontal, sparkles, spray-can, sun, tag, tent-tree,
+timer, train-front, trash-2, trees, undo-2, user, user-minus, user-plus, users, utensils, wallet,
+wheat, wrench, x, zap, zoom-in`.
 
 ### 1.4 Screen → component mapping
 

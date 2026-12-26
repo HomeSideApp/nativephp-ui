@@ -16,7 +16,7 @@ Introduced in 0.1.0 (UI-004).
 
 | Prop (Blade) | Type | Default | Validation |
 | --- | --- | --- | --- |
-| `name` | string | `alert-circle` | allowlist of the 91 catalog names; unknown/empty → `alert-circle` |
+| `name` | string | `alert-circle` | allowlist of the 105 catalog names; unknown/empty → `alert-circle` |
 | `size` | int (dp) | `24` | clamped to 12..64; non-numeric → 24 |
 | `tint` | string | `on-surface` | `#RRGGBB` or theme role name; anything else → `on-surface` |
 | `decorative` | bool | `true` | when true the icon is silent to screen readers |
@@ -37,7 +37,7 @@ None. Icons never emit; put an icon inside `hs-icon-button` or `hs-button` for i
 
 ## Geometry and licensing
 
-- `design/icon-map.json`: 91 names from **lucide-static 1.92.0** (ISC) (84 from the first references + 7 added by the kit v2 / alerts designs: `alert-triangle, bell, calendar, filter, minus, plus-circle, shopping-cart`), viewBox `0 0 24 24`,
+- `design/icon-map.json`: 105 names from **lucide-static 1.92.0** (ISC) (84 from the first references + 7 added by the kit v2 / alerts designs: `alert-triangle, bell, calendar, filter, minus, plus-circle, shopping-cart` + `phone` + 13 added by the inventory/storage designs: `archive, arrow-right-left, boxes, file-text, history, layers, map-pin, package, printer, qr-code, scan-line, tag, undo-2`), viewBox `0 0 24 24`,
   stroke-width 2, round caps and joins, fill none. All shapes were converted to path `d` data.
 - `resources/icons/LICENSE-lucide.txt` ships the ISC licence.
 - `scripts/build-icon-catalog.php` deterministically generates
@@ -65,7 +65,7 @@ sizes 16/20/24/32, tint role (`primary`, `on-surface`, `on-surface-variant`) and
 - iOS: **not implemented** (no `ios_renderer` is declared; the manifest is Android-only). A
   consumer that needs an icon on iOS must use `native:icon` (Material/SF names, covers 28 of
   the 84 names) or plain text; iOS was never built or run.
-- 91 names only; a new icon requires adding geometry to `design/icon-map.json` and re-running
+- 105 names only; a new icon requires adding geometry to `design/icon-map.json` and re-running
   the generator (rebuild gate).
 
 ## Platform availability
@@ -77,7 +77,7 @@ sizes 16/20/24/32, tint role (`primary`, `on-surface`, `on-surface-variant`) and
 
 ## Verified on device (UI-004)
 
-- `/gallery/icons` renders the fallback section, the four sizes and the 84-name catalog.
+- `/gallery/icons` renders the fallback section, the four sizes and the catalog (84 names at the time of UI-004).
 - `uiautomator dump`: 18 text nodes, `content-desc="Fallback icon"`, no `WebView` node.
 - `adb logcat`: no `FATAL`/`AndroidRuntime` crash for the app.
 - EDGE tree test: wire props validated (`name` → `alert-circle` for `not-a-real-icon`, size 16

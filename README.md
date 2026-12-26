@@ -20,7 +20,7 @@ nothing here claims validated iOS support yet (per-component state lives in
   hs-stepper, hs-color-picker, hs-date-field, hs-segmented-tabs, hs-wizard-stepper, hs-dropdown,
   hs-dropdown-menu, hs-recipe-card, hs-product-tile, hs-product-row, hs-category-header,
   hs-shopping-list-card`.
-- **Level B native elements** with a Kotlin Compose renderer: `hs-icon` (closed 91-name Lucide
+- **Level B native elements** with a Kotlin Compose renderer: `hs-icon` (closed 105-name Lucide
   catalog with fallback) and `hs-overlay-panel` (zero-gap attached floating panel used by the
   select).
 - **Console helpers**: `homeside-ui:doctor` (read-only diagnosis) and `homeside-ui:install-assets`
